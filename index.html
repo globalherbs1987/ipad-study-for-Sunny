@@ -61,10 +61,10 @@
     .app-shell {
       max-width: 680px;
       margin: 0 auto;
-      padding: 24px 20px 56px;
+      padding: 16px 20px 36px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 14px;
     }
 
     /* 极简顶栏：无边框悬浮呼吸感 */
@@ -218,7 +218,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-xl);
-      padding: 36px 40px 40px;
+      padding: 26px 34px 30px;
       box-shadow: var(--shadow-card);
       transition: opacity 0.2s ease;
     }
@@ -227,7 +227,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
     .eyebrow {
@@ -363,39 +363,144 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 0 12px;
+      padding: 8px 0 4px;
       text-align: center;
     }
+    .math-equation-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
     .math-expr {
-      font-size: 56px;
+      font-size: 48px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
-      margin-bottom: 28px;
+      margin: 0;
       line-height: 1.15;
     }
     .math-input-row {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       width: 100%;
     }
     .clean-num-input {
-      width: 190px;
-      height: 68px;
+      width: 156px;
+      height: 62px;
       font-size: 34px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       text-align: center;
       background: #F4F4F5;
-      border: 2px solid transparent;
-      border-radius: 20px;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
       color: var(--ink);
       outline: none;
       transition: all 0.18s ease;
       font-family: inherit;
+      cursor: pointer;
+      user-select: none;
+    }
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 330px;
+    }
+    .pad-key {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      height: 54px;
+      border-radius: 16px;
+      font-size: 23px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(24, 24, 27, 0.03);
+      transition: transform 0.08s ease, background 0.12s ease;
+      user-select: none;
+      touch-action: manipulation;
+      font-family: inherit;
+    }
+    .pad-key:active {
+      transform: scale(0.95);
+      background: #F1F1F4;
+    }
+    .pad-key-fn {
+      background: #F4F4F5;
+      font-size: 16px;
+      color: var(--ink-secondary);
+    }
+    .pad-key-submit {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .pad-key-submit:active {
+      background: #27272A;
+    }
+    /* 内置英文拼写键盘（防系统键盘顶飞屏幕、防 Apple Pencil 随手写误触、防联想漏词） */
+    .qwerty-pad {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      max-width: 560px;
+      margin-top: 6px;
+    }
+    .qwerty-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .q-key {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      height: 46px;
+      min-width: 42px;
+      flex: 1;
+      max-width: 50px;
+      border-radius: 12px;
+      font-size: 19px;
+      font-weight: 600;
+      text-transform: lowercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(24, 24, 27, 0.03);
+      transition: transform 0.08s ease, background 0.1s ease;
+      user-select: none;
+      touch-action: manipulation;
+      font-family: inherit;
+    }
+    .q-key:active {
+      transform: scale(0.94);
+      background: #E4E4E7;
+    }
+    .q-key-wide {
+      max-width: 84px;
+      flex: 1.5;
+      font-size: 14px;
+      background: #F4F4F5;
+      color: var(--ink-secondary);
+      text-transform: none;
     }
     .clean-num-input::placeholder {
       color: #C4C4CC;
@@ -602,9 +707,9 @@
       font-size: 18px;
       color: var(--ink-secondary);
       background: var(--paper);
-      padding: 12px 20px;
+      padding: 10px 18px;
       border-radius: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
       max-width: 100%;
     }
     .tile-row {
@@ -612,7 +717,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
     }
     .letter-tile {
       width: 44px;
@@ -815,6 +920,173 @@
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
+
+    /* 标准低音美音示范高亮与发音诊断卡 */
+    .reader-sent {
+      border-radius: 8px;
+      padding: 2px 3px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .reader-sent.speaking {
+      background: #FEF3C7;
+      color: #78350F;
+      font-weight: 600;
+    }
+    .model-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .model-status {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1E40AF;
+    }
+    .pronun-card {
+      margin-top: 16px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .pronun-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .pronun-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .pronun-chip {
+      appearance: none;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      background: var(--amber-soft);
+      color: #92400E;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .pronun-chip:active {
+      transform: scale(0.95);
+      background: #FDE68A;
+    }
+    .pronun-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    .pronun-table th, .pronun-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    .pronun-table th {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .mini-speak-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+
+    /* 自然拼读指导卡与分块积木 */
+    .phonics-card {
+      margin-top: 14px;
+      background: #FFFDF7;
+      border: 1.5px solid rgba(245, 158, 11, 0.4);
+      border-radius: 20px;
+      padding: 20px 22px;
+      text-align: left;
+    }
+    .phonics-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(245, 158, 11, 0.35);
+    }
+    .chunk-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chunk-pill {
+      background: var(--ink);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .chunk-dot {
+      color: var(--amber);
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .phonics-ipa {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      margin-left: 6px;
+    }
+    .phonics-row {
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .phonics-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      background: var(--amber-soft);
+      color: #92400E;
+    }
+    .phonics-badge.rule {
+      background: var(--accent-soft);
+      color: #1E40AF;
+    }
+    .phonics-badge.mem {
+      background: var(--sage-soft);
+      color: #065F46;
+    }
+
     .hidden { display: none !important; }
 
     @media (max-width: 600px) {
@@ -884,20 +1156,36 @@
       </div>
 
       <div class="math-stage" id="mathArena">
-        <div class="math-expr" id="mathExpr">48 + 37</div>
-        <div class="math-input-row" id="mathInputRow">
+        <div class="math-equation-bar">
+          <div class="math-expr" id="mathExpr">48 + 37 =</div>
           <input
             id="mathInput"
             class="clean-num-input"
             type="text"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            placeholder="得数"
+            inputmode="none"
+            readonly
+            maxlength="4"
+            placeholder="?"
             autocomplete="off"
           />
-          <button class="btn btn-primary" id="mathSubmitBtn" type="button">提交答案</button>
         </div>
-        <div class="subtle-rule" id="mathRuleHint">共 10 道题 · 按键盘回车键可直接提交</div>
+        <div class="math-input-row" id="mathInputRow">
+          <div class="numpad-grid" id="mathNumpad">
+            <button class="pad-key" type="button" data-num="1">1</button>
+            <button class="pad-key" type="button" data-num="2">2</button>
+            <button class="pad-key" type="button" data-num="3">3</button>
+            <button class="pad-key" type="button" data-num="4">4</button>
+            <button class="pad-key" type="button" data-num="5">5</button>
+            <button class="pad-key" type="button" data-num="6">6</button>
+            <button class="pad-key" type="button" data-num="7">7</button>
+            <button class="pad-key" type="button" data-num="8">8</button>
+            <button class="pad-key" type="button" data-num="9">9</button>
+            <button class="pad-key pad-key-fn" type="button" id="mathBackBtn">⌫ 退格</button>
+            <button class="pad-key" type="button" data-num="0">0</button>
+            <button class="pad-key pad-key-submit" id="mathSubmitBtn" type="button">提交答案</button>
+          </div>
+        </div>
+        <div class="subtle-rule" id="mathRuleHint">直接点数字键作答（屏幕固定不跳动 · 也支持外接键盘）</div>
       </div>
       <div class="feedback" id="mathFeedback"></div>
       <div class="explain-card hidden" id="mathExplainCard">
@@ -917,11 +1205,16 @@
         <span class="meta-pill" id="readingWordCount">94 词</span>
       </div>
 
+      <div class="model-bar" id="modelReadBar">
+        <div class="model-status" id="modelReadStatus">第 1 步：先听一遍标准低音美音领读，眼睛跟着高亮句子看</div>
+        <button class="btn btn-accent" id="modelPlayBtn" type="button" style="padding:10px 20px; font-size:14.5px;">🔊 播放标准美音领读</button>
+      </div>
+
       <div class="reader-sheet" id="readingPassage"></div>
 
       <div class="rec-dock" id="recPanel">
-        <div class="rec-meta" id="recHint">点一下开始大声朗读，整段读完再点一下结束</div>
-        <button class="btn btn-primary rec-btn" id="recToggleBtn" type="button">🎤 点击开始朗读</button>
+        <div class="rec-meta" id="recHint">第 2 步：听完上方标准美音领读后，解锁自己朗读</div>
+        <button class="btn btn-primary rec-btn" id="recToggleBtn" type="button" disabled>🎤 点击开始朗读</button>
         <div class="wave-bars" id="waveBars">
           <span></span><span></span><span></span><span></span>
         </div>
@@ -930,6 +1223,7 @@
         <div class="transcript-line" id="recTranscript">朗读时的语音识别会同步显示在这里</div>
       </div>
       <div class="feedback" id="readingFeedback"></div>
+      <div class="pronun-card hidden" id="pronunDiagCard"></div>
 
       <div class="quiz-section hidden" id="readingQuizBlock">
         <div class="eyebrow" style="margin-bottom:16px;">阅读理解 · 选出正确的 2 项</div>
@@ -3514,7 +3808,670 @@
   }
 ];
 
+
+    const PHONICS_DB = {
+  "clever": {
+    "chunks": "clev · er",
+    "ipa": "/ˈklevər/",
+    "blend": "cl 辅音连缀连读 /kl/ + ev 闭音节短音 /ev/ + er 卷舌尾音 /ər/",
+    "when": "词尾 -er 在双音节词末常读轻音 /ər/（如 sister、river）；形容人脑瓜灵光、点子多时用 clever",
+    "tip": "cl(快)+ev+er → 脑筋转得快的人真聪明"
+  },
+  "different": {
+    "chunks": "dif · fer · ent",
+    "ipa": "/ˈdɪfrənt/",
+    "blend": "dif 短音 /dɪf/ + fer 卷舌 /fər/（口语常弱化连读为 /frənt/）+ ent 后缀 /ənt/",
+    "when": "-ent 是高频形容词后缀（表示“……状态的”，如 confident 自信的）；描述两样东西“不一样”必用 different from",
+    "tip": "双胞胎站中间（双写 ff），前 i 后 e 加 ent，性格大不同"
+  },
+  "parents": {
+    "chunks": "par · ents",
+    "ipa": "/ˈperənts/",
+    "blend": "par 读 /per/ + ent 名词后缀 /ənt/ + s 复数（ts 连读发 /ts/）",
+    "when": "指爸爸和妈妈两个人时一定要加 -s 用复数 parents；单数 parent 只指父亲或母亲一方",
+    "tip": "par(一对) + ents → 爸爸妈妈是一对父母"
+  },
+  "technology": {
+    "chunks": "tech · nol · o · gy",
+    "ipa": "/tekˈnɑːlədʒi/",
+    "blend": "tech 中 ch 发 /k/ 读 /tek/ + nol 重读 /ˈnɑːl/ + o /ə/ + gy 软音 /dʒi/",
+    "when": "希腊词根里 ch 不读 /tʃ/ 而读 /k/（如 school、schedule）；词根 -logy 表示“……学/技术”（如 biology 生物）",
+    "tip": "tech(科技) + no + lo + gy → 现代科学技术"
+  },
+  "together": {
+    "chunks": "to · geth · er",
+    "ipa": "/təˈɡeðər/",
+    "blend": "to 弱读 /tə/ + geth 中 th 发咬舌浊音 /ð/ 读 /ˈɡeð/ + er /ər/",
+    "when": "th 夹在两个元音或词中间常发声带振动的浊音 /ð/（如 mother、brother、weather）；表示“和某人一起”放在句中或句尾",
+    "tip": "to(去) + get(聚) + her(她) → 大家聚到一起"
+  },
+  "matter": {
+    "chunks": "mat · ter",
+    "ipa": "/ˈmætər/",
+    "blend": "mat 闭音节 a 发大口梅花音 /mæt/ + ter 卷舌 /ər/（美音双写 tt 常弹舌读如 d）",
+    "when": "短元音后接 /t/ 再加 -er 时，中间常双写 tt 保住前面的短元音（如 butter、letter）；口语安慰别人用 It doesn't matter（没关系）",
+    "tip": "mat(垫子) + ter → 小事一桩不要紧"
+  },
+  "puzzle": {
+    "chunks": "puz · zle",
+    "ipa": "/ˈpʌzəl/",
+    "blend": "puz 闭音节 u 发短音 /pʌz/ + zle 成音节辅音读 /əl/",
+    "when": "词尾 -le 前有辅音字母时构成“-辅音+le”音节读 /əl/（如 apple、table、little），前面短音所以双写 zz",
+    "tip": "puz + zle → 一块块拼起来的智力拼图"
+  },
+  "piece": {
+    "chunks": "piece",
+    "ipa": "/piːs/",
+    "blend": "p /p/ + ie 字母组合发长音 /iː/ + ce 软音发 /s/",
+    "when": "拼写口诀“i 在 e 前发 /iː/”（如 field、believe），词尾 ce 永远发清音 /s/（如 nice、face）；表示“一片/一块”用 a piece of",
+    "tip": "pie(派) + ce → 切下一块水果派"
+  },
+  "strange": {
+    "chunks": "strange",
+    "ipa": "/streɪndʒ/",
+    "blend": "str 三辅音连缀 /str/ + a_e 长音 /eɪ/ + nge 软音 /ndʒ/",
+    "when": "字母 g 后面紧跟 e、i、y 时不读 /ɡ/，要变软音读 /dʒ/（如 page、orange、village）",
+    "tip": "str + ange(像 angel 天使少 l) → 长得真奇怪"
+  },
+  "typewriter": {
+    "chunks": "type · writ · er",
+    "ipa": "/ˈtaɪpˌraɪtər/",
+    "blend": "type（y_e 发长音 /aɪ/）+ writ（wr 开头 w 不发音只读 /raɪt/）+ er（表示器物 /ər/）",
+    "when": "复合词拆解法：type（打字）+ writer（书写器）；记住 wr 在词首时 w 永远静音不读（如 write、wrong）",
+    "tip": "type(打字) + writer(写字机) → 老式打字机"
+  },
+  "country": {
+    "chunks": "coun · try",
+    "ipa": "/ˈkʌntri/",
+    "blend": "coun 中 ou 特殊发短音 /ʌ/ 读 /ˈkʌn/ + try（tr 连缀加词尾 y 发 /tri/）",
+    "when": "双音节词尾的 y 在非重读音节里发短衣音 /i/（如 happy、city、family）；复数要把 y 变 i 加 es（countries）",
+    "tip": "coun + try → 每一个国家都要努力尝试"
+  },
+  "globe": {
+    "chunks": "globe",
+    "ipa": "/ɡloʊb/",
+    "blend": "gl 连缀 /ɡl/ + o_e 魔法 e 结构让 o 发字母本音 /oʊ/ + b /b/",
+    "when": "魔法不发音 e 规律（o_e）：词尾 e 不发音，把前面的 o 变成双元音 /oʊ/（如 home、nose、stone）",
+    "tip": "gl + o_e → 圆滚滚的地球仪"
+  },
+  "exciting": {
+    "chunks": "ex · cit · ing",
+    "ipa": "/ɪkˈsaɪtɪŋ/",
+    "blend": "ex 读 /ɪk/ + cit（c 遇 i 变软音 /s/，i 发长音 /aɪ/）+ ing 后缀 /ɪŋ/",
+    "when": "去 e 加 -ing 规律：原形 excite 以不发音 e 结尾，变形容词/现在分词要去 e 再加 -ing；修饰“物”令人激动用 exciting（修饰人感到激动用 excited）",
+    "tip": "ex(向外) + cit + ing → 让人兴奋得跳起来"
+  },
+  "present": {
+    "chunks": "pres · ent",
+    "ipa": "/ˈprezənt/",
+    "blend": "pres（s 夹元音间读浊音 /z/，/ˈprez/）+ ent /ənt/",
+    "when": "当名词讲“礼物”时重音在第一音节 /ˈprezənt/（同义词 gift，正式场合或生日都可用）",
+    "tip": "pre(提前) + sent(送出) → 提前准备好的生日礼物"
+  },
+  "scared": {
+    "chunks": "scared",
+    "ipa": "/skerd/",
+    "blend": "sc 读 /sk/ + are 读美式卷舌 /er/ + d 浊尾音 /d/",
+    "when": "以 e 结尾的动词 scare（吓唬）变形容词直接加 -d；描述“人害怕某物”固定搭配 be scared of",
+    "tip": "scar(伤疤) + ed → 看到吓一跳、很害怕"
+  },
+  "magazine": {
+    "chunks": "mag · a · zine",
+    "ipa": "/ˈmæɡəziːn/",
+    "blend": "mag 短音 /mæɡ/ + a 弱读 /ə/ + zine（法语借词词尾 -ine 发长音 /iːn/）",
+    "when": "-ine 在外来多音节词尾常读 /iːn/（如 machine 机器、submarine 潜艇），不要按普通 i_e 读成 /aɪn/",
+    "tip": "mag + a + zine → 图文并茂的彩色杂志"
+  },
+  "puppet": {
+    "chunks": "pup · pet",
+    "ipa": "/ˈpʌpɪt/",
+    "blend": "pup 闭音节 u 发短音 /pʌp/ + pet 非重读读 /ɪt/",
+    "when": "双写辅音闭音节规律：第一个元音 u 读短音 /ʌ/，后面紧跟双写 pp 锁住短音（如 puppy 小狗、supper 晚餐）",
+    "tip": "puppy(小狗) 把 y 换成 et → 小狗形状的手套木偶"
+  },
+  "interactive": {
+    "chunks": "in · ter · ac · tive",
+    "ipa": "/ˌɪntərˈæktɪv/",
+    "blend": "前缀 inter（相互 /ˌɪntər/）+ 词根 act（行动 /ˈækt/）+ 后缀 ive（……性质的 /ɪv/）",
+    "when": "前缀 inter- 专门表示“互相、在……之间”（如 internet 互联网、interview 面试）；后缀 -ive 把动词变形容词（如 active 活跃的）",
+    "tip": "inter(互相) + act(动) + ive → 能互相点按回应的互动式"
+  },
+  "exercise": {
+    "chunks": "ex · er · cise",
+    "ipa": "/ˈeksərsaɪz/",
+    "blend": "ex 读 /eks/ + er 卷舌 /ər/ + cise（c 遇 i 读 /s/，i_e 发 /aɪz/）",
+    "when": "既可作动词“锻炼身体”，也可作名词“体操/练习题”；注意开头 ex 后接元音读 /eks/，中间 c 遇 i 读 /s/",
+    "tip": "ex(出汗) + er + cise → 每天运动锻炼身体棒"
+  },
+  "solution": {
+    "chunks": "so · lu · tion",
+    "ipa": "/səˈluːʃən/",
+    "blend": "so 弱读 /sə/ + lu 长音 /ˈluː/ + tion 名词后缀固定读 /ʃən/",
+    "when": "超高频名词后缀 -tion 永远读 /ʃən/，且重音一定落在 -tion 前面那个音节上（如 lu）！搭配 a solution to a problem",
+    "tip": "solve(解决) 变体 + tion → 想出解决问题的办法"
+  },
+  "practise": {
+    "chunks": "prac · tise",
+    "ipa": "/ˈpræktɪs/",
+    "blend": "prac 闭音节 /ˈpræk/ + tise 读轻音 /tɪs/",
+    "when": "英美拼写区分：英式课本动词写 practise（s），美式统一写 practice（c），读音完全相同都是 /ˈpræktɪs/；后面接动作要用 doing",
+    "tip": "prac + tise → 天天反复练习才能熟能生巧"
+  },
+  "uniform": {
+    "chunks": "u · ni · form",
+    "ipa": "/ˈjuːnɪfɔːrm/",
+    "blend": "前缀 uni（单一、统一 /ˈjuːnɪ/）+ 词根 form（形式、服装 /fɔːrm/）",
+    "when": "词根 uni- 表示“一、统一”（如 unicorn 独角兽只有一只角、unit 单元），开音节首字母 u 发本身音 /juː/（不发 /ʌ/）",
+    "tip": "uni(统一) + form(样式) → 全校统一穿的校服"
+  },
+  "library": {
+    "chunks": "li · brar · y",
+    "ipa": "/ˈlaɪbreri/",
+    "blend": "li 开音节 i 发长音 /ˈlaɪ/ + brar 连缀读 /brer/ + y 词尾读 /i/",
+    "when": "注意中间有两个 r（br-ar-y），别漏写第一个 r！指借书看书的“图书馆”（买书的书店是 bookshop）",
+    "tip": "li + brar + y → 安安静静借书看的图书馆"
+  },
+  "cafeteria": {
+    "chunks": "caf · e · te · ri · a",
+    "ipa": "/ˌkæfəˈtɪriə/",
+    "blend": "caf /ˌkæf/ + e /ə/ + te 重读 /ˈtɪ/ + ri /ri/ + a /ə/",
+    "when": "源自 café（咖啡馆），后缀 -teria 表示“自助服务场所”；指学校、公司里自己端盘子打饭的“自助食堂”",
+    "tip": "cafe(简餐) + teria → 学校热闹的自助餐厅"
+  },
+  "schedule": {
+    "chunks": "sched · ule",
+    "ipa": "/ˈskedʒuːl/",
+    "blend": "sched（美音 sch 连读 /sk/，读 /ˈskedʒ/）+ ule /uːl/",
+    "when": "源自希腊语词根，美音里开头 sch 固定发 /sk/（和 school 学校完全一样！），d 遇 u 腭化发 /dʒ/",
+    "tip": "sch(像 school) + ed + ule → 学校每天的课程时间表"
+  },
+  "ceremony": {
+    "chunks": "cer · e · mo · ny",
+    "ipa": "/ˈserəmoʊni/",
+    "blend": "cer（c 遇 e 变软音读 /ˈser/）+ e /ə/ + mo /moʊ/ + ny /ni/",
+    "when": "软音 c 铁律：ce- 开头永远发 /s/ 不发 /k/（如 center、celebrate）；指颁奖礼、开学典礼等庄重仪式",
+    "tip": "cer + e + mony → 隆重的颁奖典礼仪式"
+  },
+  "competition": {
+    "chunks": "com · pe · ti · tion",
+    "ipa": "/ˌkɑːmpəˈtɪʃən/",
+    "blend": "前缀 com（共同 /ˌkɑːm/）+ pe /pə/ + ti 重读 /ˈtɪ/ + tion 后缀 /ʃən/",
+    "when": "动词 compete（竞争）去 e 加 -ition 变名词；看到 -tion 立刻把重音放在前一个音节 ti 上读 /ˈtɪʃən/",
+    "tip": "com(大家一起) + peti(比拼) + tion → 激烈的大比赛"
+  },
+  "surprised": {
+    "chunks": "sur · prised",
+    "ipa": "/sərˈpraɪzd/",
+    "blend": "sur 卷舌弱读 /sər/ + prised（pr 连缀 + i_e 长音 /aɪ/ + s 浊化 /z/ + d）",
+    "when": "ur 字母组合发卷舌音 /ər/（如 nurse、turn），注意别漏写第一个 r！形容“人感到惊讶”用 -ed 结尾 surprised",
+    "tip": "sur + prise(奖品 prize 同音) + d → 意外获奖真惊讶"
+  },
+  "entrance": {
+    "chunks": "en · trance",
+    "ipa": "/ˈentrəns/",
+    "blend": "en 读 /ˈen/ + trance（tr 连缀 /tr/ + ance 名词后缀读 /əns/）",
+    "when": "由动词 enter（进入）+ 名词后缀 -ance 构成（注意 enter 中间的 e 省掉了，写成 entr-ance）；指大门入口",
+    "tip": "enter(进入) 去 e 加 ance → 大门入口处"
+  },
+  "tourist": {
+    "chunks": "tour · ist",
+    "ipa": "/ˈtʊrɪst/",
+    "blend": "词根 tour（旅行 /tʊr/）+ 后缀 ist（表示“……人” /ɪst/）",
+    "when": "后缀 -ist 专门表示某类人或职业（如 artist 艺术家、scientist 科学家、pianist 钢琴家）；tour 加 ist 就是游客",
+    "tip": "tour(旅游) + ist(人) → 到处观光的游客"
+  },
+  "attraction": {
+    "chunks": "at · trac · tion",
+    "ipa": "/əˈtrækʃən/",
+    "blend": "前缀 at /ə/ + 词根 tract（拉、吸引 /ˈtræk/）+ 后缀 tion /ʃən/",
+    "when": "词根 tract 意思是“拉过来”（如 tractor 拖拉机）；把游客目光“拉过来”的地方就是“景点 / 游乐设施”",
+    "tip": "at + tract(吸引拉过来) + ion → 最吸引人的游乐景点"
+  },
+  "popular": {
+    "chunks": "pop · u · lar",
+    "ipa": "/ˈpɑːpjələr/",
+    "blend": "pop 短音 /ˈpɑːp/ + u 读 /jə/ + lar 词尾读 /lər/",
+    "when": "形容词后缀 -ar 在词尾非重读时和 -er 一样发轻卷舌音 /ər/（如 dollar、similar），拼写注意末尾是 -ar 不是 -er！",
+    "tip": "pop(流行泡泡糖) + u + lar → 人人都爱、超受欢迎的"
+  },
+  "archery": {
+    "chunks": "ar · cher · y",
+    "ipa": "/ˈɑːrtʃəri/",
+    "blend": "ar 卷舌长音 /ˈɑːr/ + cher（ch 发标准 /tʃ/ 读 /tʃər/）+ y /i/",
+    "when": "词根 arch 表示“弓 / 拱形”，archer 是弓箭手，再加 -y 表示这项运动（射箭运动）",
+    "tip": "arch(弯弓) + er + y → 拉弓瞄准的射箭运动"
+  },
+  "bowling": {
+    "chunks": "bowl · ing",
+    "ipa": "/ˈboʊlɪŋ/",
+    "blend": "bowl（ow 字母组合在词尾或 l 前发长音 /oʊ/，读 /boʊl/）+ ing 运动后缀 /ɪŋ/",
+    "when": "ow 组合有两种高频读音：在 slow、snow、bowl、window 中发平缓的 /oʊ/；球类/休闲运动常加 -ing（go bowling 去打保龄球）",
+    "tip": "bowl(大碗/滚球) + ing → 滚球撞瓶的保龄球"
+  },
+  "restaurant": {
+    "chunks": "res · tau · rant",
+    "ipa": "/ˈrestərɑːnt/",
+    "blend": "res /ˈres/ + tau（法语借词 au 在此弱化读 /tə/）+ rant /rɑːnt/",
+    "when": "拼写最易错在中间的 au！记住中间藏着字母组合 au（像 autumn 秋天、sauce 酱汁里的 au），千万别写成 er",
+    "tip": "rest(休息) + au(金子般美味) + rant → 坐下休息吃大餐的餐厅"
+  },
+  "theatre": {
+    "chunks": "the · a · tre",
+    "ipa": "/ˈθiːətər/",
+    "blend": "the（th 咬舌清音 /θiː/）+ a /ə/ + tre 读 /tər/",
+    "when": "英式词尾 -tre 对应美式 -ter（theatre = theater，centre = center，metre = meter），发音完全一样都是 /tər/",
+    "tip": "the + a + tre → 看话剧演出的大剧院"
+  },
+  "celebration": {
+    "chunks": "cel · e · bra · tion",
+    "ipa": "/ˌseləˈbreɪʃən/",
+    "blend": "cel（c 遇 e 读 /s/）+ e /ə/ + bra（开音节 a 发 /ˈbreɪ/）+ tion /ʃən/",
+    "when": "动词变名词黄金公式：以 -ate 结尾的动词（celebrate 庆祝），去掉 e 加 -ion 变成 -ation（读 /ˈeɪʃən/）！",
+    "tip": "celebrate(庆祝) 去 e 加 ion → 盛大的庆典活动"
+  },
+  "festival": {
+    "chunks": "fes · ti · val",
+    "ipa": "/ˈfestɪvəl/",
+    "blend": "fes 闭音节 /ˈfes/ + ti /tɪ/ + val 形容词/名词后缀读 /vəl/",
+    "when": "词尾 -al 常读轻音 /əl/（如 animal 动物、hospital 医院、carnival 狂欢节），拼写结尾是 a-l",
+    "tip": "fest(欢宴) + i + val → 欢天喜地的传统节日"
+  },
+  "carnival": {
+    "chunks": "car · ni · val",
+    "ipa": "/ˈkɑːrnɪvəl/",
+    "blend": "car 卷舌重读 /ˈkɑːr/ + ni /nɪ/ + val 词尾读 /vəl/",
+    "when": "ar 组合只要在重读音节里固定读大口卷舌 /ɑːr/（如 park、star、card、garden），词尾与 festival 一样是 -val",
+    "tip": "car(花车) + ni + val(同 festival) → 花车巡游的狂欢节"
+  },
+  "costume": {
+    "chunks": "cos · tume",
+    "ipa": "/ˈkɑːstuːm/",
+    "blend": "cos 短音 /ˈkɑːs/ + tume（u_e 魔法 e 结构在 t 后美音读长音 /tuːm/）",
+    "when": "u_e 魔法 e 规律：辅音 t/d/n 后面的 u_e 在美音中直接发长乌音 /uː/（如 tube、june、rule）；指节日化妆服或演出服",
+    "tip": "cos(角色扮演 cosplay) + tume → 舞台与节日的演出服"
+  },
+  "preparations": {
+    "chunks": "prep · a · ra · tions",
+    "ipa": "/ˌprepəˈreɪʃənz/",
+    "blend": "prep /ˌprep/ + a /ə/ + ra 重读 /ˈreɪ/ + tion /ʃən/ + s /z/",
+    "when": "动词 prepare（准备）去 e 加 -ation 变名词，因为赛前/节前准备事项很多，课文中常加 -s 用复数 preparations",
+    "tip": "prepare(准备) 去 e + ations → 忙前忙后的各项准备工作"
+  },
+  "sculpture": {
+    "chunks": "sculp · ture",
+    "ipa": "/ˈskʌlptʃər/",
+    "blend": "sculp 闭音节 u 发短音 /ˈskʌlp/ + ture 后缀固定发 /tʃər/",
+    "when": "超实用词尾规律：-ture 在词尾永远读“车”的轻音 /tʃər/（如 picture 图画、nature 自然、future 未来、adventure 冒险）！",
+    "tip": "sculp(雕刻) + ture(同 picture) → 冰雕石雕艺术雕塑"
+  },
+  "celebrate": {
+    "chunks": "cel · e · brate",
+    "ipa": "/ˈseləbreɪt/",
+    "blend": "cel（ce 软音 /ˈsel/）+ e /ə/ + brate（br 连缀 + a_e 长音 /breɪt/）",
+    "when": "-ate 是高频多音节动词后缀，读 /eɪt/（如 skate、create、decorate）；与名词 celebration 成对记忆效率翻倍",
+    "tip": "cel + e + brate → 唱歌跳舞庆祝好日子"
+  },
+  "tradition": {
+    "chunks": "tra · di · tion",
+    "ipa": "/trəˈdɪʃən/",
+    "blend": "tra 弱读 /trə/ + di 重读短音 /ˈdɪ/ + tion 名词后缀 /ʃən/",
+    "when": "同样遵循 -tion 重音前移规律：重音在 di 上读 /ˈdɪʃən/（与 competition、addition 完全押韵）",
+    "tip": "tra(传递) + di + tion → 代代相传的风俗传统"
+  },
+  "fireworks": {
+    "chunks": "fire · works",
+    "ipa": "/ˈfaɪərwɜːrks/",
+    "blend": "fire（i_e 遇 r 发 /ˈfaɪər/）+ works（wor 特殊卷舌发 /wɜːrks/）",
+    "when": "合成词拆解法：fire（火）+ work（作品）+ s；记住字母 w 后面的 or 不读 /ɔːr/ 而读 /ɜːr/（如 word、world、work）！",
+    "tip": "fire(火) + works(作品) → 夜空绽放的烟花"
+  },
+  "invitation": {
+    "chunks": "in · vi · ta · tion",
+    "ipa": "/ˌɪnvɪˈteɪʃən/",
+    "blend": "in /ˌɪn/ + vi /vɪ/ + ta 重读 /ˈteɪ/ + tion /ʃən/",
+    "when": "动词 invite（邀请）去 e 加 -ation 变成名词 invitation（和 celebrate → celebration 完全同一套公式！）",
+    "tip": "invite(邀请) 去 e + ation → 派对邀请函请柬"
+  },
+  "waitress": {
+    "chunks": "wai · tress",
+    "ipa": "/ˈweɪtrəs/",
+    "blend": "wai（ai 字母组合发长音 /eɪ/）+ tress（tr + ess 女性职业后缀 /trəs/）",
+    "when": "ai 在词中固定发长音 /eɪ/（如 rain、train、paint）；后缀 -ess 表示女性身份（waiter 男服务员 → waitress 女服务员，actor → actress）",
+    "tip": "wait(等候服务) + r + ess(女性后缀) → 餐厅女服务员"
+  },
+  "menu": {
+    "chunks": "men · u",
+    "ipa": "/ˈmenjuː/",
+    "blend": "men 闭音节短音 /ˈmen/ + u 读字母本音 /juː/",
+    "when": "简短双音节外来词，前闭后开：men 读短音 /men/，末尾 u 发 /juː/；点菜用 order from a menu",
+    "tip": "men(客人们) + u(你) → 递给你点菜的菜单"
+  },
+  "dessert": {
+    "chunks": "des · sert",
+    "ipa": "/dɪˈzɜːrt/",
+    "blend": "des 弱读 /dɪ/ + sert（双写 ss 浊化读 /ˈzɜːrt/，er 发卷舌长音）",
+    "when": "千万区分双胞胎易混词：dessert（双写 ss，重音在后，餐后甜点）vs desert（单 s，重音在前，沙漠）！",
+    "tip": "甜品太好吃想要“再来一份”（所以中间有两个 s：ss）！"
+  },
+  "delicious": {
+    "chunks": "de · li · cious",
+    "ipa": "/dɪˈlɪʃəs/",
+    "blend": "de /dɪ/ + li 重读 /ˈlɪ/ + cious 形容词后缀整块读 /ʃəs/",
+    "when": "后缀 -cious / -tious 在词尾统一发 /ʃəs/（如 special 类似音、precious 珍贵的）；夸食物超级美味最地道",
+    "tip": "de + li + cious(/ʃəs/) → 香喷喷真美味"
+  },
+  "probably": {
+    "chunks": "prob · a · bly",
+    "ipa": "/ˈprɑːbəbli/",
+    "blend": "prob 短音 /ˈprɑːb/ + a /ə/ + bly 副词尾音 /bli/",
+    "when": "以 -ble 结尾的形容词（probable 可能的），变副词时直接把末尾 e 换成 y（如 possible → possibly、comfortable → comfortably）",
+    "tip": "prob + a + bly → 十有八九、很有可能"
+  },
+  "slice": {
+    "chunks": "slice",
+    "ipa": "/slaɪs/",
+    "blend": "sl 连缀 /sl/ + i_e 魔法 e 长音 /aɪ/ + ce 软音 /s/",
+    "when": "同时用上两条核心拼读规律：① i_e 魔法 e 发 /aɪ/（如 bike、kite、nice）；② ce 软音读 /s/；指切下来的“薄片”（a slice of pizza）",
+    "tip": "sl(滑切) + ice(冰块拼写一样!) → 薄薄切下一片"
+  },
+  "chopsticks": {
+    "chunks": "chop · sticks",
+    "ipa": "/ˈtʃɑːpstɪks/",
+    "blend": "chop（ch 发 /tʃ/ + op 短音 /ɑːp/）+ sticks（st 连缀 + ick 闭音节短音 /ɪks/）",
+    "when": "合成词拆解法：chop（切碎/快夹）+ stick（小木棍）+ s；因为筷子总是一双两根一起用，必须加 -s！闭音节短音后用 ck 收尾（如 duck、clock）",
+    "tip": "chop(夹菜) + sticks(两根小木棍) → 一双筷子"
+  },
+  "spoon": {
+    "chunks": "spoon",
+    "ipa": "/spuːn/",
+    "blend": "sp 连缀（p 清音浊化读如 b）+ oo 字母组合发长音 /uː/ + n /n/",
+    "when": "字母组合 oo 在大多数食物与餐具词里发长乌音 /uː/（如 food 食物、noodles 面条、moon 月亮）",
+    "tip": "sp + oo(圆圆的勺头) + n → 圆头喝汤小勺子"
+  },
+  "butter": {
+    "chunks": "but · ter",
+    "ipa": "/ˈbʌtər/",
+    "blend": "but 闭音节 u 发短音 /ˈbʌt/ + ter 卷舌尾音 /ər/",
+    "when": "和前面的 matter 完全同结构！单辅音闭音节短元音 /ʌ/ 加 -er 时，双写中间的 t 变成 tt（butter、letter）",
+    "tip": "but + ter → 抹在面包上香滑的黄油"
+  },
+  "sauce": {
+    "chunks": "sauce",
+    "ipa": "/sɔːs/",
+    "blend": "s /s/ + au 字母组合发圆唇长音 /ɔː/ + ce 软音发 /s/",
+    "when": "字母组合 au 固定发 /ɔː/（如 autumn 秋天、August 八月、astronaut 宇航员），词尾 ce 读 /s/ 不发音 e",
+    "tip": "s + au + ce → 蘸薯条拌意面的浓郁酱汁"
+  },
+  "salad": {
+    "chunks": "sal · ad",
+    "ipa": "/ˈsæləd/",
+    "blend": "sal 闭音节 a 发梅花音 /ˈsæl/ + ad 非重读弱化为 /əd/",
+    "when": "注意前后两个元音字母都是 a（s-a-l-a-d），第二个 a 因为不在重读音节里，弱读成轻音 /ə/，拼写别误写成 ed",
+    "tip": "s + a + l + a + d（前后对称两个 a）→ 蔬菜水果沙拉"
+  },
+  "spaghetti": {
+    "chunks": "spa · ghet · ti",
+    "ipa": "/spəˈɡeti/",
+    "blend": "spa /spə/ + ghet（意大利借词 gh 发硬音 /ɡ/，读 /ˈɡet/）+ ti /i/",
+    "when": "外来美食词特殊规律：gh 在词首或音节开头读 /ɡ/（h 静音不读，用来挡住 e 防止 g 变成 /dʒ/！如 ghost 幽灵）",
+    "tip": "spa + ghet(gh读g) + ti → 细长爽滑的意大利面"
+  },
+  "helmet": {
+    "chunks": "hel · met",
+    "ipa": "/ˈhelmɪt/",
+    "blend": "hel 闭音节短音 /ˈhel/ + met 闭音节轻读 /mɪt/",
+    "when": "标准 VC·CV 双闭音节词：两个音节中间隔着两个辅音 l 和 m，从中间切开 hel-met，前后两个 e 都很规整！",
+    "tip": "hel(保护 head 头) + met → 骑车必戴的安全头盔"
+  },
+  "finish line": {
+    "chunks": "fin · ish  line",
+    "ipa": "/ˈfɪnɪʃ laɪn/",
+    "blend": "fin 短音 /ˈfɪn/ + ish（sh 发卷舌摩擦音 /ʃ/）+ line（i_e 魔法 e 发长音 /laɪn/）",
+    "when": "sh 组合永远发“嘘”音 /ʃ/（如 fish、wash、brush）；line 是典型 i_e 长音词；比赛冲刺终点线用 cross the finish line",
+    "tip": "finish(完成结束) + line(线) → 比赛冲刺的终点线"
+  },
+  "control": {
+    "chunks": "con · trol",
+    "ipa": "/kənˈtroʊl/",
+    "blend": "前缀 con 弱读 /kən/ + trol（tr 连缀 + ol 长音 /ˈtroʊl/）",
+    "when": "前缀 con- 在非重读第一音节统一弱读为 /kən/（如 computer、connect）；o 在词尾 l 前常发长音 /oʊ/（如 roll、gold、cold）",
+    "tip": "con + trol → 稳稳控制住手脚动作"
+  },
+  "mind": {
+    "chunks": "mind",
+    "ipa": "/maɪnd/",
+    "blend": "m /m/ + ind 特殊闭音节组合发长音 /aɪnd/",
+    "when": "记住 -ind 家族特殊长音规律：虽然没有魔法 e，但在 -ind 结尾的小词里 i 全都发长音 /aɪ/（如 find 找到、kind 善良、behind 在后面）！",
+    "tip": "m + ind(同 kind/find) → 动脑筋思考的头脑心思"
+  },
+  "champion": {
+    "chunks": "cham · pi · on",
+    "ipa": "/ˈtʃæmpiən/",
+    "blend": "cham（ch 发 /tʃ/，读 /ˈtʃæm/）+ pi /pi/ + on 弱读 /ən/",
+    "when": "注意 m 在字母 p 前面（双唇音同化：m 和 p 都是闭嘴唇发的音，所以拼写是 mp 而不是 np，如 jump、camp、lamp）！",
+    "tip": "cham + pi + on → 站上最高领奖台的冠军"
+  },
+  "give up": {
+    "chunks": "give  up",
+    "ipa": "/ɡɪv ʌp/",
+    "blend": "give（特例词：i 发短音 /ɡɪv/）+ up 闭音节短音 /ʌp/",
+    "when": "英语单词绝不以单独字母 v 结尾，所以 give、live、have 末尾的 e 只是为了垫底保护 v，前面的元音仍读短音！口语连读成 /ɡɪˈvʌp/",
+    "tip": "give(交出) + up(向上举手) → 绝不轻言放弃（never give up）"
+  },
+  "train": {
+    "chunks": "train",
+    "ipa": "/treɪn/",
+    "blend": "tr 连缀发 /tr/ + ai 字母组合发长音 /eɪ/ + n /n/",
+    "when": "一词多义高频词：名词是“火车”，作动词讲是“刻苦训练（为比赛做准备）”；ai 在词中稳稳发 /eɪ/（如 rain、wait、paint）",
+    "tip": "tr + ai + n → 像火车一样全力冲刺刻苦训练"
+  },
+  "get ready": {
+    "chunks": "get  read · y",
+    "ipa": "/ɡet ˈredi/",
+    "blend": "get 短音 /ɡet/ + read（ea 在此发短音 /ˈred/）+ y /i/",
+    "when": "ea 组合除了发长音 /iː/（eat），在一批常用词里发短音 /e/（如 head 头、bread 面包、weather 天气、ready 准备好）！搭配 get ready for",
+    "tip": "get + ready(ea读短音e) → 为大赛做好准备"
+  },
+  "basement": {
+    "chunks": "base · ment",
+    "ipa": "/ˈbeɪsmənt/",
+    "blend": "词根 base（底部、地基，a_e 发 /ˈbeɪs/）+ 名词后缀 ment /mənt/",
+    "when": "后缀 -ment 直接加在词根后构成名词，且不改变前面词根的拼写（如 excitement、movement、equipment）",
+    "tip": "base(最底下地基) + ment → 房子最底层的地下室"
+  },
+  "balcony": {
+    "chunks": "bal · co · ny",
+    "ipa": "/ˈbælkəni/",
+    "blend": "bal 短音 /ˈbæl/ + co 弱读 /kə/ + ny 词尾读 /ni/",
+    "when": "辅音字母 + y 结尾的名词变复数铁律：把 y 变成 i 再加 es（balcony → balconies，city → cities）",
+    "tip": "bal + co + ny → 可以晒太阳看风景的阳台"
+  },
+  "float": {
+    "chunks": "float",
+    "ipa": "/floʊt/",
+    "blend": "fl 连缀 /fl/ + oa 字母组合发长音 /oʊ/ + t /t/",
+    "when": "双元音口诀“两个元音并排走，前一个说话读本音”：oa 在词中固定发字母 o 的本音 /oʊ/（如 boat 小船、coat 外套、road 马路、soap 肥皂）！",
+    "tip": "fl(飞飘) + oat(同 boat 小船) → 像小船一样漂浮起来"
+  },
+  "relax": {
+    "chunks": "re · lax",
+    "ipa": "/rɪˈlæks/",
+    "blend": "前缀 re 弱读 /rɪ/ + lax 闭音节 a 发梅花音 /ˈlæks/（x 发 /ks/）",
+    "when": "字母 x 在词尾固定发两个音的组合 /ks/（如 box、six、fox、fix）；放学或周末休息放松一下就用 relax",
+    "tip": "re + lax → 卸下书包舒舒服服放松一下"
+  },
+  "fasten": {
+    "chunks": "fas · ten",
+    "ipa": "/ˈfæsən/",
+    "blend": "fas 读 /ˈfæs/ + ten（注意中间的 t 静音不读！直接读 /ən/）",
+    "when": "静音字母 t 规律：在 -sten 和 -stle 结尾的词里，中间的 t 永远不发音（如 listen 听、castle 城堡、whistle 口哨、fasten 系牢）！拼写千万要把 t 写上",
+    "tip": "fast(紧紧固定) + en(动词后缀) → 把安全带系牢扣紧"
+  },
+  "ladder": {
+    "chunks": "lad · der",
+    "ipa": "/ˈlædər/",
+    "blend": "lad 闭音节梅花音 /ˈlæd/ + der 卷舌尾音 /ər/",
+    "when": "短元音闭音节 + er 双写规律：前面 a 读短音 /æ/，中间双写 dd 再加 er（对比 matter、butter，规律完全一致！）",
+    "tip": "lad + der（中间双写 dd 像梯子的两根竖杆）→ 爬高用的梯子"
+  },
+  "garden": {
+    "chunks": "gar · den",
+    "ipa": "/ˈɡɑːrdən/",
+    "blend": "gar（ar 卷舌长音 /ˈɡɑːr/）+ den 弱读 /dən/",
+    "when": "ar 在词首或词中重读音节固定发 /ɑːr/（如 park 公园、farm 农场、dark 黑暗），按音节 gar-den 切开一拼就会",
+    "tip": "gar + den → 种满花草树木的大花园"
+  },
+  "view": {
+    "chunks": "view",
+    "ipa": "/vjuː/",
+    "blend": "v 咬下唇浊音 /v/ + iew 组合整体发 /juː/",
+    "when": "特殊字母组合 iew 读 /juː/（同根词 review 复习、interview 采访，全都共享 view“看”这个词根！）",
+    "tip": "v + iew → 站在摩天轮高处看到的美丽风景视野"
+  },
+  "ordinary": {
+    "chunks": "or · di · nar · y",
+    "ipa": "/ˈɔːrdəneri/",
+    "blend": "or 卷舌长音 /ˈɔːr/ + di /də/ + nar /ner/ + y /i/",
+    "when": "or 在重读音节发圆唇卷舌音 /ɔːr/（如 sport、short、morning）；表示“普普通通、平平常常”（反义词 unusual / special）",
+    "tip": "or + di + nary → 平平常常、普普通通的"
+  },
+  "village": {
+    "chunks": "vil · lage",
+    "ipa": "/ˈvɪlɪdʒ/",
+    "blend": "vil 闭音节短音 /ˈvɪl/ + lage（名词后缀 -age 固定弱读为 /ɪdʒ/）",
+    "when": "多音节词尾的 -age 不读 /eɪdʒ/，而统一弱读为短音 /ɪdʒ/（如 orange 橙子、message 消息、package 包裹、language 语言），且双写 ll",
+    "tip": "vil + lage（双写 ll 像村口两棵树）→ 宁静的小村庄"
+  },
+  "inventor": {
+    "chunks": "in · ven · tor",
+    "ipa": "/ɪnˈventər/",
+    "blend": "in /ɪn/ + ven 重读 /ˈven/ + tor 职业后缀读 /tər/",
+    "when": "动词 invent（发明）+ 人称后缀 -or！记住以 t 结尾的动词变“……家/者”时，常加 -or 而不是 -er（如 actor 演员、director 导演、visitor 访客）",
+    "tip": "invent(发明) + or(人) → 造出热气球的大发明家"
+  },
+  "flight": {
+    "chunks": "flight",
+    "ipa": "/flaɪt/",
+    "blend": "fl 连缀 /fl/ + igh 三字母组合发长音 /aɪ/ + t /t/",
+    "when": "黄金组合 igh 铁律：igh 三个字母捆绑在一起，gh 永远静音不读，整体只发长音 /aɪ/（如 light 灯光、night 夜晚、high 高、right 正确）！由 fly（飞）变来的名词",
+    "tip": "fl(飞 fly) + igh(/aɪ/) + t → 飞上蓝天的飞行航程"
+  },
+  "canal": {
+    "chunks": "ca · nal",
+    "ipa": "/kəˈnæl/",
+    "blend": "ca 首音节弱读 /kə/ + nal 重读闭音节 /ˈnæl/",
+    "when": "注意重音在第二个音节 nal 上，所以第一个 a 弱读成 /ə/，第二个 a 才读响亮的梅花音 /æ/；指人工开凿通船的“运河”",
+    "tip": "can(能通船) + al → 小船代替汽车的水上运河"
+  },
+  "basket": {
+    "chunks": "bas · ket",
+    "ipa": "/ˈbæskɪt/",
+    "blend": "bas 闭音节 /ˈbæs/ + ket 闭音节轻读 /kɪt/",
+    "when": "和 helmet 一样是标准 VC·CV 双闭音节切分（bas-ket）：s 和 k 两个辅音一人分一半，拼写和读音严丝合缝！（加上 ball 就是 basketball 篮球）",
+    "tip": "bas + ket（篮球 basketball 的前半截）→ 装东西的篮子"
+  },
+  "director": {
+    "chunks": "di · rec · tor",
+    "ipa": "/dəˈrektər/",
+    "blend": "di /də/ + rec 重读短音 /ˈrek/ + tor 职业后缀 /tər/",
+    "when": "和刚学的 inventor 完全同一套构词法：动词 direct（指导、导演）+ 职业后缀 -or（不写 -er）！",
+    "tip": "direct(指挥指导) + or(人) → 拍电影的大导演"
+  },
+  "autograph": {
+    "chunks": "au · to · graph",
+    "ipa": "/ˈɔːtəɡræf/",
+    "blend": "前缀 auto（自己，au 发 /ˈɔː/）+ 词根 graph（写、画，ph 发 /f/ 读 /ɡræf/）",
+    "when": "两大万能希腊词根组合：① auto- 表示“自己、自动”（如 automatic 自动的）；② graph 表示“写”（ph 两个字母永远发唇齿音 /f/，如 photo 照片、elephant 大象）！",
+    "tip": "auto(亲手自己) + graph(写名字) → 明星亲笔签名"
+  },
+  "animated": {
+    "chunks": "an · i · mat · ed",
+    "ipa": "/ˈænɪmeɪtɪd/",
+    "blend": "词根 anim（生命、活力 /ˈænɪm/）+ ate 动词后缀 /eɪt/ + ed 形容词后缀 /ɪd/",
+    "when": "词根 anim 意思是“有生命的”（所以动物叫 animal！）；让画出来的角色“活起来动起来”的电影就是 animated film（动画电影）",
+    "tip": "anim(同 animal 活蹦乱跳) + ated → 让画面活起来的动画的"
+  },
+  "character": {
+    "chunks": "char · ac · ter",
+    "ipa": "/ˈkærəktər/",
+    "blend": "char（希腊词源 ch 发 /k/，读 /ˈkær/）+ ac /ək/ + ter /tər/",
+    "when": "再次遇到希腊词源 ch 发 /k/ 家族（同 technology、schedule、school）！开头读 /ˈkær/ 千万别读成 /tʃ/；指电影或故事里的“角色、人物”",
+    "tip": "ch(读k) + a + rac + ter → 动画片里个性鲜明的角色人物"
+  },
+  "award": {
+    "chunks": "a · ward",
+    "ipa": "/əˈwɔːrd/",
+    "blend": "a 首音节弱读 /ə/ + ward（w 后的 ar 变音发圆唇 /ˈwɔːrd/）",
+    "when": "特殊变音规律：ar 平时读 /ɑːr/（car），但只要前面紧挨着字母 w，嘴唇就要收圆读成 /wɔːr/（如 warm 温暖、war 战争、award 奖项）！",
+    "tip": "a + ward → 电影获奖捧回来的大奖杯奖项"
+  },
+  "company": {
+    "chunks": "com · pa · ny",
+    "ipa": "/ˈkʌmpəni/",
+    "blend": "com（此处 o 发短音 /ʌ/，读 /ˈkʌm/）+ pa /pə/ + ny /ni/",
+    "when": "部分高频词里字母 o 在 m、n、v 前发短音 /ʌ/（如 come 来、some 一些、month 月份、love 爱、company 公司），且 m 在 p 前双唇同化写 mp",
+    "tip": "com(大家聚一起) + pa + ny → 一起工作拍电影的公司"
+  },
+  "binoculars": {
+    "chunks": "bi · noc · u · lars",
+    "ipa": "/bɪˈnɑːkjələrz/",
+    "blend": "前缀 bi（两个 /bɪ/）+ noc /ˈnɑːk/ + u /jə/ + lars /lərz/",
+    "when": "超好记数字前缀 bi- 表示“二、双”（如 bicycle 两轮自行车）；因为望远镜有左右两个镜筒，和 chopsticks、glasses 一样常加 -s 用复数！",
+    "tip": "bi(两个镜筒，同 bike) + nocu + lars → 双筒望远镜"
+  },
+  "insect": {
+    "chunks": "in · sect",
+    "ipa": "/ˈɪnsekt/",
+    "blend": "in 闭音节短音 /ˈɪn/ + sect（词根“切分一节一节” /sekt/）",
+    "when": "词根 sect 表示“切成一段段”（如 section 段落/部分）；昆虫身体分成头、胸、腹一节一节，所以叫 in-sect！前后两个闭音节拼读完全规则",
+    "tip": "in + sect(身体分成一节节) → 六条腿的小昆虫"
+  },
+  "friendship": {
+    "chunks": "friend · ship",
+    "ipa": "/ˈfrendʃɪp/",
+    "blend": "词根 friend（ie 特殊发短音 /e/，读 /ˈfrend/）+ 后缀 ship（关系状态 /ʃɪp/）",
+    "when": "抽象名词后缀 -ship 加在表示人的词后面，表示“……关系或身份”（如 friend 朋友 → friendship 友谊，champion 冠军 → championship 锦标赛）",
+    "tip": "friend(好朋友) + ship(友谊的小船) → 珍贵的友谊"
+  },
+  "unusual": {
+    "chunks": "un · u · su · al",
+    "ipa": "/ʌnˈjuːʒuəl/",
+    "blend": "否定前缀 un（不 /ʌn/）+ u 开音节本音 /ˈjuː/ + su（s 遇 u 发 /ʒ/）+ al /əl/",
+    "when": "万能反义前缀 un- 加在形容词前直接变成“不……”（如 happy → unhappy，usual 寻常的 → unusual 不寻常的）；注意第二个 u 发 /juː/，所以前面用 an unusual",
+    "tip": "un(不) + usual(寻常普通的) → 与众不同、不寻常的"
+  },
+  "hidden": {
+    "chunks": "hid · den",
+    "ipa": "/ˈhɪdən/",
+    "blend": "hid 闭音节 i 发短音 /ˈhɪd/ + den 过去分词后缀 /ən/",
+    "when": "由动词 hide（藏起来，i_e 长音 /haɪd/）去 e 双写 d 加 -en 变来的形容词！因为双写了 dd 变成闭音节，原来的长音 /aɪ/ 立刻变回短音 /ɪ/！",
+    "tip": "hide(躲藏) 变短音双写 dd + en → 悄悄隐藏在森林里的"
+  },
+  "raincoat": {
+    "chunks": "rain · coat",
+    "ipa": "/ˈreɪnkoʊt/",
+    "blend": "rain（ai 发长音 /reɪn/）+ coat（oa 发长音 /koʊt/）",
+    "when": "堪称自然拼读长元音教科书级合成词：前半截 rain 用 ai 发 /eɪ/，后半截 coat 用 oa 发 /oʊ/，两词直接拼在一起就是“雨衣”！",
+    "tip": "rain(下雨) + coat(外套) → 下雨天穿的防水雨衣"
+  },
+  "energy": {
+    "chunks": "en · er · gy",
+    "ipa": "/ˈenərdʒi/",
+    "blend": "en 短音 /ˈen/ + er 卷舌 /ər/ + gy（g 遇 y 变软音读 /dʒi/）",
+    "when": "再次印证软音 g 铁律：g 后面紧跟 y 时一定发 /dʒ/（如 gym 体育馆、technology 技术、energy 能量）",
+    "tip": "en + er + gy(软音dʒi) → 点亮万家灯火的清洁能源能量"
+  },
+  "survive": {
+    "chunks": "sur · vive",
+    "ipa": "/sərˈvaɪv/",
+    "blend": "sur（ur 卷舌弱读 /sər/）+ vive（词根 viv“活”，i_e 魔法 e 发长音 /ˈvaɪv/）",
+    "when": "拉丁词根 viv 表示“生命、活着”（如 vivid 生动的）；ur 组合读卷舌 /ər/，后半截 i_e 读 /aɪv/，表示在严酷环境中“存活、生存下来”",
+    "tip": "sur(越过难关) + vive(活着) → 顽强生存下来"
+  }
+};
+
     const state = {
+      activeDateKey: "",
       currentDay: 1,
       parentPin: "0000",
       soundOn: true,
@@ -3538,14 +4495,22 @@
       recognition: null,
       accumulatedFinal: "",
       transcript: "",
+      modelPlaying: false,
+      modelListened: false,
+      modelSentIdx: -1,
+      modelWatchdogId: null,
       readingAttempts: 0,
       readingSeconds: 0,
+      todayPronunIssues: [],
+      pronunBank: [],
       quizWrongCount: 0,
       quizAnswers: {},
       vocabQueue: [],
       vocabIdx: 0,
       vocabSubStep: 0,
       vocabErrors: {},
+      vocabWeakBank: [],
+      vocabReinforcedOnce: {},
       webhookUrl: "",
       lastReportText: "",
       completedDays: [],
@@ -3571,13 +4536,16 @@
           mathResets: state.mathResets,
           mathWrongList: state.mathWrongList,
           mathDotStates: state.mathDotStates,
+          modelListened: state.modelListened,
           readingAttempts: state.readingAttempts,
           readingSeconds: state.readingSeconds,
+          todayPronunIssues: state.todayPronunIssues,
           transcript: state.transcript,
           quizWrongCount: state.quizWrongCount,
           vocabIdx: state.vocabIdx,
           vocabSubStep: state.vocabSubStep,
-          vocabErrors: state.vocabErrors
+          vocabErrors: state.vocabErrors,
+          vocabReinforcedOnce: state.vocabReinforcedOnce
         };
         localStorage.setItem("ww3_daily_checkpoint", JSON.stringify(snap));
       } catch (e) {}
@@ -3603,33 +4571,42 @@
         if (Array.isArray(savedHist)) state.historyLogs = savedHist;
         const savedPending = JSON.parse(localStorage.getItem("ww3_pending_sync") || "[]");
         if (Array.isArray(savedPending)) state.pendingSync = savedPending;
+        const savedPronun = JSON.parse(localStorage.getItem("ww3_pronun_bank") || "[]");
+        if (Array.isArray(savedPronun)) state.pronunBank = savedPronun;
+        const savedVWeak = JSON.parse(localStorage.getItem("ww3_vocab_weak_bank") || "[]");
+        if (Array.isArray(savedVWeak)) state.vocabWeakBank = savedVWeak;
       } catch (e) {}
     }
 
-    // 检查是否跨过午夜到了新的一天（兼容 iPad 后台常驻不刷新页面的情况）
-    function checkDayRollover() {
+    // 检查是否跨过午夜到了新的一天（仅在首次启动或真实跨过 00:00 时翻篇，绝不在同日切换窗口焦点/麦克风弹窗时误重置关卡）
+    function checkDayRollover(isInitialBoot) {
+      const nowDate = todayKey();
+      if (!isInitialBoot && state.activeDateKey === nowDate) {
+        return false;
+      }
+      state.activeDateKey = nowDate;
       try {
         const lastPassDate = localStorage.getItem("ww3_last_pass_date");
         const lastPassDay = parseInt(localStorage.getItem("ww3_last_pass_day"), 10);
-        if (lastPassDate && lastPassDate !== todayKey() && !isNaN(lastPassDay)) {
+        if (lastPassDate && lastPassDate !== nowDate && !isNaN(lastPassDay)) {
           if (state.currentDay === lastPassDay && lastPassDay < 47) {
             state.currentDay = lastPassDay + 1;
             localStorage.setItem("ww3_day", String(state.currentDay));
           }
           localStorage.removeItem("ww3_last_pass_date");
+          localStorage.removeItem("ww3_today_report_json");
           clearSessionCheckpoint();
-          if (!state.isRecording) {
+          if (!isInitialBoot && !state.isRecording) {
             resetAll(false);
           }
           return true;
         }
-        // 若未通关但跨天了，也清理昨日半途缓存并更新顶栏日期
         const rawSnap = localStorage.getItem("ww3_daily_checkpoint");
         if (rawSnap) {
           const snap = JSON.parse(rawSnap);
-          if (snap && snap.date && snap.date !== todayKey()) {
+          if (snap && snap.date && snap.date !== nowDate) {
             clearSessionCheckpoint();
-            if (!state.isRecording) resetAll(false);
+            if (!isInitialBoot && !state.isRecording) resetAll(false);
             return true;
           }
         }
@@ -3848,8 +4825,7 @@
       $("mathTagLabel").textContent = `第一关 · 共 10 道口算题（第 ${Math.min(state.mathStreak + 1, 10)} / 10 题）`;
       $("mathExpr").textContent = `${expr} =`;
       $("mathInput").value = "";
-      $("mathInput").focus();
-      renderMathDots();
+            renderMathDots();
       updateNav();
     }
 
@@ -3892,7 +4868,7 @@
           // 刚才做错过、现在自己改对了：展示标准方法 + 简便巧算讲解，点“明白了”再进下一题
           playTone("ok");
           fb.className = "feedback";
-          $("mathExpr").textContent = `${state.mathOpText} = ${state.mathTarget}`;
+          $("mathExpr").textContent = `${state.mathOpText} =`; $("mathInput").value = String(state.mathTarget);
           $("mathInputRow").classList.add("hidden");
           $("mathRuleHint").classList.add("hidden");
           $("mathExplainHead").textContent = `✓ 自己改对啦！${state.mathOpText} = ${state.mathTarget}`;
@@ -3940,8 +4916,7 @@
         void arena.offsetWidth;
         arena.classList.add("shake");
         $("mathInput").value = "";
-        $("mathInput").focus();
-        fb.className = "feedback show err";
+                fb.className = "feedback show err";
         fb.textContent = `得数 ${num} 不太对哦，再仔细算一遍这道题！（小提示：${state.mathHintTip}）`;
       }
     }
@@ -3952,13 +4927,117 @@
       return Math.max(11, Math.min(18, Math.round(wc * 0.13)));
     }
 
+    function splitPassageSentences(passage) {
+      const lines = passage.split(/\n+/).filter(Boolean);
+      const out = [];
+      lines.forEach((line, lIdx) => {
+        const parts = line.match(/[^.!?]+[.!?]+["']*|.+/g) || [line];
+        parts.forEach((p, pIdx) => {
+          out.push({ text: p.trim(), brAfter: pIdx === parts.length - 1 && lIdx < lines.length - 1 });
+        });
+      });
+      return out;
+    }
+
+    function renderPassageSentences(activeSentIdx) {
+      const lesson = getCurrentLesson();
+      const sents = splitPassageSentences(lesson.passage);
+      const box = $("readingPassage");
+      box.innerHTML = "";
+      sents.forEach((item, idx) => {
+        const span = document.createElement("span");
+        span.className = "reader-sent" + (idx === activeSentIdx ? " speaking" : "");
+        span.textContent = item.text + " ";
+        span.title = "点击可单句听标准美音";
+        span.style.cursor = "pointer";
+        span.addEventListener("click", () => {
+          if (state.isRecording || state.modelPlaying) return;
+          speakDeepUS(item.text, 0.85, null);
+        });
+        box.appendChild(span);
+        if (item.brAfter) {
+          box.appendChild(document.createElement("br"));
+          box.appendChild(document.createElement("br"));
+        }
+      });
+      return sents;
+    }
+
+    function stopModelReading(markCompleted) {
+      clearTimeout(state.modelWatchdogId);
+      state.modelPlaying = false;
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      renderPassageSentences(-1);
+      if (markCompleted) {
+        state.modelListened = true;
+        saveSessionCheckpoint();
+        playTone("ok");
+        $("modelReadStatus").textContent = "✓ 已听完标准低音美音示范（点任意句子也可单独复听）";
+        $("modelPlayBtn").textContent = "🔊 再听一遍领读";
+        $("recHint").textContent = "第 2 步：现在轮到你啦！点下方按钮开始大声朗读，读完再点一下结束";
+        $("recToggleBtn").disabled = false;
+      } else {
+        $("modelPlayBtn").textContent = state.modelListened ? "🔊 再听一遍领读" : "🔊 播放标准美音领读";
+      }
+    }
+
+    function toggleModelReading() {
+      if (state.isRecording) return;
+      if (state.modelPlaying) {
+        stopModelReading(false);
+        $("modelReadStatus").textContent = state.modelListened
+          ? "已暂停领读（可随时重听，或直接在下方开始自己朗读）"
+          : "已暂停领读，请点击右侧按钮完整听完一遍标准美音示范";
+        return;
+      }
+      const lesson = getCurrentLesson();
+      const sents = splitPassageSentences(lesson.passage);
+      if (!sents.length) {
+        stopModelReading(true);
+        return;
+      }
+      state.modelPlaying = true;
+      $("modelPlayBtn").textContent = "⏹️ 停止领读";
+      $("modelReadStatus").textContent = `正在用标准低音美音领读（共 ${sents.length} 句）...`;
+
+      let idx = 0;
+      const playNextSentence = () => {
+        if (!state.modelPlaying) return;
+        if (idx >= sents.length) {
+          stopModelReading(true);
+          return;
+        }
+        renderPassageSentences(idx);
+        const curText = sents[idx].text;
+        const wc = curText.split(/\s+/).length;
+        // 防卡死保护计时器：万一系统语音未触发 onend，按句长自动推进下一句，绝不卡死
+        clearTimeout(state.modelWatchdogId);
+        const maxWaitMs = Math.max(4500, wc * 720 + 1800);
+        let advanced = false;
+        const goNext = () => {
+          if (advanced || !state.modelPlaying) return;
+          advanced = true;
+          clearTimeout(state.modelWatchdogId);
+          idx++;
+          setTimeout(playNextSentence, 140);
+        };
+        state.modelWatchdogId = setTimeout(goNext, maxWaitMs);
+        speakDeepUS(curText, 0.86, goNext);
+      };
+      playNextSentence();
+    }
+
     function initStage2() {
+      stopModelReading(false);
       const lesson = getCurrentLesson();
       $("readingTitle").textContent = `第二关 · ${lesson.unit}`;
       const words = lesson.passage.trim().split(/\s+/).length;
       $("readingWordCount").textContent = `${words} 词`;
-      $("readingPassage").textContent = lesson.passage;
+      renderPassageSentences(-1);
       $("readingQuizBlock").classList.add("hidden");
+      $("pronunDiagCard").classList.add("hidden");
       $("readingFeedback").className = "feedback";
       $("recFallbackBtn").classList.add("hidden");
       $("recToggleBtn").classList.remove("recording");
@@ -3966,6 +5045,17 @@
       $("waveBars").classList.remove("active");
       $("recTranscript").textContent = "朗读时的语音识别会同步显示在这里";
       $("recTimer").textContent = "准备就绪";
+      if (state.modelListened) {
+        $("modelReadStatus").textContent = "✓ 已完成标准美音领读（点任意句子可单句跟读）";
+        $("modelPlayBtn").textContent = "🔊 再听一遍领读";
+        $("recHint").textContent = "第 2 步：点一下开始大声朗读，整段读完再点一下结束";
+        $("recToggleBtn").disabled = false;
+      } else {
+        $("modelReadStatus").textContent = "第 1 步：先听一遍标准低音美音领读，眼睛跟着高亮句子看";
+        $("modelPlayBtn").textContent = "🔊 播放标准美音领读";
+        $("recHint").textContent = "第 2 步：听完上方标准美音领读后，自动解锁开始朗读";
+        $("recToggleBtn").disabled = true;
+      }
       state.isRecording = false;
       state.accumulatedFinal = "";
       state.transcript = "";
@@ -3990,10 +5080,24 @@
       }
     }
 
+    function canUseSpeechRecognitionSafely() {
+      try {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) return false;
+        // 在预览内嵌沙盒窗口（origin === 'null' 或跨域 iframe）及本地 file:// 下，Chromium 调用 webkitSpeechRecognition.start() 会导致子框架崩溃重载跳回第一关
+        if (window.origin === "null" || !window.isSecureContext) return false;
+        if (window.location && !/^https?:$/i.test(window.location.protocol)) return false;
+        if (window.self !== window.top) return false;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function startSpeechChunk() {
       if (!state.isRecording) return;
+      if (!canUseSpeechRecognitionSafely()) return;
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) return;
       try {
         const rec = new SpeechRec();
         rec.lang = "en-US";
@@ -4057,6 +5161,7 @@
       const minSec = getMinReadSeconds(getCurrentLesson());
 
       if (!state.isRecording) {
+        stopModelReading(false);
         state.isRecording = true;
         state.readingAttempts++;
         state.recSeconds = 0;
@@ -4068,7 +5173,9 @@
         btn.textContent = "读完了，点击结束";
         wave.classList.add("active");
         $("recTimer").textContent = "00:00";
-        $("recTranscript").textContent = "正在计时朗读，读完点上方红色按钮结束";
+        $("recTranscript").textContent = canUseSpeechRecognitionSafely()
+          ? "正在实时语音识别朗读，读完点上方红色按钮结束"
+          : "正在计时朗读中（预览/本地窗口已自动启用防闪退计时模式；正式网址打开自动启用语音识别）";
 
         startSpeechChunk();
 
@@ -4087,28 +5194,156 @@
       }
     }
 
+    const STOP_WORDS = new Set([
+      "they", "them", "their", "there", "these", "those", "this", "that", "with", "from", "have", "hasn",
+      "haven", "doesn", "don", "isn", "aren", "wasn", "weren", "very", "also", "some", "many", "much",
+      "more", "most", "other", "into", "onto", "over", "under", "after", "before", "when", "where", "what",
+      "which", "your", "ours", "hers", "then", "than", "just", "only", "well", "here", "lots", "each"
+    ]);
+    const UK_US_MAP = {
+      "colour": "color", "colours": "colors", "colourful": "colorful",
+      "favourite": "favorite", "favourites": "favorites",
+      "practise": "practice", "practised": "practiced",
+      "kilometres": "kilometers", "kilometre": "kilometer",
+      "metres": "meters", "metre": "meter",
+      "theatre": "theater", "theatres": "theaters",
+      "centre": "center", "centres": "centers",
+      "travelling": "traveling", "travelled": "traveled",
+      "jewellery": "jewelry", "programme": "program", "programmes": "programs"
+    };
+
+    function normalizeAscii(str) {
+      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function analyzePronunciation(passage, transcriptStr, lesson) {
+      const spokenNorm = normalizeAscii(transcriptStr);
+      const spokenTokens = new Set(spokenNorm.replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean));
+      if (spokenTokens.size < 4) return [];
+
+      // 提取课文中值得关注的实词（优先核心新词 + >=4字母实词，排除虚词和纯人名对话标签）
+      const rawWords = passage.replace(/^[A-Za-z]+:/gm, " ").match(/[A-Za-zÀ-ÿ]{4,}/g) || [];
+      const seen = new Set();
+      const candidates = [];
+      lesson.words.forEach(w => {
+        const clean = w.word.trim();
+        if (!clean.includes(" ")) {
+          seen.add(clean.toLowerCase());
+          candidates.push(clean);
+        }
+      });
+      rawWords.forEach(w => {
+        const low = normalizeAscii(w);
+        if (low.length < 4 || STOP_WORDS.has(low) || seen.has(low)) return;
+        seen.add(low);
+        candidates.push(w);
+      });
+
+      const issues = [];
+      candidates.forEach(origWord => {
+        const low = normalizeAscii(origWord);
+        const usEquiv = UK_US_MAP[low] || low;
+        const stem = low.length > 5 ? low.replace(/(ing|ed|es|s)$/, "") : low;
+        const matched = spokenTokens.has(low) || spokenTokens.has(usEquiv) ||
+          (stem.length >= 4 && Array.from(spokenTokens).some(t => t.startsWith(stem)));
+        if (!matched) {
+          issues.push(origWord);
+        }
+      });
+      // 优先排列高价值核心实词（长词与重点词优先，专有名词排后），保留前 8 个最值得跟读正音的词
+      const targetSet = new Set(lesson.words.map(w => w.word.toLowerCase()));
+      issues.sort((a, b) => {
+        const aTarget = targetSet.has(a.toLowerCase()) ? 1 : 0;
+        const bTarget = targetSet.has(b.toLowerCase()) ? 1 : 0;
+        if (aTarget !== bTarget) return bTarget - aTarget;
+        const aProper = /^[A-ZÀ-Ý]/.test(a) ? 1 : 0;
+        const bProper = /^[A-ZÀ-Ý]/.test(b) ? 1 : 0;
+        if (aProper !== bProper) return aProper - bProper;
+        return b.length - a.length;
+      });
+      return issues.slice(0, 8);
+    }
+
+    function recordPronunIssuesToBank(wordsList, lesson) {
+      if (!wordsList || !wordsList.length) return;
+      const dKey = todayKey();
+      wordsList.forEach(w => {
+        const key = w.toLowerCase();
+        const existing = state.pronunBank.find(item => item.word.toLowerCase() === key);
+        if (existing) {
+          existing.count = (existing.count || 1) + 1;
+          existing.lastDate = dKey;
+          existing.unit = `Day ${String(lesson.day).padStart(2, "0")} · ${lesson.unit}`;
+        } else {
+          state.pronunBank.push({
+            word: w,
+            unit: `Day ${String(lesson.day).padStart(2, "0")} · ${lesson.unit}`,
+            count: 1,
+            lastDate: dKey
+          });
+        }
+      });
+      try {
+        localStorage.setItem("ww3_pronun_bank", JSON.stringify(state.pronunBank));
+      } catch (e) {}
+    }
+
+    function renderPronunDiagnosis(issues) {
+      const box = $("pronunDiagCard");
+      box.innerHTML = "";
+      if (!issues.length) {
+        box.classList.add("hidden");
+        return;
+      }
+      const title = document.createElement("div");
+      title.className = "pronun-title";
+      title.textContent = "🎯 读音诊断：以下词汇刚才识别不够清晰，点一下听标准低音美音跟读巩固（已自动汇入复习表）：";
+      const chips = document.createElement("div");
+      chips.className = "pronun-chips";
+      issues.forEach(w => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pronun-chip";
+        btn.textContent = `🔊 ${w}`;
+        btn.addEventListener("click", () => speakDeepUS(w, 0.78, null));
+        chips.appendChild(btn);
+      });
+      box.append(title, chips);
+      box.classList.remove("hidden");
+    }
+
     function evaluateReading() {
       const lesson = getCurrentLesson();
       const minSec = getMinReadSeconds(lesson);
-      const targetWords = lesson.passage.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter(w => w.length > 2);
+      const targetWords = normalizeAscii(lesson.passage).replace(/[^a-z\s]/g, " ").split(/\s+/).filter(w => w.length > 2);
       const uniqueTargets = Array.from(new Set(targetWords));
-      const spoken = state.transcript.toLowerCase();
+      const spoken = normalizeAscii(state.transcript);
       const fb = $("readingFeedback");
 
       let hit = 0;
       if (spoken.length > 5) {
-        uniqueTargets.forEach(w => { if (spoken.includes(w)) hit++; });
+        uniqueTargets.forEach(w => {
+          const us = UK_US_MAP[w] || w;
+          if (spoken.includes(w) || spoken.includes(us)) hit++;
+        });
       }
       const ratio = Math.round((hit / Math.max(uniqueTargets.length, 1)) * 100);
 
-      // 双通道平滑判定：只要语音匹配 >= 40%，或者实际朗读时长已达到本篇合理下限 minSec，即顺畅过关，绝不因 iPad 语音服务偶发掉字卡住孩子
       if (ratio >= 40 || state.recSeconds >= minSec) {
         state.readingSeconds = state.recSeconds;
+        if (spoken.length > 10) {
+          state.todayPronunIssues = analyzePronunciation(lesson.passage, state.transcript, lesson);
+          recordPronunIssuesToBank(state.todayPronunIssues, lesson);
+          renderPronunDiagnosis(state.todayPronunIssues);
+        } else {
+          state.todayPronunIssues = [];
+          $("pronunDiagCard").classList.add("hidden");
+        }
         saveSessionCheckpoint();
         playTone("ok");
         fb.className = "feedback show ok";
         const detail = ratio > 0 ? `用时 ${state.recSeconds} 秒 · 识别率 ${ratio}%` : `用时 ${state.recSeconds} 秒`;
-        fb.textContent = `朗读完成（${detail}），请回答下方 2 道理解题`;
+        fb.textContent = `朗读完成（${detail}），可先点下方黄色词卡跟读正音，再完成 2 道理解题`;
         unlockQuiz();
       } else {
         playTone("err");
@@ -4189,6 +5424,7 @@
       const offsets = [1, 3, 7, 14, 30];
       const reviewWords = [];
       const seen = new Set(lesson.words.map(w => w.word.toLowerCase()));
+      // 1) 家长手动指定的易错加练词
       state.weakWords.forEach(target => {
         const key = target.trim().toLowerCase();
         if (!key || seen.has(key)) return;
@@ -4201,6 +5437,23 @@
           }
         }
       });
+      // 2) 自动调取《自然拼读错词本》中尚未一次盲拼过关的前 2 个高频错词重点攻克
+      [...state.vocabWeakBank]
+        .filter(v => !v.mastered && v.lastDate !== todayKey())
+        .sort((a, b) => (b.count || 0) - (a.count || 0))
+        .slice(0, 2)
+        .forEach(v => {
+          const key = v.word.toLowerCase();
+          if (seen.has(key)) return;
+          for (const c of CURRICULUM) {
+            const found = c.words.find(w => w.word.toLowerCase() === key);
+            if (found) {
+              reviewWords.push({ ...found, isReview: true });
+              seen.add(key);
+              break;
+            }
+          }
+        });
       offsets.forEach(off => {
         const prev = CURRICULUM.find(c => c.day === lesson.day - off);
         if (prev) {
@@ -4226,23 +5479,81 @@
         state.vocabIdx = 0;
         state.vocabSubStep = 0;
         state.vocabErrors = {};
-      } else if (state.vocabIdx >= state.vocabQueue.length) {
-        state.vocabIdx = 0;
-        state.vocabSubStep = 0;
+        state.vocabReinforcedOnce = {};
+      } else {
+        Object.keys(state.vocabReinforcedOnce || {}).forEach(k => {
+          for (const c of CURRICULUM) {
+            const found = c.words.find(w => w.word.toLowerCase() === k);
+            if (found) {
+              state.vocabQueue.push({ ...found, isReview: true });
+              break;
+            }
+          }
+        });
+        if (state.vocabIdx >= state.vocabQueue.length) {
+          state.vocabIdx = 0;
+          state.vocabSubStep = 0;
+        }
       }
       renderVocabStep();
     }
 
-    function speakText(text) {
-      if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = "en-US";
-          u.rate = 0.88;
-          window.speechSynthesis.speak(u);
-        } catch (e) {}
+    // 优选系统最高音质美式低音男声（iPadOS Siri Aaron / Evan / Nathan / Alex / Google US English）
+    let cachedDeepUSVoice = null;
+    function selectBestDeepUSVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const usVoices = voices.filter(v => /^en[-_]US/i.test(v.lang) && !/Zarvox|Trinoids|Whisper|Bells|Organ|Cellos|Boing|Hysterical|Albert|Bad News/i.test(v.name));
+      const preferredMale = [
+        "Evan (Enhanced)", "Nathan (Enhanced)", "Aaron (Enhanced)", "Tom (Enhanced)",
+        "Aaron", "Evan", "Nathan", "Tom", "Alex", "Fred", "Markus", "Guy", "Christopher", "Eric", "Google US English"
+      ];
+      for (const target of preferredMale) {
+        const hit = usVoices.find(v => v.name.toLowerCase().includes(target.toLowerCase()));
+        if (hit) return hit;
       }
+      return usVoices[0] || voices.find(v => /^en/i.test(v.lang)) || null;
+    }
+    if ("speechSynthesis" in window) {
+      try {
+        cachedDeepUSVoice = selectBestDeepUSVoice();
+        window.speechSynthesis.onvoiceschanged = () => {
+          cachedDeepUSVoice = selectBestDeepUSVoice();
+        };
+      } catch (e) {}
+    }
+
+    function speakDeepUS(text, rateOverride, onDone) {
+      if (!("speechSynthesis" in window)) {
+        if (onDone) setTimeout(onDone, 300);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        if (!cachedDeepUSVoice) cachedDeepUSVoice = selectBestDeepUSVoice();
+        if (cachedDeepUSVoice) u.voice = cachedDeepUSVoice;
+        u.lang = "en-US";
+        u.pitch = 0.82; // 沉稳饱满的标准美式低音共振
+        u.rate = rateOverride || 0.86;
+        let finished = false;
+        const finishOnce = () => {
+          if (finished) return;
+          finished = true;
+          if (onDone) onDone();
+        };
+        u.onend = finishOnce;
+        u.onerror = finishOnce;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        if (onDone) setTimeout(onDone, 300);
+      }
+    }
+
+    function speakText(text) {
+      stopModelReading(false);
+      speakDeepUS(text, 0.85, null);
     }
 
     function highlightTargetInSentence(sentence, word) {
@@ -4266,6 +5577,53 @@
       });
       wrap.appendChild(bar);
       return wrap;
+    }
+
+    function getPhonicsInfo(word) {
+      const key = word.trim().toLowerCase();
+      return PHONICS_DB[key] || {
+        chunks: word,
+        ipa: "",
+        blend: `按字母组合顺序慢速拼读：${word}`,
+        when: "留意元音字母组合与词尾后缀发音规律",
+        tip: `结合课文原句语境记忆 ${word}`
+      };
+    }
+
+    function recordVocabWeakness(item) {
+      const key = item.word.toLowerCase();
+      state.vocabErrors[item.word] = (state.vocabErrors[item.word] || 0) + 1;
+      const lesson = getCurrentLesson();
+      const ph = getPhonicsInfo(item.word);
+      const existing = state.vocabWeakBank.find(x => x.word.toLowerCase() === key);
+      if (existing) {
+        existing.count = (existing.count || 1) + 1;
+        existing.mastered = false;
+        existing.lastDate = todayKey();
+      } else {
+        state.vocabWeakBank.push({
+          word: item.word,
+          cn: item.cn,
+          pos: item.pos,
+          chunks: ph.chunks,
+          ipa: ph.ipa,
+          blend: ph.blend,
+          when: ph.when,
+          tip: ph.tip,
+          unit: `Day ${String(lesson.day).padStart(2, "0")} · ${lesson.unit}`,
+          count: 1,
+          lastDate: todayKey()
+        });
+      }
+      // 若本轮尚未安排间隔复测，把该词追加到今日队尾做 1 次隔词闭卷复查，确保真学会
+      if (!state.vocabReinforcedOnce[key]) {
+        state.vocabReinforcedOnce[key] = true;
+        state.vocabQueue.push({ ...item, isReview: true });
+      }
+      try {
+        localStorage.setItem("ww3_vocab_weak_bank", JSON.stringify(state.vocabWeakBank));
+      } catch (e) {}
+      saveSessionCheckpoint();
     }
 
     function renderVocabStep() {
@@ -4333,8 +5691,9 @@
               }, 420);
             } else {
               playTone("err");
+              recordVocabWeakness(item);
               fb.className = "feedback show err";
-              fb.textContent = "意思不对哦，结合刚才那句课文再想一想";
+              fb.textContent = "意思选错啦（已记入自然拼读错词本加强复习），结合刚才那句课文再想一想";
             }
           });
           grid.appendChild(btn);
@@ -4376,13 +5735,9 @@
 
         const inp = document.createElement("input");
         inp.type = "text";
-        inp.className = "word-input-clean";
-        inp.maxLength = item.word.length + 3;
-        inp.placeholder = "键盘输入每个字母";
-        inp.setAttribute("autocomplete", "off");
-        inp.setAttribute("autocorrect", "off");
-        inp.setAttribute("autocapitalize", "off");
-        inp.setAttribute("spellcheck", "false");
+        inp.className = "word-input-clean hidden";
+        inp.readOnly = true;
+        inp.setAttribute("inputmode", "none");
 
         const syncTiles = () => {
           const lettersOnly = inp.value.replace(/\s+/g, "");
@@ -4394,25 +5749,149 @@
         };
         inp.addEventListener("input", syncTiles);
 
+        const typeLetter = ch => {
+          if (state.transitionLock || inp.disabled) return;
+          const cur = inp.value.replace(/\s+/g, "");
+          if (cur.length >= cleanTarget.length) return;
+          inp.value = cur + ch.toLowerCase();
+          syncTiles();
+        };
+        const backspaceLetter = () => {
+          if (state.transitionLock || inp.disabled) return;
+          inp.value = inp.value.slice(0, -1);
+          syncTiles();
+        };
+
+        const qPad = document.createElement("div");
+        qPad.className = "qwerty-pad";
+        const rows = [
+          ["q","w","e","r","t","y","u","i","o","p"],
+          ["a","s","d","f","g","h","j","k","l"],
+          ["⌫","z","x","c","v","b","n","m","清空"]
+        ];
+        rows.forEach(r => {
+          const rEl = document.createElement("div");
+          rEl.className = "qwerty-row";
+          r.forEach(k => {
+            const kb = document.createElement("button");
+            kb.type = "button";
+            if (k === "⌫") {
+              kb.className = "q-key q-key-wide";
+              kb.textContent = "⌫ 退格";
+              kb.addEventListener("click", backspaceLetter);
+            } else if (k === "清空") {
+              kb.className = "q-key q-key-wide";
+              kb.textContent = "清空";
+              kb.addEventListener("click", () => {
+                if (state.transitionLock || inp.disabled) return;
+                inp.value = "";
+                syncTiles();
+              });
+            } else {
+              kb.className = "q-key";
+              kb.textContent = k;
+              kb.addEventListener("click", () => typeLetter(k));
+            }
+            rEl.appendChild(kb);
+          });
+          qPad.appendChild(rEl);
+        });
+
+        const phonicsBox = document.createElement("div");
+        phonicsBox.className = "phonics-card hidden";
+
         const btnRow = document.createElement("div");
-        btnRow.style.cssText = "margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;";
+        btnRow.style.cssText = "margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;";
         const listenBtn = document.createElement("button");
         listenBtn.type = "button";
         listenBtn.className = "btn btn-soft";
         listenBtn.textContent = "🔊 听单词发音";
-        listenBtn.addEventListener("click", () => speakText(item.word));
+        listenBtn.addEventListener("click", () => speakDeepUS(item.word, 0.80, null));
+
+        const coachBtn = document.createElement("button");
+        coachBtn.type = "button";
+        coachBtn.className = "btn btn-soft";
+        coachBtn.textContent = "💡 不会拼？学自然拼读";
 
         const checkBtn = document.createElement("button");
         checkBtn.type = "button";
         checkBtn.className = "btn btn-primary";
         checkBtn.textContent = "确认拼写";
 
-        const handleCheck = () => {
+        const openPhonicsCoach = wrongTyped => {
+          recordVocabWeakness(item);
+          updateNav();
+          $("vocabProgressPill").textContent = `${item.isReview ? "旧词复习" : "今日新词"} · ${state.vocabIdx + 1} / ${state.vocabQueue.length}`;
+          const ph = getPhonicsInfo(item.word);
+          const parts = ph.chunks.split(/\s*·\s*/);
+          const pillsHTML = parts.map((p, i) =>
+            `<span class="chunk-pill">${p}</span>${i < parts.length - 1 ? '<span class="chunk-dot">·</span>' : ''}`
+          ).join("");
+
+          inp.value = "";
+          syncTiles();
+          inp.disabled = true;
+          qPad.classList.add("hidden");
+          btnRow.classList.add("hidden");
+          $("vocabFeedback").className = "feedback";
+
+          const reasonLine = wrongTyped
+            ? `<div style="font-size:13px; color:#991B1B; margin-bottom:10px; font-weight:600;">刚才拼成了「${wrongTyped}」——别急着死记硬背，我们用自然拼读把它拆开记（已自动收入自然拼读错词本）：</div>`
+            : `<div style="font-size:13px; color:#92400E; margin-bottom:10px; font-weight:600;">已自动收入《自然拼读错词本》，跟着下面 3 步把拼读规律吃透：</div>`;
+
+          phonicsBox.innerHTML = `
+            ${reasonLine}
+            <div class="phonics-header">
+              <div class="chunk-pills">${pillsHTML}<span class="phonics-ipa">${ph.ipa}</span></div>
+              <button type="button" class="btn btn-soft" id="phSlowSpeakBtn" style="padding:7px 14px; font-size:13px;">🔊 慢速示范读音</button>
+            </div>
+            <div class="phonics-row"><span class="phonics-badge">怎么拼</span>${ph.blend}</div>
+            <div class="phonics-row"><span class="phonics-badge rule">什么情况用</span>${ph.when}</div>
+            <div class="phonics-row" style="margin-bottom:14px;"><span class="phonics-badge mem">巧记妙招</span>${ph.tip}</div>
+            <div style="text-align:right;">
+              <button type="button" class="btn btn-primary" id="phHideAndRetryBtn" style="padding:10px 22px; font-size:14.5px;">学会规律了，隐藏卡片重新盲拼 →</button>
+            </div>
+          `;
+          phonicsBox.classList.remove("hidden");
+          speakDeepUS(item.word, 0.72, null);
+
+          const slowBtn = document.getElementById("phSlowSpeakBtn");
+          if (slowBtn) slowBtn.addEventListener("click", () => speakDeepUS(item.word, 0.68, null));
+          const retryBtn = document.getElementById("phHideAndRetryBtn");
+          if (retryBtn) {
+            retryBtn.addEventListener("click", () => {
+              phonicsBox.innerHTML = "";
+              phonicsBox.classList.add("hidden");
+              inp.disabled = false;
+              qPad.classList.remove("hidden");
+              btnRow.classList.remove("hidden");
+              const fb = $("vocabFeedback");
+              fb.className = "feedback show info";
+              fb.textContent = "卡片已收起，现在按刚才学的音节规律自己拼一遍吧！";
+            });
+          }
+        };
+
+        coachBtn.addEventListener("click", () => {
           if (state.transitionLock) return;
-          const typedClean = inp.value.trim().toLowerCase().replace(/\s+/g, "");
+          openPhonicsCoach("");
+        });
+
+        const handleCheck = () => {
+          if (state.transitionLock || inp.disabled) return;
+          const rawTyped = inp.value.trim().toLowerCase();
+          const typedClean = rawTyped.replace(/\s+/g, "");
           if (!typedClean) return;
           const fb = $("vocabFeedback");
           if (typedClean === cleanTarget) {
+            // 如果这是隔天复习的错词且今天一次盲拼全对，标记为已攻克
+            if (item.isReview && !state.vocabErrors[item.word]) {
+              const wb = state.vocabWeakBank.find(x => x.word.toLowerCase() === item.word.toLowerCase());
+              if (wb) {
+                wb.mastered = true;
+                try { localStorage.setItem("ww3_vocab_weak_bank", JSON.stringify(state.vocabWeakBank)); } catch (e) {}
+              }
+            }
             state.transitionLock = true;
             playTone("ok");
             fb.className = "feedback show ok";
@@ -4431,34 +5910,17 @@
               }
             }, 480);
           } else {
-            state.transitionLock = true;
             playTone("err");
-            state.vocabErrors[item.word] = (state.vocabErrors[item.word] || 0) + 1;
-            saveSessionCheckpoint();
-            fb.className = "feedback show err";
-            fb.textContent = `差一点点，正确拼写是 ${item.word}，默记 2 秒后重新盲拼`;
-            inp.value = "";
-            syncTiles();
-            inp.disabled = true;
-            checkBtn.disabled = true;
-            setTimeout(() => {
-              state.transitionLock = false;
-              fb.className = "feedback show info";
-              fb.textContent = "已隐藏提示，请重新独立拼出完整单词";
-              inp.disabled = false;
-              checkBtn.disabled = false;
-              inp.focus();
-            }, 2200);
+            openPhonicsCoach(rawTyped);
           }
         };
 
         checkBtn.addEventListener("click", handleCheck);
-        inp.addEventListener("keydown", e => { if (e.key === "Enter") handleCheck(); });
+        state.activeSpellHandlers = { typeLetter, backspaceLetter, handleCheck };
 
-        btnRow.append(listenBtn, checkBtn);
-        arena.append(cnEl, posEl, clozeEl, tileRow, inp, btnRow);
+        btnRow.append(listenBtn, coachBtn, checkBtn);
+        arena.append(cnEl, posEl, clozeEl, tileRow, inp, qPad, btnRow, phonicsBox);
         body.appendChild(arena);
-        setTimeout(() => inp.focus(), 60);
       }
     }
 
@@ -4529,9 +5991,11 @@
             "朗读用时(秒)": payload.readingSeconds,
             "朗读尝试次数": payload.readingAttempts,
             "朗读识别文本": payload.transcript,
+            "朗读不标准发音词": payload.pronunIssues || "无（或计时模式）",
             "理解题错题数": payload.quizWrongCount,
             "新学单词": payload.newWords,
             "易错拼写词": payload.vocabErrors,
+            "自然拼读错词解析": payload.phonicsNotes || "今日单词全部一次拼对",
             "累计完成进度": `${state.completedDays.length} / 47 关`,
             "提交时间": payload.submittedAt
           })
@@ -4592,9 +6056,14 @@
         `<div class="history-item"><span>${log.date} · ${log.day}</span><span>口算错 ${log.mathResets} 题 · 朗读 ${log.readingSeconds}s</span></div>`
       ).join("") || `<div style="padding:4px 0; color:var(--ink-muted);">完成首日闯关后，这里会自动累计每日历史记录</div>`;
 
+      const sortedPronun = [...state.pronunBank].sort((a, b) => (b.count || 0) - (a.count || 0)).slice(0, 12);
+      const pronunRows = sortedPronun.length
+        ? sortedPronun.map(p => `<tr><td><strong>${p.word}</strong></td><td>${p.unit}</td><td>${p.count} 次</td><td><button type="button" class="mini-speak-btn" data-speak="${p.word}">🔊 美音示范</button></td></tr>`).join("")
+        : `<tr><td colspan="4" style="color:var(--ink-muted);">完成语音朗读后，读音不标准的词会自动汇总到这里方便集中跟读复习</td></tr>`;
+
       return `
         <div class="summary-title">
-          <span>累计完成情况汇总</span>
+          <span>累计完成情况与易错汇总</span>
           <span style="color:var(--sage);">总进度 ${doneCount} / 47 关</span>
         </div>
         <div class="kpi-grid">
@@ -4604,7 +6073,27 @@
           <div class="kpi-box"><div class="kpi-val">${avgResets}</div><div class="kpi-lbl">场均口算错题</div></div>
         </div>
         <div style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:8px;">${weakLine}</div>
-        <div class="history-list">${recentRows}</div>
+        <div style="font-size:12.5px; font-weight:700; color:var(--ink); margin-top:10px;">🧩 不会的词 · 自然拼读错词本（含词根拼法与适用场景）</div>
+        <table class="pronun-table">
+          <thead><tr><th>单词与分块</th><th>怎么拼 · 什么情况用 · 巧记</th><th>标准读音</th></tr></thead>
+          <tbody>${
+            state.vocabWeakBank.length
+              ? [...state.vocabWeakBank].sort((a, b) => (b.count || 0) - (a.count || 0)).slice(0, 12).map(v =>
+                  `<tr>
+                    <td style="white-space:nowrap;"><strong>${v.word}</strong><br><span style="color:var(--amber); font-weight:700;">${v.chunks}</span><br><span style="color:var(--ink-muted); font-size:11px;">${v.cn} (${v.count}次)</span></td>
+                    <td style="line-height:1.5;"><strong>拼法：</strong>${v.blend}<br><strong>规律：</strong>${v.when}<br><strong>巧记：</strong>${v.tip}</td>
+                    <td style="white-space:nowrap;"><button type="button" class="mini-speak-btn" data-speak="${v.word}">🔊 慢读</button></td>
+                  </tr>`
+                ).join("")
+              : `<tr><td colspan="3" style="color:var(--ink-muted);">背单词遇到不会拼或拼错的词时，系统会自动用自然拼读拆解指导，并自动汇总到这里供考前复习</td></tr>`
+          }</tbody>
+        </table>
+        <div style="font-size:12.5px; font-weight:700; color:var(--ink); margin-top:14px;">📖 不标准读音汇总复习表（点按钮跟读低音美音）</div>
+        <table class="pronun-table">
+          <thead><tr><th>需正音单词</th><th>来源课次</th><th>累计次数</th><th>标准发音</th></tr></thead>
+          <tbody>${pronunRows}</tbody>
+        </table>
+        <div class="history-list" style="margin-top:10px;">${recentRows}</div>
       `;
     }
 
@@ -4641,9 +6130,13 @@
           readingSeconds: state.readingSeconds,
           readingAttempts: state.readingAttempts,
           transcript: state.transcript || "（计时朗读模式）",
+          pronunIssues: state.todayPronunIssues.length ? state.todayPronunIssues.join("、") : (state.transcript ? "读音全部清晰达标" : "（计时模式未收音）"),
           quizWrongCount: state.quizWrongCount,
           newWords: newWords,
           vocabErrors: errText,
+          phonicsNotes: errWords.length
+            ? errWords.map(w => { const p = getPhonicsInfo(w); return `${w} [${p.chunks} ${p.ipa}] 拼法:${p.blend} | 规律:${p.when} | 巧记:${p.tip}`; }).join(" ； ")
+            : "今日单词全部一次拼对",
           rawVocabErrors: { ...state.vocabErrors },
           submittedAt: new Date().toLocaleString("zh-CN")
         };
@@ -4661,6 +6154,7 @@
         <div class="report-row"><span class="report-key">完成日期与课次</span><span class="report-val">${payload.date} · ${payload.day} (${payload.unit})</span></div>
         <div class="report-row"><span class="report-key">三年级口算（共 10 题）</span><span class="report-val">全部完成（错题订正 ${payload.mathResets} 题）</span></div>
         <div class="report-row"><span class="report-key">厚海原版朗读与理解</span><span class="report-val">已通过（用时 ${payload.readingSeconds} 秒 · 理解错 ${payload.quizWrongCount} 次）</span></div>
+        <div class="report-row"><span class="report-key">本篇需正音巩固词</span><span class="report-val">${payload.pronunIssues || "无"}</span></div>
         <div class="report-row"><span class="report-key">今日掌握核心词</span><span class="report-val">${payload.newWords}</span></div>
         <div class="report-row"><span class="report-key">盲拼准确度记录</span><span class="report-val">${payload.vocabErrors}</span></div>
       `;
@@ -4671,7 +6165,7 @@
         `【每日闯关学情战报】${payload.date} | ${payload.day} ${payload.unit}`,
         `- 累计完成总进度：${state.completedDays.length} / 47 关（累计打卡 ${state.historyLogs.length} 次）`,
         `- 口算10题：错题订正 ${payload.mathResets} 题（错题：${payload.mathWrong}）`,
-        `- 课文朗读：用时 ${payload.readingSeconds} 秒，尝试 ${payload.readingAttempts} 次，理解题错 ${payload.quizWrongCount} 次`,
+        `- 课文朗读：用时 ${payload.readingSeconds} 秒，尝试 ${payload.readingAttempts} 次，理解题错 ${payload.quizWrongCount} 次，需正音词：${payload.pronunIssues || "无"}`,
         `- 新学单词：${payload.newWords}`,
         `- 盲拼记录：${payload.vocabErrors}`
       ].join("\n");
@@ -4787,6 +6281,9 @@
       state.mathDotStates = [];
       state.mathCurrentHadError = false;
       state.mathAwaitingNext = false;
+      stopModelReading(false);
+      state.modelListened = false;
+      state.todayPronunIssues = [];
       state.readingAttempts = 0;
       state.readingSeconds = 0;
       state.quizWrongCount = 0;
@@ -4803,7 +6300,7 @@
 
     function bootApp() {
       loadPersistentData();
-      checkDayRollover();
+      checkDayRollover(true);
       updateHeader();
       flushPendingSync();
 
@@ -4825,13 +6322,16 @@
             state.mathResets = snap.mathResets || 0;
             state.mathWrongList = Array.isArray(snap.mathWrongList) ? snap.mathWrongList : [];
             state.mathDotStates = Array.isArray(snap.mathDotStates) ? snap.mathDotStates : [];
+            state.modelListened = Boolean(snap.modelListened);
             state.readingAttempts = snap.readingAttempts || 0;
             state.readingSeconds = snap.readingSeconds || 0;
+            state.todayPronunIssues = Array.isArray(snap.todayPronunIssues) ? snap.todayPronunIssues : [];
             state.transcript = snap.transcript || "";
             state.quizWrongCount = snap.quizWrongCount || 0;
             state.vocabIdx = snap.vocabIdx || 0;
             state.vocabSubStep = snap.vocabSubStep || 0;
             state.vocabErrors = snap.vocabErrors || {};
+            state.vocabReinforcedOnce = snap.vocabReinforcedOnce || {};
             if (snap.stage === 2) {
               state.stage = 2;
               initStage2();
@@ -4850,9 +6350,60 @@
     }
 
     $("mathSubmitBtn").addEventListener("click", submitMath);
-    $("mathInput").addEventListener("keydown", e => { if (e.key === "Enter") submitMath(); });
+    $("mathBackBtn").addEventListener("click", () => {
+      if (state.stage !== 1 || state.mathAwaitingNext || state.transitionLock) return;
+      $("mathInput").value = $("mathInput").value.slice(0, -1);
+    });
+    Array.from($("mathNumpad").querySelectorAll("[data-num]")).forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.stage !== 1 || state.mathAwaitingNext || state.transitionLock) return;
+        const cur = $("mathInput").value;
+        if (cur.length >= 4) return;
+        $("mathInput").value = cur + btn.getAttribute("data-num");
+      });
+    });
     $("mathNextBtn").addEventListener("click", proceedAfterMathExplain);
-    $("mathNextBtn").addEventListener("keydown", e => { if (e.key === "Enter") proceedAfterMathExplain(); });
+
+    // 兼容外接实体蓝牙/妙控键盘直接敲数字、字母、退格与回车（无需聚焦输入框，屏幕零跳动）
+    window.addEventListener("keydown", e => {
+      if ($("parentModal").classList.contains("open")) return;
+      if (e.repeat) return; // 彻底屏蔽长按连击出 30000000000 的问题
+      if (state.stage === 1) {
+        if (state.mathAwaitingNext) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            proceedAfterMathExplain();
+          }
+          return;
+        }
+        if (/^[0-9]$/.test(e.key)) {
+          if ($("mathInput").value.length < 4) {
+            $("mathInput").value += e.key;
+          }
+        } else if (e.key === "Backspace") {
+          $("mathInput").value = $("mathInput").value.slice(0, -1);
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          submitMath();
+        }
+      } else if (state.stage === 3 && state.vocabSubStep === 2 && state.activeSpellHandlers) {
+        if (/^[a-zA-Z]$/.test(e.key)) {
+          state.activeSpellHandlers.typeLetter(e.key);
+        } else if (e.key === "Backspace") {
+          state.activeSpellHandlers.backspaceLetter();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          state.activeSpellHandlers.handleCheck();
+        }
+      }
+    });
+    $("modelPlayBtn").addEventListener("click", toggleModelReading);
+    document.addEventListener("click", e => {
+      const t = e.target && e.target.closest ? e.target.closest("[data-speak]") : e.target;
+      if (t && t.getAttribute && t.getAttribute("data-speak")) {
+        speakDeepUS(t.getAttribute("data-speak"), 0.78, null);
+      }
+    });
     $("recToggleBtn").addEventListener("click", toggleRecording);
     $("recToggleBtn").addEventListener("touchend", toggleRecording, { passive: false });
     $("recFallbackBtn").addEventListener("click", finishRecordingNow);
@@ -4881,12 +6432,12 @@
     // 监听 iPad 锁屏唤醒与跨天自动推进
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
-        checkDayRollover();
+        checkDayRollover(false);
         flushPendingSync();
       }
     });
     window.addEventListener("focus", () => {
-      checkDayRollover();
+      checkDayRollover(false);
     });
 
     bootApp();
