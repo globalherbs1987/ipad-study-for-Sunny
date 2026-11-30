@@ -1129,7 +1129,7 @@
           <div class="step-num">1</div>
           <div class="step-label">三年级口算</div>
         </div>
-        <div class="step-sub" id="navSub1">0 / 10</div>
+        <div class="step-sub" id="navSub1">0 / 6</div>
       </div>
       <div class="step-item" id="navStep2">
         <div class="step-left">
@@ -1149,9 +1149,9 @@
 
     <!-- 第一关：三年级极简口算 -->
     <section class="card" id="stage1">
-      <h1 class="card-title-hidden">第一关：三年级口算 10 题闯关</h1>
+      <h1 class="card-title-hidden">第一关：三年级口算 6 题闯关</h1>
       <div class="card-top">
-        <span class="eyebrow" id="mathTagLabel">第一关 · 共 10 道口算题（第 1 / 10 题）</span>
+        <span class="eyebrow" id="mathTagLabel">第一关 · 共 6 道口算题（第 1 / 6 题）</span>
         <div class="progress-dots" id="mathDots"></div>
       </div>
 
@@ -4659,7 +4659,7 @@
         if (state.stage > i) el.classList.add("done");
         else if (state.stage === i) el.classList.add("active");
       });
-      $("navSub1").textContent = state.stage > 1 ? "已完成" : `${state.mathStreak} / 10`;
+      $("navSub1").textContent = state.stage > 1 ? "已完成" : `${state.mathStreak} / 6`;
       $("navSub2").textContent = state.stage > 2 ? "已完成" : (state.stage === 2 ? "进行中" : "待开启");
       const vTotal = Math.max(state.vocabQueue.length, 2);
       $("navSub3").textContent = state.stage > 3 ? "已完成" : (state.stage === 3 ? `${Math.min(state.vocabIdx + 1, vTotal)} / ${vTotal}` : "待开启");
@@ -4670,11 +4670,11 @@
       $("stage4").classList.toggle("hidden", state.stage !== 4);
     }
 
-    // ---------- 第一关：北京小学三年级标准口算（固定 10 题 + 错题做对后讲方法与巧算） ----------
+    // ---------- 第一关：北京小学三年级标准口算（固定 6 题 + 错题做对后讲方法与巧算） ----------
     function renderMathDots() {
       const box = $("mathDots");
       box.innerHTML = "";
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 6; i++) {
         const dot = document.createElement("span");
         if (i < state.mathStreak) {
           dot.className = "dot " + (state.mathDotStates[i] === "corrected" ? "corrected" : "filled");
@@ -4822,7 +4822,7 @@
       $("mathRuleHint").classList.remove("hidden");
       $("mathInput").disabled = false;
       $("mathSubmitBtn").disabled = false;
-      $("mathTagLabel").textContent = `第一关 · 共 10 道口算题（第 ${Math.min(state.mathStreak + 1, 10)} / 10 题）`;
+      $("mathTagLabel").textContent = `第一关 · 共 6 道口算题（第 ${Math.min(state.mathStreak + 1, 6)} / 6 题）`;
       $("mathExpr").textContent = `${expr} =`;
       $("mathInput").value = "";
             renderMathDots();
@@ -4834,7 +4834,7 @@
       state.mathAwaitingNext = false;
       $("mathExplainCard").classList.add("hidden");
       $("mathFeedback").className = "feedback";
-      if (state.mathStreak >= 10) {
+      if (state.mathStreak >= 6) {
         playTone("win");
         state.stage = 2;
         saveSessionCheckpoint();
@@ -4880,7 +4880,7 @@
           } else {
             scEl.classList.add("hidden");
           }
-          $("mathNextBtn").textContent = state.mathStreak >= 10 ? "明白了，进入原版朗读 →" : "明白了，下一题 →";
+          $("mathNextBtn").textContent = state.mathStreak >= 6 ? "明白了，进入原版朗读 →" : "明白了，下一题 →";
           $("mathExplainCard").classList.remove("hidden");
           state.mathAwaitingNext = true;
           setTimeout(() => $("mathNextBtn").focus(), 40);
@@ -4888,8 +4888,8 @@
           // 一次做对：不打断节奏，直接顺滑进下一题
           playTone("ok");
           fb.className = "feedback show ok";
-          fb.textContent = `正确 · 已完成 ${state.mathStreak} / 10`;
-          if (state.mathStreak >= 10) {
+          fb.textContent = `正确 · 已完成 ${state.mathStreak} / 6`;
+          if (state.mathStreak >= 6) {
             state.transitionLock = true;
             playTone("win");
             setTimeout(() => {
@@ -6152,7 +6152,7 @@
 
       $("finalReportBox").innerHTML = `
         <div class="report-row"><span class="report-key">完成日期与课次</span><span class="report-val">${payload.date} · ${payload.day} (${payload.unit})</span></div>
-        <div class="report-row"><span class="report-key">三年级口算（共 10 题）</span><span class="report-val">全部完成（错题订正 ${payload.mathResets} 题）</span></div>
+        <div class="report-row"><span class="report-key">三年级口算（共 6 题）</span><span class="report-val">全部完成（错题订正 ${payload.mathResets} 题）</span></div>
         <div class="report-row"><span class="report-key">厚海原版朗读与理解</span><span class="report-val">已通过（用时 ${payload.readingSeconds} 秒 · 理解错 ${payload.quizWrongCount} 次）</span></div>
         <div class="report-row"><span class="report-key">本篇需正音巩固词</span><span class="report-val">${payload.pronunIssues || "无"}</span></div>
         <div class="report-row"><span class="report-key">今日掌握核心词</span><span class="report-val">${payload.newWords}</span></div>
@@ -6164,7 +6164,7 @@
       state.lastReportText = [
         `【每日闯关学情战报】${payload.date} | ${payload.day} ${payload.unit}`,
         `- 累计完成总进度：${state.completedDays.length} / 47 关（累计打卡 ${state.historyLogs.length} 次）`,
-        `- 口算10题：错题订正 ${payload.mathResets} 题（错题：${payload.mathWrong}）`,
+        `- 口算6题：错题订正 ${payload.mathResets} 题（错题：${payload.mathWrong}）`,
         `- 课文朗读：用时 ${payload.readingSeconds} 秒，尝试 ${payload.readingAttempts} 次，理解题错 ${payload.quizWrongCount} 次，需正音词：${payload.pronunIssues || "无"}`,
         `- 新学单词：${payload.newWords}`,
         `- 盲拼记录：${payload.vocabErrors}`
@@ -6332,7 +6332,7 @@
             state.vocabSubStep = snap.vocabSubStep || 0;
             state.vocabErrors = snap.vocabErrors || {};
             state.vocabReinforcedOnce = snap.vocabReinforcedOnce || {};
-            if (snap.stage === 2) {
+            if (snap.stage === 2 || (snap.stage === 1 && state.mathStreak >= 6)) {
               state.stage = 2;
               initStage2();
               return;
