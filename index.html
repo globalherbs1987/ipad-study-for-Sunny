@@ -1427,6 +1427,501 @@
       white-space: nowrap;
     }
 
+    /* 第一关(下)：海淀三上应用题「把文字翻译成图」互动破题区 */
+    .wp-dot-sep {
+      width: 1px;
+      height: 12px;
+      background: var(--line-strong);
+      margin: 0 2px;
+    }
+    .wp-dot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #F4F4F5;
+      color: var(--ink-muted);
+      border: 1px solid var(--line);
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+    .wp-dot-pill.current {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(37, 99, 235, 0.35);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    }
+    .wp-dot-pill.filled {
+      background: var(--sage-soft);
+      color: #059669;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .wp-dot-pill.corrected {
+      background: var(--amber-soft);
+      color: #B45309;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .wp-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .wp-unit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      color: #1D4ED8;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+    .wp-clause-btn {
+      appearance: none;
+      border: 1.5px solid rgba(37, 99, 235, 0.28);
+      background: #FFFFFF;
+      color: #1D4ED8;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .wp-clause-btn:active {
+      transform: scale(0.96);
+    }
+    .wp-clause-btn.all-lit {
+      background: var(--sage-soft);
+      color: #047857;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .wp-problem-card {
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .wp-problem-tip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .wp-clause-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .wp-clause-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1.5px dashed rgba(24, 24, 27, 0.12);
+      color: #71717A;
+      font-size: 15px;
+      line-height: 1.58;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .wp-clause-tag {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #F4F4F5;
+      color: #71717A;
+      margin-top: 2px;
+    }
+    .wp-clause-item.lit-1 {
+      background: #EFF6FF;
+      border: 1.5px solid rgba(37, 99, 235, 0.42);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .wp-clause-item.lit-1 .wp-clause-tag {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+    .wp-clause-item.lit-2 {
+      background: #FFFBEB;
+      border: 1.5px solid rgba(245, 158, 11, 0.5);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .wp-clause-item.lit-2 .wp-clause-tag {
+      background: #D97706;
+      color: #FFFFFF;
+    }
+    .wp-clause-item.lit-3 {
+      background: #ECFDF5;
+      border: 1.5px solid rgba(16, 185, 129, 0.48);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .wp-clause-item.lit-3 .wp-clause-tag {
+      background: #059669;
+      color: #FFFFFF;
+    }
+
+    .wp-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13.5px;
+      border: 1px solid var(--line-strong);
+    }
+    .wp-mini-table th,
+    .wp-mini-table td {
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .wp-mini-table th {
+      background: #F4F4F5;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+    }
+    .wp-mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .wp-svg-wrap {
+      background: var(--paper);
+      border: 1.5px solid rgba(24, 24, 27, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .wp-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .wp-step-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .wp-step-pill {
+      padding: 7px 8px;
+      border-radius: 11px;
+      background: #F4F4F5;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .wp-step-pill.active {
+      background: var(--accent-soft);
+      color: #1D4ED8;
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+    .wp-step-pill.done {
+      background: var(--sage-soft);
+      color: #047857;
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+
+    .wp-choice-prompt {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 10px;
+      text-align: left;
+    }
+    .wp-choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .wp-choice-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .wp-choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .wp-choice-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .wp-choice-btn.wrong {
+      background: var(--coral-soft);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #991B1B;
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+    .wp-choice-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .wp-choice-btn.wrong .wp-choice-letter {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
+
+    .wp-calc-box {
+      background: #FBFBFA;
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 14px;
+      text-align: center;
+    }
+    .wp-calc-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #FEF3C7;
+      color: #B45309;
+      margin-bottom: 8px;
+    }
+    .wp-calc-badge.final-badge {
+      background: #DCFCE7;
+      color: #047857;
+    }
+    .wp-calc-q {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+    .wp-calc-input-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .wp-calc-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .wp-num-input {
+      width: 136px;
+      height: 54px;
+      font-size: 30px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 15px;
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+      user-select: none;
+    }
+    .wp-calc-unit {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .wp-summary-card {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%);
+      border: 2px solid #10B981;
+      border-radius: 18px;
+      padding: 16px 18px;
+      text-align: left;
+    }
+    .wp-summary-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #065F46;
+      margin: 0 0 8px;
+    }
+    .wp-summary-line {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .wp-summary-eq {
+      margin-top: 8px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #047857;
+      line-height: 1.6;
+    }
+
+    /* 第五屏：海淀应用题画图解题复盘卡 */
+    .wp-reveal-box {
+      margin-top: 16px;
+      padding: 18px 18px 16px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%);
+      border: 2px solid #3B82F6;
+      box-shadow: 0 10px 24px -12px rgba(37, 99, 235, 0.22);
+      text-align: left;
+    }
+    .wp-reveal-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563EB, #059669);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .wp-reveal-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #1E3A8A;
+      margin: 0;
+    }
+
+    /* 屏幕隐藏、仅在打印时呈现的高对比黑白 A4 半成品画图专项卷 */
+    #wpPrintSheet {
+      display: none;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        min-height: auto !important;
+      }
+      .app-shell,
+      .modal-backdrop {
+        display: none !important;
+      }
+      #wpPrintSheet {
+        display: block !important;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        color: #000000;
+      }
+      .print-header {
+        border-bottom: 2px solid #000;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .print-title {
+        font-size: 18pt;
+        font-weight: 800;
+        margin: 0;
+      }
+      .print-meta {
+        font-size: 10pt;
+        font-weight: 600;
+      }
+      .print-q-card {
+        border: 1.5px solid #000;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        page-break-inside: avoid;
+      }
+      .print-q-head {
+        font-size: 11.5pt;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+      .print-q-text {
+        font-size: 11pt;
+        line-height: 1.55;
+        margin-bottom: 8px;
+      }
+      .print-draw-zone {
+        border: 1px dashed #333;
+        border-radius: 6px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+      }
+      .print-work-lines {
+        font-size: 10.5pt;
+        line-height: 1.9;
+      }
+      .print-ans-strip {
+        margin-top: 14px;
+        padding-top: 8px;
+        border-top: 1.5px dashed #000;
+        font-size: 9.5pt;
+        line-height: 1.5;
+      }
+    }
+    .step-item {
+      padding: 10px 10px;
+      gap: 6px;
+    }
+    @media (max-width: 600px) {
+      .wp-step-strip { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -1457,9 +1952,9 @@
       <div class="step-item active" id="navStep1">
         <div class="step-left">
           <div class="step-num">1</div>
-          <div class="step-label">三年级口算</div>
+          <div class="step-label">数学闯关</div>
         </div>
-        <div class="step-sub" id="navSub1">0 / 6</div>
+        <div class="step-sub" id="navSub1">口算 0/6</div>
       </div>
       <div class="step-item" id="navStep2">
         <div class="step-left">
@@ -1484,53 +1979,131 @@
       </div>
     </nav>
 
-    <!-- 第一关：三年级极简口算 -->
+    <!-- 第一关：三年级数学双核闯关（6道口算 + 1道海淀三上画图破题） -->
     <section class="card" id="stage1">
-      <h1 class="card-title-hidden">第一关：三年级口算 6 题闯关</h1>
+      <h1 class="card-title-hidden">第一关：三年级口算与海淀应用题画图破题</h1>
       <div class="card-top">
-        <span class="eyebrow" id="mathTagLabel">第一关 · 共 6 道口算题（第 1 / 6 题）</span>
+        <span class="eyebrow" id="mathTagLabel">第一关(上) · 共 6 道口算题（第 1 / 6 题）</span>
         <div class="progress-dots" id="mathDots"></div>
       </div>
 
-      <div class="math-stage" id="mathArena">
-        <div class="math-equation-bar">
-          <div class="math-expr" id="mathExpr">48 + 37 =</div>
-          <input
-            id="mathInput"
-            class="clean-num-input"
-            type="text"
-            inputmode="none"
-            readonly
-            maxlength="5"
-            placeholder="?"
-            autocomplete="off"
-          />
+      <div id="mathOralPanel">
+        <div class="math-stage" id="mathArena">
+          <div class="math-equation-bar">
+            <div class="math-expr" id="mathExpr">48 + 37 =</div>
+            <input
+              id="mathInput"
+              class="clean-num-input"
+              type="text"
+              inputmode="none"
+              readonly
+              maxlength="5"
+              placeholder="?"
+              autocomplete="off"
+            />
+          </div>
+          <div class="math-input-row" id="mathInputRow">
+            <div class="numpad-grid" id="mathNumpad">
+              <button class="pad-key" type="button" data-num="1">1</button>
+              <button class="pad-key" type="button" data-num="2">2</button>
+              <button class="pad-key" type="button" data-num="3">3</button>
+              <button class="pad-key" type="button" data-num="4">4</button>
+              <button class="pad-key" type="button" data-num="5">5</button>
+              <button class="pad-key" type="button" data-num="6">6</button>
+              <button class="pad-key" type="button" data-num="7">7</button>
+              <button class="pad-key" type="button" data-num="8">8</button>
+              <button class="pad-key" type="button" data-num="9">9</button>
+              <button class="pad-key pad-key-fn" type="button" id="mathBackBtn">⌫ 退格</button>
+              <button class="pad-key" type="button" data-num="0">0</button>
+              <button class="pad-key pad-key-submit" id="mathSubmitBtn" type="button">提交答案</button>
+            </div>
+          </div>
+          <div class="subtle-rule" id="mathRuleHint">直接点数字键作答（屏幕固定不跳动 · 也支持外接键盘）</div>
         </div>
-        <div class="math-input-row" id="mathInputRow">
-          <div class="numpad-grid" id="mathNumpad">
-            <button class="pad-key" type="button" data-num="1">1</button>
-            <button class="pad-key" type="button" data-num="2">2</button>
-            <button class="pad-key" type="button" data-num="3">3</button>
-            <button class="pad-key" type="button" data-num="4">4</button>
-            <button class="pad-key" type="button" data-num="5">5</button>
-            <button class="pad-key" type="button" data-num="6">6</button>
-            <button class="pad-key" type="button" data-num="7">7</button>
-            <button class="pad-key" type="button" data-num="8">8</button>
-            <button class="pad-key" type="button" data-num="9">9</button>
-            <button class="pad-key pad-key-fn" type="button" id="mathBackBtn">⌫ 退格</button>
-            <button class="pad-key" type="button" data-num="0">0</button>
-            <button class="pad-key pad-key-submit" id="mathSubmitBtn" type="button">提交答案</button>
+        <div class="feedback" id="mathFeedback"></div>
+        <div class="explain-card hidden" id="mathExplainCard">
+          <div class="explain-head" id="mathExplainHead">✓ 改对了！来看这道题的算法：</div>
+          <div class="explain-line" id="mathExplainMethod"></div>
+          <div class="explain-shortcut hidden" id="mathExplainShortcut"></div>
+          <div style="margin-top:14px; text-align:right;">
+            <button class="btn btn-primary" id="mathNextBtn" type="button" style="padding:10px 22px; font-size:14.5px;">明白了，下一题 →</button>
           </div>
         </div>
-        <div class="subtle-rule" id="mathRuleHint">直接点数字键作答（屏幕固定不跳动 · 也支持外接键盘）</div>
       </div>
-      <div class="feedback" id="mathFeedback"></div>
-      <div class="explain-card hidden" id="mathExplainCard">
-        <div class="explain-head" id="mathExplainHead">✓ 改对了！来看这道题的算法：</div>
-        <div class="explain-line" id="mathExplainMethod"></div>
-        <div class="explain-shortcut hidden" id="mathExplainShortcut"></div>
-        <div style="margin-top:14px; text-align:right;">
-          <button class="btn btn-primary" id="mathNextBtn" type="button" style="padding:10px 22px; font-size:14.5px;">明白了，下一题 →</button>
+
+      <!-- 第一关(下)：海淀区三年级上册（北师大版）应用题「把文字翻译成图」互动破题 -->
+      <div id="mathDiagramPanel" class="hidden">
+        <div class="wp-meta-bar">
+          <span class="wp-unit-badge" id="wpUnitBadge">📐 海淀北师大三上 · 里程表</span>
+          <button type="button" class="wp-clause-btn" id="wpLightNextBtn">🪄 点亮下一句读题 (1/3)</button>
+        </div>
+
+        <div class="wp-problem-card" id="wpProblemCard">
+          <div class="wp-problem-tip">
+            <span>长文字别怕！点色块一句一句拆开看，把文字翻译成下面的图：</span>
+          </div>
+          <div class="wp-clause-list" id="wpClauseList"></div>
+          <div id="wpMiniTableBox" class="hidden"></div>
+        </div>
+
+        <div class="wp-svg-wrap" id="wpSvgWrap" aria-label="应用题动态解题示意图"></div>
+
+        <div class="wp-step-strip">
+          <div class="wp-step-pill active" id="wpStepPill1">① 选对画图法</div>
+          <div class="wp-step-pill" id="wpStepPill2">② 看图算中间量</div>
+          <div class="wp-step-pill" id="wpStepPill3">③ 看图得最终答案</div>
+        </div>
+
+        <div id="wpChoicePanel">
+          <p class="wp-choice-prompt" id="wpChoicePrompt">第 1 步：要把上面的长文字翻译成图，哪种画法最清楚、不会掉进陷阱？</p>
+          <div class="wp-choice-list" id="wpChoiceList"></div>
+        </div>
+
+        <div id="wpCalcPanel" class="wp-calc-box hidden">
+          <span class="wp-calc-badge" id="wpCalcStepBadge">第 2 步 · 算图上橙色 [ ? ]</span>
+          <p class="wp-calc-q" id="wpCalcPromptText"></p>
+          <div class="wp-calc-input-bar">
+            <span class="wp-calc-label" id="wpCalcLabel">图上中间量 =</span>
+            <input
+              id="wpNumInput"
+              class="wp-num-input"
+              type="text"
+              inputmode="none"
+              readonly
+              maxlength="5"
+              placeholder="?"
+              autocomplete="off"
+            />
+            <span class="wp-calc-unit" id="wpCalcUnit">千米</span>
+          </div>
+          <div class="math-input-row">
+            <div class="numpad-grid" id="wpNumpad">
+              <button class="pad-key" type="button" data-wpnum="1">1</button>
+              <button class="pad-key" type="button" data-wpnum="2">2</button>
+              <button class="pad-key" type="button" data-wpnum="3">3</button>
+              <button class="pad-key" type="button" data-wpnum="4">4</button>
+              <button class="pad-key" type="button" data-wpnum="5">5</button>
+              <button class="pad-key" type="button" data-wpnum="6">6</button>
+              <button class="pad-key" type="button" data-wpnum="7">7</button>
+              <button class="pad-key" type="button" data-wpnum="8">8</button>
+              <button class="pad-key" type="button" data-wpnum="9">9</button>
+              <button class="pad-key pad-key-fn" type="button" id="wpBackBtn">⌫ 退格</button>
+              <button class="pad-key" type="button" data-wpnum="0">0</button>
+              <button class="pad-key pad-key-submit" id="wpSubmitBtn" type="button">填入图中</button>
+            </div>
+          </div>
+          <div class="subtle-rule" id="wpCalcRuleHint" style="margin-top:12px;">看着上方画好的图列式口算（支持触屏数字键与外接键盘）</div>
+        </div>
+
+        <div class="feedback" id="wpFeedback"></div>
+
+        <div class="wp-summary-card hidden" id="wpSummaryCard">
+          <h3 class="wp-summary-title">🎉 文字翻译成图成功，难题一下子变简单啦！</h3>
+          <div class="wp-summary-line" id="wpTakeawayTip"></div>
+          <div class="wp-summary-eq" id="wpFullEquation"></div>
+          <div style="margin-top:14px; text-align:right;">
+            <button class="btn btn-primary" id="wpFinishBtn" type="button" style="padding:11px 24px; font-size:15px;">掌握画图妙招，进入原版朗读 →</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1639,15 +2212,20 @@
         </p>
       </div>
       <div class="trick-reveal-box hidden" id="trickRevealBox"></div>
+      <div class="wp-reveal-box hidden" id="wpRevealBox"></div>
       <div class="report-sheet" id="finalReportBox"></div>
       <div class="summary-panel" id="stage4SummaryBox"></div>
       <div class="feedback" id="syncFeedback"></div>
       <div style="margin-top:22px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
         <button class="btn btn-soft" id="copyReportBtn" type="button">复制今日学情战报</button>
+        <button class="btn btn-soft" id="printWpSheetBtn" type="button">🖨️ 打印画图加练单 (A4)</button>
         <button class="btn btn-soft" id="restartTodayBtn" type="button">再练一遍今日关卡</button>
       </div>
     </section>
   </div>
+
+  <!-- 黑白 A4 高对比度半成品画图加练卷（仅打印时可见） -->
+  <div id="wpPrintSheet" aria-hidden="true"></div>
 
   <!-- 家长设置弹窗 -->
   <div class="modal-backdrop" id="parentModal">
@@ -1672,6 +2250,20 @@
         <div class="form-row">
           <label for="daySelect">当前厚海英语 WW3 关卡</label>
           <select id="daySelect"></select>
+        </div>
+        <div class="form-row">
+          <label for="wpTypeSelect">海淀三上画图应用题模式（默认自动均衡轮换 8 大必考题型）</label>
+          <select id="wpTypeSelect">
+            <option value="auto">智能均衡轮换（推荐 · 自动避开最近做过的题型）</option>
+            <option value="mileage_route">专项1：第3单元 · 里程表（同起点高铁截段图）</option>
+            <option value="mileage_odometer">专项2：第3单元 · 里程表（汽车跨日表盘读数差）</option>
+            <option value="mult_less_sum">专项3：第1/4/6单元 · 倍数线段（比几倍少几求总数）</option>
+            <option value="mult_more_diff">专项4：第1/4/6单元 · 倍数线段（比几倍多几求相差）</option>
+            <option value="perimeter_wall">专项5：第5单元 · 周长几何（一面靠墙围篱笆求至少）</option>
+            <option value="perimeter_join">专项6：第5单元 · 巧求周长（两长方形拼接藏边）</option>
+            <option value="promo_bundle">专项7：第4/6单元 · 打包分组（买几送一促销问题）</option>
+            <option value="timeline_24h">专项8：第7单元 · 年月日（跨午24时时间轴扣休息）</option>
+          </select>
         </div>
         <div class="form-row">
           <label for="weakWordsInput">易错加练词（逗号分隔英文，次日优先加考）</label>
@@ -4878,6 +5470,17 @@
       mathLastType: "",
       mathPlan: [],
       mathTrickReveals: [],
+      mathPhase: "oral",
+      wpPrefType: "auto",
+      wpRecentTypes: [],
+      wpData: null,
+      wpStep: 1,
+      wpLitCount: 1,
+      wpErrors: 0,
+      wpStepHadError: false,
+      wpErrorDetails: [],
+      wpDone: false,
+      wpDisabledChoices: [],
       isRecording: false,
       recSeconds: 0,
       recTimerId: null,
@@ -4933,6 +5536,15 @@
           mathDotStates: state.mathDotStates,
           mathPlan: state.mathPlan,
           mathTrickReveals: state.mathTrickReveals,
+          mathPhase: state.mathPhase,
+          wpData: state.wpData,
+          wpStep: state.wpStep,
+          wpLitCount: state.wpLitCount,
+          wpErrors: state.wpErrors,
+          wpStepHadError: state.wpStepHadError,
+          wpErrorDetails: state.wpErrorDetails,
+          wpDone: state.wpDone,
+          wpDisabledChoices: state.wpDisabledChoices,
           modelListened: state.modelListened,
           readingAttempts: state.readingAttempts,
           readingSeconds: state.readingSeconds,
@@ -4976,6 +5588,10 @@
         if (Array.isArray(savedPronun)) state.pronunBank = savedPronun;
         const savedVWeak = JSON.parse(localStorage.getItem("ww3_vocab_weak_bank") || "[]");
         if (Array.isArray(savedVWeak)) state.vocabWeakBank = savedVWeak;
+        const savedWpPref = localStorage.getItem("ww3_wp_pref") || "auto";
+        if (savedWpPref) state.wpPrefType = savedWpPref;
+        const savedWpRecent = JSON.parse(localStorage.getItem("ww3_wp_recent_types") || "[]");
+        if (Array.isArray(savedWpRecent)) state.wpRecentTypes = savedWpRecent;
       } catch (e) {}
     }
 
@@ -5060,7 +5676,9 @@
         if (state.stage > i) el.classList.add("done");
         else if (state.stage === i) el.classList.add("active");
       });
-      $("navSub1").textContent = state.stage > 1 ? "已完成" : `${state.mathStreak} / 6`;
+      $("navSub1").textContent = state.stage > 1
+        ? "已完成"
+        : (state.mathPhase === "diagram" ? `画图 ${Math.min(state.wpStep, 3)}/3` : `口算 ${state.mathStreak}/6`);
       $("navSub2").textContent = state.stage > 2 ? "已完成" : (state.stage === 2 ? "进行中" : "待开启");
       const vTotal = Math.max(state.vocabQueue.length, 2);
       $("navSub3").textContent = state.stage > 3 ? "已完成" : (state.stage === 3 ? `${Math.min(state.vocabIdx + 1, vTotal)} / ${vTotal}` : "待开启");
@@ -5082,13 +5700,27 @@
         const dot = document.createElement("span");
         if (i < state.mathStreak) {
           dot.className = "dot " + (state.mathDotStates[i] === "corrected" ? "corrected" : "filled");
-        } else if (i === state.mathStreak) {
+        } else if (i === state.mathStreak && state.mathPhase === "oral") {
           dot.className = "dot current";
         } else {
           dot.className = "dot";
         }
         box.appendChild(dot);
       }
+      const sep = document.createElement("span");
+      sep.className = "wp-dot-sep";
+      box.appendChild(sep);
+
+      const pill = document.createElement("span");
+      let pillCls = "wp-dot-pill";
+      if (state.wpDone) {
+        pillCls += state.wpErrors > 0 ? " corrected" : " filled";
+      } else if (state.mathPhase === "diagram") {
+        pillCls += " current";
+      }
+      pill.className = pillCls;
+      pill.textContent = state.wpDone ? "📐 画图✓" : "📐 画图";
+      box.appendChild(pill);
     }
 
     function buildAdditionCoaching(a, b, ans) {
@@ -5455,12 +6087,14 @@
       state.mathShortcutText = q.isTrick ? "" : (q.shortcut || "");
       state.mathHintTip = q.hint;
 
+      $("mathOralPanel").classList.remove("hidden");
+      $("mathDiagramPanel").classList.add("hidden");
       $("mathExplainCard").classList.add("hidden");
       $("mathInputRow").classList.remove("hidden");
       $("mathRuleHint").classList.remove("hidden");
       $("mathInput").disabled = false;
       $("mathSubmitBtn").disabled = false;
-      $("mathTagLabel").textContent = `第一关 · 共 6 道口算题（第 ${Math.min(state.mathStreak + 1, 6)} / 6 题）`;
+      $("mathTagLabel").textContent = `第一关(上) · 共 6 道口算题（第 ${Math.min(state.mathStreak + 1, 6)} / 6 题）`;
       $("mathExpr").textContent = `${q.expr} =`;
       $("mathInput").value = "";
       renderMathDots();
@@ -5473,10 +6107,8 @@
       $("mathExplainCard").classList.add("hidden");
       $("mathFeedback").className = "feedback";
       if (state.mathStreak >= 6) {
-        playTone("win");
-        state.stage = 2;
-        saveSessionCheckpoint();
-        initStage2();
+        playTone("ok");
+        enterMathDiagramPhase(false);
       } else {
         nextMathQuestion();
       }
@@ -5518,24 +6150,21 @@
           } else {
             scEl.classList.add("hidden");
           }
-          $("mathNextBtn").textContent = state.mathStreak >= 6 ? "明白了，进入原版朗读 →" : "明白了，下一题 →";
+          $("mathNextBtn").textContent = state.mathStreak >= 6 ? "明白了，进入画图应用题 →" : "明白了，下一题 →";
           $("mathExplainCard").classList.remove("hidden");
           state.mathAwaitingNext = true;
           setTimeout(() => $("mathNextBtn").focus(), 40);
         } else {
-          // 一次做对：不打断节奏，直接顺滑进下一题
+          // 一次做对：不打断节奏，直接顺滑进下一题（满 6 题进入海淀画图破题）
           playTone("ok");
           fb.className = "feedback show ok";
           fb.textContent = `正确 · 已完成 ${state.mathStreak} / 6`;
           if (state.mathStreak >= 6) {
             state.transitionLock = true;
-            playTone("win");
             setTimeout(() => {
               state.transitionLock = false;
-              state.stage = 2;
-              saveSessionCheckpoint();
-              initStage2();
-            }, 420);
+              enterMathDiagramPhase(false);
+            }, 380);
           } else {
             nextMathQuestion();
           }
@@ -5557,6 +6186,1027 @@
                 fb.className = "feedback show err";
         fb.textContent = `得数 ${num} 不太对哦，再仔细算一遍这道题！（小提示：${state.mathHintTip}）`;
       }
+    }
+
+    // ---------- 第一关(下)：北京市海淀区三年级上册（北师大版）应用题「文字转图形」破题引擎 ----------
+    const WP_ARCHETYPE_IDS = [
+      "mileage_route",
+      "mileage_odometer",
+      "mult_less_sum",
+      "mult_more_diff",
+      "perimeter_wall",
+      "perimeter_join",
+      "promo_bundle",
+      "timeline_24h"
+    ];
+
+    function escHtml(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function pickWordProblemType(excludeIds) {
+      if (state.wpPrefType && state.wpPrefType !== "auto" && WP_ARCHETYPE_IDS.includes(state.wpPrefType)) {
+        if (!Array.isArray(excludeIds) || !excludeIds.includes(state.wpPrefType)) {
+          return state.wpPrefType;
+        }
+      }
+      const blocked = new Set([...(Array.isArray(excludeIds) ? excludeIds : []), ...(Array.isArray(state.wpRecentTypes) ? state.wpRecentTypes.slice(-4) : [])]);
+      let pool = WP_ARCHETYPE_IDS.filter(id => !blocked.has(id));
+      if (!pool.length) {
+        pool = WP_ARCHETYPE_IDS.filter(id => !(Array.isArray(excludeIds) && excludeIds.includes(id)));
+      }
+      if (!pool.length) pool = WP_ARCHETYPE_IDS.slice();
+      return pool[randInt(0, pool.length - 1)];
+    }
+
+    function generateWordProblemByType(typeId) {
+      if (typeId === "mileage_route") {
+        const routes = [
+          { line: "京广高铁", stA: "北京西", stB: "保定东", stC: "石家庄", stD: "郑州东", d1: randInt(136, 154), run: randInt(124, 146), d3: randInt(668, 712) },
+          { line: "京沪高铁", stA: "北京南", stB: "天津南", stC: "沧州西", stD: "济南西", d1: randInt(118, 134), run: randInt(96, 115), d3: randInt(406, 448) },
+          { line: "京哈高铁", stA: "北京朝阳", stB: "承德南", stC: "朝阳站", stD: "沈阳北", d1: randInt(186, 204), run: randInt(162, 184), d3: randInt(676, 724) }
+        ];
+        const r = routes[randInt(0, routes.length - 1)];
+        const midAns = r.d3 - r.d1;
+        const finalAns = midAns - r.run;
+        const choices = shuffleArr([
+          {
+            text: `画一条「${r.stA}→${r.stD}」总路线，从左往右先切掉「${r.stA}→${r.stB} ${r.d1}千米」，再切掉已开的 ${r.run} 千米`,
+            isCorrect: true,
+            errFeedback: ""
+          },
+          {
+            text: `画三条独立并排的线段，把 ${r.d3}、${r.d1} 和 ${r.run} 三个数全部加起来`,
+            isCorrect: false,
+            errFeedback: `所有车站都在同一条${r.line}铁轨上哦！${r.d3} 千米已经是全程总长，把它们画在同一条路线上「截段相减」才不会算重。`
+          },
+          {
+            text: `只画 ${r.stB} 到 ${r.stC} 的一段，直接用全程 ${r.d3} 减去 ${r.run}`,
+            isCorrect: false,
+            errFeedback: `注意看下面里程表：全程 ${r.d3} 千米是从起点「${r.stA}」算起的！不能漏掉最前面 ${r.stA}→${r.stB} 的 ${r.d1} 千米哦。`
+          }
+        ]);
+        return {
+          typeId,
+          shortTitle: "里程表同起点截段",
+          unitBadge: "📐 海淀北师大三上 · 第3单元《里程表(一)》",
+          clauses: [
+            `一列动车沿${r.line}从「${r.stA}」出发，依次经过「${r.stB}」「${r.stC}」开往「${r.stD}」，右侧里程表都是从${r.stA}算起的里程。`,
+            `这列动车从「${r.stB}」开出后，已经往南行驶了 ${r.run} 千米到达「${r.stC}」。`,
+            `请问：动车从「${r.stC}」继续开到终点「${r.stD}」，还要行驶多少千米？`
+          ],
+          tableHeaders: ["高铁区间（均从同一起点算）", "里程（千米）"],
+          tableRows: [
+            [`${r.stA} — ${r.stB}`, `${r.d1}`],
+            [`${r.stA} — ${r.stD}`, `${r.d3}`]
+          ],
+          params: r,
+          choices,
+          midPrompt: `看上方路线图：从全程 ${r.d3} 千米里切掉前段「${r.stA}→${r.stB}」的 ${r.d1} 千米，【${r.stB}→${r.stD}】这一大段共有多少千米？`,
+          midLabel: `${r.stB}→${r.stD} =`,
+          midUnit: "千米",
+          midAns,
+          midHint: `用全程 ${r.d3} 减去前段 ${r.d1}（${r.d3} − ${r.d1}），注意百位、十位、个位对齐相减哦`,
+          finalPrompt: `图上已填好 ${r.stB}→${r.stD} 共 ${midAns} 千米！动车从${r.stB}出发已开了 ${r.run} 千米到${r.stC}，绿色这段【还要开多少千米】到${r.stD}？`,
+          finalLabel: "还要行驶 =",
+          finalUnit: "千米",
+          finalAns,
+          finalHint: `用刚才算出的 ${midAns} 千米再减去已经行驶的 ${r.run} 千米（${midAns} − ${r.run}）`,
+          takeaway: `画图秒懂秘诀：遇到北师大「同起点里程表」，先画一条总路线标出共同零点（${r.stA}），像切黄瓜一样一段段切掉已走路程，剩下的线段一目了然！`,
+          equationText: `分步列式：① ${r.d3} − ${r.d1} = ${midAns}（千米）　② ${midAns} − ${r.run} = ${finalAns}（千米）｜综合算式：${r.d3} − ${r.d1} − ${r.run} = ${finalAns}（千米）　答：还要行驶 ${finalAns} 千米。`
+        };
+      }
+
+      if (typeId === "mileage_odometer") {
+        const m1 = randInt(215, 345);
+        const dTue = randInt(76, 124);
+        const diff = randInt(25, 68);
+        const dWed = dTue + diff;
+        const m2 = m1 + dTue;
+        const m3 = m2 + dWed;
+        const choices = shuffleArr([
+          {
+            text: `画一条从 0 开始的表盘刻度条，依次标出周一(${m1})、周二(${m2})、周三(${m3})，用相邻两个刻度的「差值段」代表当天路程`,
+            isCorrect: true,
+            errFeedback: ""
+          },
+          {
+            text: `直接画两根长条分别标上 ${m2} 千米和 ${m3} 千米，当作周二和周三当天开的路程`,
+            isCorrect: false,
+            errFeedback: `这是海淀期末头号陷阱！汽车里程表不会每天清零，${m2} 和 ${m3} 是从买车 0 千米累计至今的总读数，当天路程要看相邻两晚读数之间的「差值段」哦！`
+          },
+          {
+            text: `把 ${m1}、${m2}、${m3} 三个晚上的读数首尾接起来相加`,
+            isCorrect: false,
+            errFeedback: `后一天的表盘读数里已经包含前一天开过的路程啦，相加会重复算好几遍！应该画刻度尺看每两格之间的区间差。`
+          }
+        ]);
+        return {
+          typeId,
+          shortTitle: "汽车里程表跨日读数差",
+          unitBadge: "📐 海淀北师大三上 · 第3单元《里程表(二)》",
+          clauses: [
+            `爸爸记录家里新能源车的总里程表读数（表盘不归零，每天接着累加）：周一晚上收车回家时读数是 ${m1} 千米。`,
+            `周二晚上回家时表盘读数变为 ${m2} 千米；周三跑了趟远门，周三晚上回家读数变为 ${m3} 千米。`,
+            `请问：这辆车【周三这一天】比【周二这一天】多行驶了多少千米？`
+          ],
+          tableHeaders: ["收车记录时间", "里程表累计读数（千米）"],
+          tableRows: [
+            ["周一晚上", `${m1}`],
+            ["周二晚上", `${m2}`],
+            ["周三晚上", `${m3}`]
+          ],
+          params: { m1, m2, m3, dTue, dWed, diff },
+          choices,
+          midPrompt: `图上蓝色段已帮你标出周二当天开了 ${m2} − ${m1} = ${dTue} 千米；请看右边橙色区间：【周三当天】实际行驶了多少千米？`,
+          midLabel: "周三当天行驶 =",
+          midUnit: "千米",
+          midAns: dWed,
+          midHint: `看图上后两个刻度：用周三晚读数 ${m3} 减去周二晚读数 ${m2}（${m3} − ${m2}）就是周三当天跑的路程`,
+          finalPrompt: `图上两段当天里程清楚摆出来了：周三开了 ${dWed} 千米，周二开了 ${dTue} 千米，周三比周二【多行驶】多少千米？`,
+          finalLabel: "周三比周二多 =",
+          finalUnit: "千米",
+          finalAns: diff,
+          finalHint: `把周三当天开的 ${dWed} 千米减去周二当天开的 ${dTue} 千米（${dWed} − ${dTue}）`,
+          takeaway: `画图秒懂秘诀：看到「电表/水表/汽车里程表读数」，立刻画刻度条记住铁律——【当天实际用量 = 当天结束读数 − 前一天结束读数】！`,
+          equationText: `分步列式：① 周二：${m2} − ${m1} = ${dTue}（千米）　② 周三：${m3} − ${m2} = ${dWed}（千米）　③ 相差：${dWed} − ${dTue} = ${diff}（千米）　答：多行驶了 ${diff} 千米。`
+        };
+      }
+
+      if (typeId === "mult_less_sum") {
+        const scenes = [
+          { place: "农科院附小图书角添置新书", itemA: "科普书", itemB: "故事书", unit: "本" },
+          { place: "海淀公园植物园清点树木", itemA: "银杏树", itemB: "松树", unit: "棵" },
+          { place: "学校体育器材室盘点器材", itemA: "足球", itemB: "跳绳", unit: "根", unitA: "个", unifiedUnit: "件" }
+        ];
+        const sc = scenes[randInt(0, 1)]; // 保持单位100%统一自然
+        const base = randInt(22, 44);
+        const mult = randInt(3, 4);
+        const less = randInt(6, 15);
+        const midAns = base * mult - less;
+        const finalAns = base + midAns;
+        const choices = shuffleArr([
+          {
+            text: `${sc.itemA}画 1 段实线作基准；${sc.itemB}在下方对齐画 ${mult} 段，并在第 ${mult} 段末尾用红色虚线框挖掉「少 ${less} ${sc.unit}」，右边画大括号求总数`,
+            isCorrect: true,
+            errFeedback: ""
+          },
+          {
+            text: `${sc.itemA}画 1 段；${sc.itemB}画 ${mult} 段后，还在末尾往右多接一小截实线标上「+${less} ${sc.unit}」`,
+            isCorrect: false,
+            errFeedback: `仔细抓第 2 句关键词：是「比 ${mult} 倍还【少】 ${less} ${sc.unit}」，不是多 ${less} ${sc.unit} 哦！用虚线框在末尾挖掉一截，才不会把减法错算成加法。`
+          },
+          {
+            text: `把${sc.itemB}画成短短 1 段作基准，把${sc.itemA}画成 ${mult} 大段`,
+            isCorrect: false,
+            errFeedback: `画倍数线段图要先找「比」字后面的基准主人！题里说「比${sc.itemA}的 ${mult} 倍…」，所以数量更少的「${sc.itemA}」才是 1 份基准段哦。`
+          }
+        ]);
+        return {
+          typeId,
+          shortTitle: "非整倍线段图(比几倍少几求总数)",
+          unitBadge: "📐 海淀北师大三上 · 乘加混合 × 乐读和倍线段图",
+          clauses: [
+            `${sc.place}，其中【${sc.itemA}】一共摆放了 ${base} ${sc.unit}。`,
+            `【${sc.itemB}】的数量比${sc.itemA}的 ${mult} 倍还少 ${less} ${sc.unit}。`,
+            `请问：${sc.itemA}和${sc.itemB}【一共有】多少${sc.unit}？`
+          ],
+          tableHeaders: null,
+          tableRows: null,
+          params: { itemA: sc.itemA, itemB: sc.itemB, unit: sc.unit, base, mult, less },
+          choices,
+          midPrompt: `看图下排：${sc.itemB}如果满 ${mult} 份是 ${base} × ${mult}，再扣掉末尾红色虚线框少的 ${less} ${sc.unit}，【${sc.itemB}】实际有多少${sc.unit}？`,
+          midLabel: `${sc.itemB} =`,
+          midUnit: sc.unit,
+          midAns,
+          midHint: `先算 ${base} × ${mult} = ${base * mult}，再减去虚线框里少的 ${less}（${base * mult} − ${less}）`,
+          finalPrompt: `别忘最右边的大括号「一共」！把上排${sc.itemA}（${base} ${sc.unit}）和下排${sc.itemB}（${midAns} ${sc.unit}）合起来是多少${sc.unit}？`,
+          finalLabel: "两种一共 =",
+          finalUnit: sc.unit,
+          finalAns,
+          finalHint: `把第一排的 ${base} 加上刚才算出的第二排 ${midAns}（${base} + ${midAns}）`,
+          takeaway: `画图秒懂秘诀：看到「比 A 的几倍多几/少几，求一共」，先把 A 画 1 段，B 对齐画几段（多画实线、少画虚线框），最后画右边大括号提醒自己「别漏算第 2 步合拢」！`,
+          equationText: `分步列式：① ${sc.itemB}：${base} × ${mult} − ${less} = ${midAns}（${sc.unit}）　② 一共：${base} + ${midAns} = ${finalAns}（${sc.unit}）　答：一共有 ${finalAns} ${sc.unit}。`
+        };
+      }
+
+      if (typeId === "mult_more_diff") {
+        const scenes = [
+          { place: "三年级开展校园绿植认养", itemA: "二班", itemB: "一班", noun: "多肉植物", unit: "盆" },
+          { place: "海淀青少年科技节收集作品", itemA: "绘画组", itemB: "航模组", noun: "创意作品", unit: "件" }
+        ];
+        const sc = scenes[randInt(0, scenes.length - 1)];
+        const base = randInt(19, 36);
+        const mult = randInt(3, 4);
+        const more = randInt(7, 16);
+        const midAns = base * mult + more;
+        const finalAns = midAns - base;
+        const choices = shuffleArr([
+          {
+            text: `${sc.itemA}画 1 段基准(${base}${sc.unit})；${sc.itemB}对齐画 ${mult} 段后再往右多接一截标「+${more}${sc.unit}」，从第 1 段末尾拉竖虚线看右边多出多少`,
+            isCorrect: true,
+            errFeedback: ""
+          },
+          {
+            text: `把${sc.itemA}和${sc.itemB}画成一样长，只在右边标一个问号`,
+            isCorrect: false,
+            errFeedback: `如果两根线段画得一样长，就看不出几倍和相差的部分啦！按份数对齐画出长短对比，多出来的尾巴一眼就能看穿。`
+          },
+          {
+            text: `${sc.itemB}画 ${mult} 段后，用虚线在末尾砍掉 ${more} ${sc.unit}`,
+            isCorrect: false,
+            errFeedback: `再读第 2 句：这次是「比 ${mult} 倍还【多】 ${more} ${sc.unit}」，应该往右多接出一小段实心条哦！`
+          }
+        ]);
+        return {
+          typeId,
+          shortTitle: "非整倍线段图(比几倍多几求相差)",
+          unitBadge: "📐 海淀北师大三上 · 乘加混合 × 乐读差倍线段图",
+          clauses: [
+            `${sc.place}，【${sc.itemA}】一共提交了 ${base} ${sc.unit}${sc.noun}。`,
+            `【${sc.itemB}】提交的数量比${sc.itemA}的 ${mult} 倍还多 ${more} ${sc.unit}。`,
+            `请问：${sc.itemB}比${sc.itemA}【多提交】了多少${sc.unit}${sc.noun}？`
+          ],
+          tableHeaders: null,
+          tableRows: null,
+          params: { itemA: sc.itemA, itemB: sc.itemB, unit: sc.unit, base, mult, more },
+          choices,
+          midPrompt: `看图下排：${sc.itemB}有完整的 ${mult} 份（每份 ${base} ${sc.unit}）再加上金色尾巴 ${more} ${sc.unit}，【${sc.itemB}】一共有多少${sc.unit}？`,
+          midLabel: `${sc.itemB}数量 =`,
+          midUnit: sc.unit,
+          midAns,
+          midHint: `先算 ${base} × ${mult} = ${base * mult}，再加上多出的 ${more}（${base * mult} + ${more}）`,
+          finalPrompt: `看图中红色竖虚线右边多出来的整截：${sc.itemB}（${midAns} ${sc.unit}）比${sc.itemA}（${base} ${sc.unit}）多多少${sc.unit}？`,
+          finalLabel: `${sc.itemB}比${sc.itemA}多 =`,
+          finalUnit: sc.unit,
+          finalAns,
+          finalHint: `可以用 ${midAns} − ${base}；也可以直接看虚线右边刚好是 ${mult - 1} 份加 ${more}（${base} × ${mult - 1} + ${more}），结果一样哦！`,
+          takeaway: `画图秒懂秘诀：对齐第 1 份拉一条竖虚线后，不仅能用「大数 − 小数」算相差，还能一眼看出右边多出来的恰好是「(${mult} − 1) 份 + ${more}」，双保险验算零失误！`,
+          equationText: `分步列式：① ${sc.itemB}：${base} × ${mult} + ${more} = ${midAns}（${sc.unit}）　② 相差：${midAns} − ${base} = ${finalAns}（${sc.unit}）　答：多 ${finalAns} ${sc.unit}。`
+        };
+      }
+
+      if (typeId === "perimeter_wall") {
+        const scenes = [
+          { ctx: "爷爷在院子里围一块长方形小菜园", fence: "木篱笆" },
+          { ctx: "学校生态角准备围一个长方形小兔舍", fence: "护栏网" }
+        ];
+        const sc = scenes[randInt(0, scenes.length - 1)];
+        const L = randInt(16, 28);
+        const W = randInt(7, L - 5);
+        const midAns = W * 2;
+        const finalAns = midAns + L;
+        const choices = shuffleArr([
+          {
+            text: `先画一道院墙，让最长的「${L} 米长边」紧贴院墙免围，只画左、右两条宽边和底部一条长边`,
+            isCorrect: true,
+            errFeedback: ""
+          },
+          {
+            text: `让较短的「${W} 米宽边」贴着院墙，外围画两条 ${L} 米长边和一条 ${W} 米宽边`,
+            isCorrect: false,
+            errFeedback: `盯紧问题里的关键词【至少】！要想最省${sc.fence}，一定要让最长的 ${L} 米大长边去靠墙“偷懒省掉”，短边靠墙就多花冤枉米数啦！`
+          },
+          {
+            text: `四条边全部画上实线，按 (长 + 宽) × 2 算出完整四边周长`,
+            isCorrect: false,
+            errFeedback: `题目说「其中一面紧靠院墙」，有砖墙挡着的那条边不用围${sc.fence}哦！画图时一定要把靠墙边区分开。`
+          }
+        ]);
+        return {
+          typeId,
+          shortTitle: "一面靠墙围篱笆(求至少)",
+          unitBadge: "📐 海淀北师大三上 · 第5单元《周长·篱笆问题》",
+          clauses: [
+            `${sc.ctx}，量得这块长方形场地的【长是 ${L} 米，宽是 ${W} 米】。`,
+            `现在要在场地四周安装${sc.fence}，其中【有一面紧靠院墙】（靠墙这一面不需要安装${sc.fence}）。`,
+            `请问：买${sc.fence}【至少】需要多少米才够用？`
+          ],
+          tableHeaders: null,
+          tableRows: null,
+          params: { L, W, fence: sc.fence },
+          choices,
+          midPrompt: `看图：上方 ${L} 米长边已紧贴院墙省掉！先看左右两侧竖着的橙色边，【2 条宽边】合起来是多少米？`,
+          midLabel: "左右 2 条宽 =",
+          midUnit: "米",
+          midAns,
+          midHint: `左边宽 ${W} 米，右边宽也是 ${W} 米，算 ${W} × 2（或 ${W} + ${W}）`,
+          finalPrompt: `左右两条宽共 ${midAns} 米，再加上底部绿色这【1 条长边（${L} 米）】，${sc.fence}至少需要多少米？`,
+          finalLabel: "至少需要 =",
+          finalUnit: "米",
+          finalAns,
+          finalHint: `把两条宽 ${midAns} 米加上底部 1 条长 ${L} 米（${midAns} + ${L}）`,
+          takeaway: `画图秒懂秘诀：海淀期末考靠墙围篱笆，先画墙再贴边——问【至少】就让「长边贴墙」（2宽 + 1长）；如果反过来问【最多】就让「宽边贴墙」（2长 + 1宽）！`,
+          equationText: `规范列式：${W} × 2 + ${L} = ${midAns} + ${L} = ${finalAns}（米）　答：${sc.fence}至少需要 ${finalAns} 米。`
+        };
+      }
+
+      if (typeId === "perimeter_join") {
+        const W = randInt(6, 14);
+        const L = W * 2;
+        const midAns = W * 2; // = L
+        const finalAns = L * 4;
+        const origTwoPerim = (L + W) * 2 * 2;
+        const choices = shuffleArr([
+          {
+            text: `把两张长方形上下叠拼（长边贴长边），中间粘住的拼接线画成红色虚线（藏进肚子不算外周长），只看外圈四条边`,
+            isCorrect: true,
+            errFeedback: ""
+          },
+          {
+            text: `先算 1 张长方形卡纸的周长 (${L} + ${W}) × 2 = ${(L + W) * 2} 厘米，直接乘 2 当作拼好后的周长`,
+            isCorrect: false,
+            errFeedback: `回想乐读第 14 讲口诀：「拼一次，少两条边」！粘在一起的那两条 ${L} 厘米长边藏进大图形内部了，不能算进外圈周长里哦！`
+          },
+          {
+            text: `把两张卡纸的短边（${W} 厘米宽边）左右接在一起拼成细长条`,
+            isCorrect: false,
+            errFeedback: `看第 2 句条件：Sunny 是把【长边拼着长边】粘在一起拼成大正方形哦！如果短边接短边，就会变成 ${L * 2} × ${W} 的细长条啦。`
+          }
+        ]);
+        return {
+          typeId,
+          shortTitle: "长方形拼接藏边求周长",
+          unitBadge: "📐 海淀北师大三上 · 第5单元 × 乐读第14讲《巧求周长》",
+          clauses: [
+            `美术课上有两张完全相同的长方形卡纸，每张卡纸的【长都是 ${L} 厘米，宽都是 ${W} 厘米】。`,
+            `Sunny 把这两张卡纸【长边贴着长边】严丝合缝拼在一起，刚好拼成了一个大正方形。`,
+            `请问：拼成的这个大正方形，外圈【周长】是多少厘米？`
+          ],
+          tableHeaders: null,
+          tableRows: null,
+          params: { L, W, origTwoPerim },
+          choices,
+          midPrompt: `看图左侧橙色大括号：上下两张卡纸的宽（${W} 厘米 + ${W} 厘米）接在一起，拼成的新竖边长多少厘米？`,
+          midLabel: "拼成的新竖边 =",
+          midUnit: "厘米",
+          midAns,
+          midHint: `上面宽 ${W} 厘米加上下面宽 ${W} 厘米（${W} + ${W}）`,
+          finalPrompt: `看外圈绿色实线框（中间红色虚线缝藏在内部不算）：四条外边都是 ${L} 厘米的大正方形，周长是多少厘米？`,
+          finalLabel: "大正方形周长 =",
+          finalUnit: "厘米",
+          finalAns,
+          finalHint: `正方形周长 = 边长 × 4，算 ${L} × 4（也可以用原周长和 ${origTwoPerim} 减去藏起来的 2 条长 ${L * 2} 验算！）`,
+          takeaway: `画图秒懂秘诀：图形剪拼题只要画出拼接缝虚线，两条路都能通：① 直接标出新图形外圈的长和宽求周长；② 用乐读口诀「拼一次少两条拼接边」（${origTwoPerim} − ${L} × 2 = ${finalAns} 厘米）双法互验！`,
+          equationText: `方法一（看新外框）：${W} + ${W} = ${L}（厘米），${L} × 4 = ${finalAns}（厘米）｜方法二（拼一次少两边）：(${L} + ${W}) × 2 × 2 − ${L} × 2 = ${finalAns}（厘米）。`
+        };
+      }
+
+      if (typeId === "promo_bundle") {
+        const pair = Math.random() < 0.55 ? { buy: 4, free: 1 } : { buy: 3, free: 1 };
+        const buy = pair.buy;
+        const free = pair.free;
+        const groupSize = buy + free;
+        const groups = randInt(4, 6);
+        const totalKids = groups * groupSize;
+        const price = randInt(4, 8);
+        const midAns = groups * buy;
+        const finalAns = midAns * price;
+        const choices = shuffleArr([
+          {
+            text: `把「${buy} 瓶付费蓝瓶 + ${free} 瓶免费赠品黄瓶」框成 ${groupSize} 瓶一包，画出 ${groups} 包看实际要付几瓶的钱`,
+            isCorrect: true,
+            errFeedback: ""
+          },
+          {
+            text: `画 ${totalKids} 个付费瓶子，直接用总人数 ${totalKids} × 单价 ${price} 元`,
+            isCorrect: false,
+            errFeedback: `那样就把超市免费送的瓶子也花钱买啦！把「买 ${buy} 送 ${free}」画成 ${groupSize} 瓶一个大礼包，里面有 ${free} 瓶是 0 元不用付钱的哦。`
+          },
+          {
+            text: `每 ${buy} 瓶画成一包，用 ${totalKids} ÷ ${buy} 去算要买几包`,
+            isCorrect: false,
+            errFeedback: `促销题最容易踩这个坑！付 ${buy} 瓶的钱，售货员阿姨会给你 ${buy} + ${free} = ${groupSize} 瓶，所以每个到手礼包里装的是 ${groupSize} 瓶而不是 ${buy} 瓶！`
+          }
+        ]);
+        return {
+          typeId,
+          shortTitle: "买几送一打包分组图",
+          unitBadge: "📐 海淀北师大三上 · 第4/6单元《乘除法促销应用》",
+          clauses: [
+            `农科院附小足球社团有 ${totalKids} 名队员参加集训，教练去超市买运动饮料，每瓶单价 ${price} 元。`,
+            `超市正在办促销活动：【买 ${buy} 瓶送 ${free} 瓶】（每买满 ${buy} 瓶就免费多送 ${free} 瓶）。`,
+            `要让 ${totalKids} 名队员每人都能拿到 1 瓶饮料，教练【一共需要付多少元】？`
+          ],
+          tableHeaders: null,
+          tableRows: null,
+          params: { buy, free, groupSize, groups, totalKids, price },
+          choices,
+          midPrompt: `看图上的 ${groups} 个打包礼盒（${totalKids} ÷ ${groupSize} = ${groups} 盒）：每盒里只有 ${buy} 个蓝色瓶要付钱，教练【实际要付钱买】多少瓶？`,
+          midLabel: "实际付费瓶数 =",
+          midUnit: "瓶",
+          midAns,
+          midHint: `一共有 ${groups} 个礼盒，每个礼盒只需付 ${buy} 瓶的钱，算 ${groups} × ${buy}（或总瓶数 ${totalKids} 减去 ${groups} 瓶黄色赠品）`,
+          finalPrompt: `只为 ${midAns} 瓶蓝色付费瓶掏钱，每瓶 ${price} 元，教练一共需要付多少元？`,
+          finalLabel: "一共应付 =",
+          finalUnit: "元",
+          finalAns,
+          finalHint: `用实际付费的 ${midAns} 瓶乘以每瓶单价 ${price} 元（${midAns} × ${price}）`,
+          takeaway: `画图秒懂秘诀：遇到「买 A 送 B」，立刻画一个方框把 (A + B) 打包成「1 组到手量」！先用总数 ÷ (A + B) 算出有几组，每组只掏 A 个的钱，永不踩坑！`,
+          equationText: `规范列式：① 每组到手：${buy} + ${free} = ${groupSize}（瓶）　② 组数：${totalKids} ÷ ${groupSize} = ${groups}（组）　③ 实付：${groups} × ${buy} × ${price} = ${finalAns}（元）。`
+        };
+      }
+
+      // Default / 8th archetype: timeline_24h (第7单元 年月日 跨午24时时间轴)
+      const startH = randInt(8, 10);
+      const endH12 = randInt(3, 5);
+      const endH24 = endH12 + 12;
+      const restH = 1;
+      const spanH = endH24 - startH;
+      const midAns = spanH - restH;
+      const perHour = randInt(12, 24);
+      const finalAns = midAns * perHour;
+      const choices = shuffleArr([
+        {
+          text: `画 24 时制时间轴：把下午 ${endH12}:00 标成 ${endH24}:00，画出 ${startH}:00 到 ${endH24}:00 总跨度，并把中间「午休 1 小时」涂灰挖掉`,
+          isCorrect: true,
+          errFeedback: ""
+        },
+        {
+          text: `不换算 24 时计时法，直接在图上用上午 ${startH} 和下午 ${endH12} 相减算工作时长`,
+          isCorrect: false,
+          errFeedback: `上午 ${startH}:00 到下午 ${endH12}:00 跨过了中午 12:00！不换成 24 时计时法（${endH12} + 12 = ${endH24}:00）直接相减会算错好几个小时哦！`
+        },
+        {
+          text: `画出 ${startH}:00 到 ${endH24}:00 整根实心时间条，按全部 ${spanH} 小时直接乘每小时人数`,
+          isCorrect: false,
+          errFeedback: `漏看第 1 句末尾的隐藏陷阱啦：「中午 12:00—13:00 闭馆午休 1 小时」！画时间轴时必须把中间休息的 1 小时涂灰扣掉。`
+        }
+      ]);
+      return {
+        typeId: "timeline_24h",
+        shortTitle: "跨午24时时间轴",
+        unitBadge: "📐 海淀北师大三上 · 第7单元《年、月、日·经过时间》",
+        clauses: [
+          `周六海淀科技馆智能讲解员从【上午 ${startH}:00】上岗，一直到【下午 ${endH12}:00】结束，其中中午 12:00 到 13:00 设备维护休息 1 小时不接待。`,
+          `在正常开放接待的每个小时里，智能讲解员平均每小时能接待 ${perHour} 名小学生。`,
+          `请问：周六这一天它【一共接待】了多少名小学生？`
+        ],
+        tableHeaders: null,
+        tableRows: null,
+        params: { startH, endH12, endH24, restH, spanH, perHour },
+        choices,
+        midPrompt: `看时间轴：下午 ${endH12}:00 就是 ${endH24}:00！从 ${startH}:00 到 ${endH24}:00 跨度 ${spanH} 小时，扣掉中间灰色休息 1 小时，【实际接待】了几小时？`,
+        midLabel: "实际工作时长 =",
+        midUnit: "小时",
+        midAns,
+        midHint: `先用 ${endH24} − ${startH} = ${spanH} 小时，再减去中午休息的 1 小时（${spanH} − 1）`,
+        finalPrompt: `实际接待 ${midAns} 小时，每小时接待 ${perHour} 名小学生，今天一共接待了多少名？`,
+        finalLabel: "一共接待 =",
+        finalUnit: "名",
+        finalAns,
+        finalHint: `把两位数 ${perHour} 拆成整十和个位分别乘 ${midAns}（${perHour} × ${midAns}）`,
+        takeaway: `画图秒懂秘诀：遇到跨中午的经过时间题，画时间轴先做两件事：①「下午加 12」变 24 时制刻度；② 圈出中间「午休/停靠时间」涂灰扣掉，再乘每小时效率！`,
+        equationText: `规范列式：① 下午 ${endH12} 时 = ${endH24} 时，${endH24} − ${startH} − 1 = ${midAns}（小时）　② ${perHour} × ${midAns} = ${finalAns}（名）　答：一共接待了 ${finalAns} 名小学生。`
+      };
+    }
+
+    // 纯无状态 SVG 渲染器（支持 step = 1 待选骨架 | 2 算中间量 | 3 算最终量 | 4 通关全解 | "print" 黑白半成品打印稿）
+    function renderWpSvg(wp, step) {
+      if (!wp || !wp.typeId) return "";
+      const isPrint = step === "print";
+      const p = wp.params || {};
+      const fontStack = `-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif`;
+
+      if (step === 1 && !isPrint) {
+        return `<svg viewBox="0 0 600 176" xmlns="http://www.w3.org/2000/svg" style="font-family:${fontStack};">
+          <rect x="14" y="14" width="572" height="148" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="6 5"/>
+          <circle cx="300" cy="64" r="22" fill="#EFF6FF"/>
+          <text x="300" y="71" text-anchor="middle" font-size="20" fill="#2563EB" font-weight="700">📐</text>
+          <text x="300" y="108" text-anchor="middle" font-size="15" fill="#18181B" font-weight="700">画图魔法画布已就绪</text>
+          <text x="300" y="133" text-anchor="middle" font-size="13" fill="#64748B">先点亮上方三句题干，再在下方选出正确的画图方法，图形就会自动长出来！</text>
+        </svg>`;
+      }
+
+      if (wp.typeId === "mileage_route") {
+        const strokeMain = isPrint ? "#000000" : "#334155";
+        const cBlue = isPrint ? "#000000" : "#2563EB";
+        const cAmber = isPrint ? "#333333" : "#D97706";
+        const cGreen = isPrint ? "#000000" : "#059669";
+        const midTxt = isPrint ? "保定段后共 (      ) km" : (step === 2 ? `${p.stB}→${p.stD} 共 [ ? ] km` : `${p.stB}→${p.stD} 共 ${wp.midAns} km ✓`);
+        const finTxt = isPrint ? "还剩 (      ) km" : (step === 3 ? `还剩 [ ? ] km` : `还剩 ${wp.finalAns} km ✓`);
+        return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="font-family:${fontStack};">
+          <path d="M 52 58 Q 52 40 70 40 L 282 40 Q 300 40 300 28 Q 300 40 318 40 L 530 40 Q 548 40 548 58" fill="none" stroke="${cBlue}" stroke-width="2"/>
+          <text x="300" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="${cBlue}">${escHtml(p.stA)} → ${escHtml(p.stD)} 全程 ${p.d3} 千米</text>
+
+          <line x1="52" y1="102" x2="548" y2="102" stroke="${strokeMain}" stroke-width="4" stroke-linecap="round"/>
+          <rect x="52" y="94" width="128" height="16" rx="6" fill="${isPrint ? "#E5E7EB" : "#93C5FD"}"/>
+          ${(step >= 3 || isPrint) ? `<rect x="180" y="94" width="144" height="16" rx="6" fill="${isPrint ? "#D1D5DB" : "#FCD34D"}"/>` : ""}
+          ${(step >= 3 && !isPrint) ? `<rect x="324" y="93" width="224" height="18" rx="7" fill="${step === 4 ? "#10B981" : "#34D399"}"/>` : ""}
+
+          <circle cx="52" cy="102" r="7" fill="${cBlue}"/>
+          <circle cx="180" cy="102" r="7" fill="${cBlue}"/>
+          <circle cx="324" cy="102" r="7" fill="${cAmber}"/>
+          <circle cx="548" cy="102" r="7" fill="${cGreen}"/>
+
+          <text x="52" y="130" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18181B">${escHtml(p.stA)}</text>
+          <text x="180" y="130" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18181B">${escHtml(p.stB)}</text>
+          <text x="324" y="130" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18181B">${escHtml(p.stC)}</text>
+          <text x="548" y="130" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18181B">${escHtml(p.stD)}</text>
+
+          <text x="116" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="${cBlue}">${p.d1} km</text>
+          ${(step >= 3 || isPrint) ? `<text x="252" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="${cAmber}">已开 ${p.run} km</text>` : ""}
+          ${(step >= 3 || isPrint) ? `<text x="436" y="84" text-anchor="middle" font-size="13.5" font-weight="800" fill="${cGreen}">${finTxt}</text>` : ""}
+
+          <path d="M 180 146 Q 180 164 198 164 L 346 164 Q 364 164 364 176 Q 364 164 382 164 L 530 164 Q 548 164 548 146" fill="none" stroke="${step === 2 && !isPrint ? "#D97706" : cGreen}" stroke-width="2" ${isPrint ? 'stroke-dasharray="5 4"' : ""}/>
+          <rect x="254" y="182" width="220" height="28" rx="9" fill="${isPrint ? "#FFFFFF" : (step === 2 ? "#FEF3C7" : "#ECFDF5")}" stroke="${isPrint ? "#000000" : (step === 2 ? "#F59E0B" : "#10B981")}" stroke-width="1.5"/>
+          <text x="364" y="201" text-anchor="middle" font-size="13.5" font-weight="800" fill="${isPrint ? "#000000" : (step === 2 ? "#B45309" : "#047857")}">${midTxt}</text>
+        </svg>`;
+      }
+
+      if (wp.typeId === "mileage_odometer") {
+        const wedTxt = isPrint ? "周三当天 (      ) km" : (step === 2 ? "周三当天 [ ? ] km" : `周三当天 ${wp.midAns} km ✓`);
+        const diffTxt = isPrint ? "周三比周二多 (      ) km" : (step === 3 ? `周三比周二多 [ ? ] km` : `周三比周二多 ${wp.finalAns} km ✓`);
+        return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="font-family:${fontStack};">
+          <text x="300" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="${isPrint ? "#000" : "#475569"}">汽车总里程表刻度尺（从 0 千米累计，相邻刻度差 = 当天行驶路程）</text>
+          <rect x="36" y="72" width="124" height="24" rx="6" fill="${isPrint ? "#F3F4F6" : "#E2E8F0"}" stroke="${isPrint ? "#000" : "#94A3B8"}" stroke-width="1.2"/>
+          <rect x="160" y="72" width="156" height="24" rx="6" fill="${isPrint ? "#FFFFFF" : "#DBEAFE"}" stroke="${isPrint ? "#000" : "#2563EB"}" stroke-width="1.6"/>
+          <rect x="316" y="72" width="244" height="24" rx="6" fill="${isPrint ? "#FFFFFF" : (step === 2 ? "#FEF3C7" : "#D1FAE5")}" stroke="${isPrint ? "#000" : (step === 2 ? "#D97706" : "#059669")}" stroke-width="2" ${isPrint ? 'stroke-dasharray="5 3"' : ""}/>
+
+          <text x="98" y="89" text-anchor="middle" font-size="12" fill="${isPrint ? "#000" : "#64748B"}">周一前已开 ${p.m1}</text>
+          <text x="238" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="${isPrint ? "#000" : "#1D4ED8"}">周二当天 ${p.dTue} km</text>
+          <text x="438" y="89" text-anchor="middle" font-size="13.5" font-weight="800" fill="${isPrint ? "#000" : (step === 2 ? "#B45309" : "#047857")}">${wedTxt}</text>
+
+          <line x1="36" y1="98" x2="36" y2="114" stroke="#18181B" stroke-width="2"/>
+          <line x1="160" y1="98" x2="160" y2="114" stroke="#18181B" stroke-width="2"/>
+          <line x1="316" y1="98" x2="316" y2="114" stroke="#18181B" stroke-width="2"/>
+          <line x1="560" y1="98" x2="560" y2="114" stroke="#18181B" stroke-width="2"/>
+
+          <text x="36" y="132" text-anchor="middle" font-size="12.5" font-weight="700" fill="#18181B">0</text>
+          <text x="160" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#18181B">周一晚 ${p.m1}</text>
+          <text x="316" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#18181B">周二晚 ${p.m2}</text>
+          <text x="546" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#18181B">周三晚 ${p.m3}</text>
+
+          <text x="238" y="58" text-anchor="middle" font-size="12.5" font-weight="600" fill="${isPrint ? "#000" : "#2563EB"}">${p.m2} − ${p.m1} = ${p.dTue}</text>
+          <text x="438" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="${isPrint ? "#000" : "#B45309"}">${p.m3} − ${p.m2} = ${step >= 3 && !isPrint ? wp.midAns : "?"}</text>
+
+          ${(step >= 3 || isPrint) ? `
+            <rect x="130" y="158" width="340" height="36" rx="10" fill="${isPrint ? "#FFFFFF" : (step === 3 ? "#FEF3C7" : "#ECFDF5")}" stroke="${isPrint ? "#000" : (step === 3 ? "#F59E0B" : "#10B981")}" stroke-width="1.6"/>
+            <text x="300" y="181" text-anchor="middle" font-size="14" font-weight="800" fill="${isPrint ? "#000" : (step === 3 ? "#B45309" : "#047857")}">对比两段当天路程：${diffTxt}</text>
+          ` : ""}
+        </svg>`;
+      }
+
+      if (wp.typeId === "mult_less_sum") {
+        const segW = p.mult === 3 ? 98 : 80;
+        const gap = 4;
+        const x0 = 104;
+        let row2Rects = "";
+        for (let i = 0; i < p.mult; i++) {
+          const sx = x0 + i * (segW + gap);
+          if (i < p.mult - 1) {
+            row2Rects += `<rect x="${sx}" y="122" width="${segW}" height="26" rx="6" fill="${isPrint ? "#E5E7EB" : "#34D399"}" stroke="${isPrint ? "#000" : "#059669"}" stroke-width="1.3"/>`;
+          } else {
+            const solidW = segW - 34;
+            row2Rects += `<rect x="${sx}" y="122" width="${solidW}" height="26" rx="6" fill="${isPrint ? "#E5E7EB" : "#34D399"}" stroke="${isPrint ? "#000" : "#059669"}" stroke-width="1.3"/>`;
+            row2Rects += `<rect x="${sx + solidW + 3}" y="122" width="31" height="26" rx="5" fill="none" stroke="${isPrint ? "#000" : "#EF4444"}" stroke-width="2" stroke-dasharray="4 3"/>`;
+            row2Rects += `<text x="${sx + solidW + 18}" y="109" text-anchor="middle" font-size="12.5" font-weight="800" fill="${isPrint ? "#000" : "#DC2626"}">少${p.less}${escHtml(p.unit)}</text>`;
+          }
+        }
+        const endSolidX = x0 + p.mult * (segW + gap) - gap - 34;
+        const braceX = x0 + p.mult * (segW + gap) + 16;
+        const midTxt = isPrint ? `${p.itemB}：(      ) ${p.unit}` : (step === 2 ? `${p.itemB}：[ ? ] ${p.unit}` : `${p.itemB}：${wp.midAns} ${p.unit} ✓`);
+        const sumTxt = isPrint ? `共 (    ) ${p.unit}` : (step === 3 ? `共 [ ? ] ${p.unit}` : `共 ${wp.finalAns} ${p.unit} ✓`);
+        return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="font-family:${fontStack};">
+          <text x="92" y="70" text-anchor="end" font-size="14.5" font-weight="700" fill="#18181B">${escHtml(p.itemA)}</text>
+          <rect x="${x0}" y="52" width="${segW}" height="26" rx="6" fill="${isPrint ? "#D1D5DB" : "#60A5FA"}" stroke="${isPrint ? "#000" : "#2563EB"}" stroke-width="1.4"/>
+          <text x="${x0 + segW / 2}" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="${isPrint ? "#000" : "#1D4ED8"}">1份 = ${p.base}${escHtml(p.unit)}</text>
+
+          <line x1="${x0 + segW}" y1="78" x2="${x0 + segW}" y2="122" stroke="${isPrint ? "#555" : "#94A3B8"}" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+          <text x="92" y="140" text-anchor="end" font-size="14.5" font-weight="700" fill="#18181B">${escHtml(p.itemB)}</text>
+          ${row2Rects}
+
+          <path d="M ${x0} 156 Q ${x0} 170 ${x0 + 14} 170 L ${(x0 + endSolidX) / 2 - 12} 170 Q ${(x0 + endSolidX) / 2} 170 ${(x0 + endSolidX) / 2} 180 Q ${(x0 + endSolidX) / 2} 170 ${(x0 + endSolidX) / 2 + 12} 170 L ${endSolidX - 14} 170 Q ${endSolidX} 170 ${endSolidX} 156" fill="none" stroke="${isPrint ? "#000" : (step === 2 ? "#D97706" : "#059669")}" stroke-width="1.8"/>
+          <text x="${(x0 + endSolidX) / 2}" y="202" text-anchor="middle" font-size="14" font-weight="800" fill="${isPrint ? "#000" : (step === 2 ? "#B45309" : "#047857")}">${midTxt}</text>
+
+          ${(step >= 3 || isPrint) ? `
+            <path d="M ${braceX} 48 Q ${braceX + 14} 48 ${braceX + 14} 62 L ${braceX + 14} 90 Q ${braceX + 14} 102 ${braceX + 26} 102 Q ${braceX + 14} 102 ${braceX + 14} 114 L ${braceX + 14} 142 Q ${braceX + 14} 156 ${braceX} 156" fill="none" stroke="${isPrint ? "#000" : (step === 3 ? "#D97706" : "#059669")}" stroke-width="2"/>
+            <text x="${braceX + 76}" y="107" text-anchor="middle" font-size="14.5" font-weight="800" fill="${isPrint ? "#000" : (step === 3 ? "#B45309" : "#047857")}">${sumTxt}</text>
+          ` : ""}
+        </svg>`;
+      }
+
+      if (wp.typeId === "mult_more_diff") {
+        const segW = p.mult === 3 ? 88 : 72;
+        const gap = 4;
+        const x0 = 96;
+        let row2Rects = "";
+        for (let i = 0; i < p.mult; i++) {
+          const sx = x0 + i * (segW + gap);
+          row2Rects += `<rect x="${sx}" y="128" width="${segW}" height="25" rx="6" fill="${isPrint ? "#E5E7EB" : "#34D399"}" stroke="${isPrint ? "#000" : "#059669"}" stroke-width="1.3"/>`;
+        }
+        const tailX = x0 + p.mult * (segW + gap);
+        const tailW = 48;
+        row2Rects += `<rect x="${tailX}" y="128" width="${tailW}" height="25" rx="6" fill="${isPrint ? "#D1D5DB" : "#FBBF24"}" stroke="${isPrint ? "#000" : "#D97706"}" stroke-width="1.4"/>`;
+        row2Rects += `<text x="${tailX + tailW / 2}" y="145" text-anchor="middle" font-size="12.5" font-weight="800" fill="#18181B">+${p.more}</text>`;
+        const totalEndX = tailX + tailW;
+        const cutX = x0 + segW;
+        const midTxt = isPrint ? `${p.itemB}共 (      ) ${p.unit}` : (step === 2 ? `${p.itemB}共 [ ? ] ${p.unit}` : `${p.itemB}共 ${wp.midAns} ${p.unit} ✓`);
+        const diffTxt = isPrint ? `比${p.itemA}多 (      ) ${p.unit}` : (step === 3 ? `比${p.itemA}多 [ ? ] ${p.unit}` : `比${p.itemA}多 ${wp.finalAns} ${p.unit} ✓`);
+
+        return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="font-family:${fontStack};">
+          <text x="84" y="66" text-anchor="end" font-size="14.5" font-weight="700" fill="#18181B">${escHtml(p.itemA)}</text>
+          <rect x="${x0}" y="48" width="${segW}" height="25" rx="6" fill="${isPrint ? "#D1D5DB" : "#60A5FA"}" stroke="${isPrint ? "#000" : "#2563EB"}" stroke-width="1.4"/>
+          <text x="${x0 + segW / 2}" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="${isPrint ? "#000" : "#1D4ED8"}">1份 = ${p.base}${escHtml(p.unit)}</text>
+
+          <line x1="${cutX}" y1="42" x2="${cutX}" y2="162" stroke="${isPrint ? "#000" : "#EF4444"}" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+          ${(step >= 3 || isPrint) ? `
+            <path d="M ${cutX + 4} 88 Q ${cutX + 4} 76 ${cutX + 18} 76 L ${(cutX + totalEndX) / 2 - 12} 76 Q ${(cutX + totalEndX) / 2} 76 ${(cutX + totalEndX) / 2} 66 Q ${(cutX + totalEndX) / 2} 76 ${(cutX + totalEndX) / 2 + 12} 76 L ${totalEndX - 14} 76 Q ${totalEndX} 76 ${totalEndX} 88" fill="none" stroke="${isPrint ? "#000" : "#DC2626"}" stroke-width="1.8"/>
+            <text x="${(cutX + totalEndX) / 2}" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="${isPrint ? "#000" : "#DC2626"}">${diffTxt}</text>
+          ` : ""}
+
+          <text x="84" y="146" text-anchor="end" font-size="14.5" font-weight="700" fill="#18181B">${escHtml(p.itemB)}</text>
+          ${row2Rects}
+
+          <path d="M ${x0} 160 Q ${x0} 174 ${x0 + 14} 174 L ${(x0 + totalEndX) / 2 - 12} 174 Q ${(x0 + totalEndX) / 2} 174 ${(x0 + totalEndX) / 2} 184 Q ${(x0 + totalEndX) / 2} 174 ${(x0 + totalEndX) / 2 + 12} 174 L ${totalEndX - 14} 174 Q ${totalEndX} 174 ${totalEndX} 160" fill="none" stroke="${isPrint ? "#000" : (step === 2 ? "#D97706" : "#059669")}" stroke-width="1.8"/>
+          <text x="${(x0 + totalEndX) / 2}" y="206" text-anchor="middle" font-size="14" font-weight="800" fill="${isPrint ? "#000" : (step === 2 ? "#B45309" : "#047857")}">${midTxt}</text>
+        </svg>`;
+      }
+
+      if (wp.typeId === "perimeter_wall") {
+        const wTxt = isPrint ? "2条宽共 (    ) m" : (step === 2 ? "左右2条宽 = [ ? ] m" : `左右2条宽 = ${wp.midAns} m ✓`);
+        const fTxt = isPrint ? "3条边至少 (    ) m" : (step === 3 ? `总篱笆至少 = [ ? ] m` : `总篱笆至少 = ${wp.finalAns} m ✓`);
+        return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="font-family:${fontStack};">
+          <rect x="130" y="34" width="340" height="18" rx="4" fill="${isPrint ? "#D1D5DB" : "#CBD5E1"}" stroke="#475569" stroke-width="1.4"/>
+          <text x="300" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155">砖墙基准线（让最长边 ${p.L} 米贴墙 → 省掉最长边！）</text>
+
+          <rect x="180" y="52" width="240" height="106" fill="${isPrint ? "#FFFFFF" : "#F0FDF4"}" stroke="none"/>
+          <line x1="180" y1="52" x2="420" y2="52" stroke="${isPrint ? "#666" : "#10B981"}" stroke-width="3" stroke-dasharray="6 4"/>
+          <text x="300" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="${isPrint ? "#333" : "#047857"}">靠墙免围（省掉 1 条长 ${p.L} m）</text>
+
+          <line x1="180" y1="52" x2="180" y2="158" stroke="${isPrint ? "#000" : "#D97706"}" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="420" y1="52" x2="420" y2="158" stroke="${isPrint ? "#000" : "#D97706"}" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="180" y1="158" x2="420" y2="158" stroke="${isPrint ? "#000" : "#2563EB"}" stroke-width="4.5" stroke-linecap="round"/>
+
+          <text x="132" y="110" text-anchor="middle" font-size="14" font-weight="800" fill="${isPrint ? "#000" : "#B45309"}">宽 ${p.W} m</text>
+          <text x="468" y="110" text-anchor="middle" font-size="14" font-weight="800" fill="${isPrint ? "#000" : "#B45309"}">宽 ${p.W} m</text>
+          <text x="300" y="180" text-anchor="middle" font-size="14.5" font-weight="800" fill="${isPrint ? "#000" : "#1D4ED8"}">底部 1 条长 = ${p.L} m</text>
+
+          <rect x="64" y="188" width="212" height="26" rx="8" fill="${isPrint ? "#FFF" : "#FEF3C7"}" stroke="${isPrint ? "#000" : "#F59E0B"}" stroke-width="1.3"/>
+          <text x="170" y="206" text-anchor="middle" font-size="13" font-weight="800" fill="${isPrint ? "#000" : "#B45309"}">${wTxt}</text>
+
+          ${(step >= 3 || isPrint) ? `
+            <rect x="316" y="188" width="224" height="26" rx="8" fill="${isPrint ? "#FFF" : "#ECFDF5"}" stroke="${isPrint ? "#000" : "#10B981"}" stroke-width="1.5"/>
+            <text x="428" y="206" text-anchor="middle" font-size="13" font-weight="800" fill="${isPrint ? "#000" : "#047857"}">${fTxt}</text>
+          ` : ""}
+        </svg>`;
+      }
+
+      if (wp.typeId === "perimeter_join") {
+        const sideTxt = isPrint ? "新竖边=(    )cm" : (step === 2 ? `新竖边 = [ ? ] cm` : `新竖边 = ${wp.midAns} cm ✓`);
+        const perTxt = isPrint ? "外圈周长=(    )cm" : (step === 3 ? `大正方形周长 = [ ? ] cm` : `大正方形周长 = ${wp.finalAns} cm ✓`);
+        return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="font-family:${fontStack};">
+          <rect x="210" y="34" width="150" height="75" fill="${isPrint ? "#FFFFFF" : "#EFF6FF"}"/>
+          <rect x="210" y="109" width="150" height="75" fill="${isPrint ? "#FFFFFF" : "#ECFDF5"}"/>
+          <rect x="210" y="34" width="150" height="150" fill="none" stroke="${isPrint ? "#000" : "#059669"}" stroke-width="4"/>
+
+          <line x1="212" y1="109" x2="358" y2="109" stroke="${isPrint ? "#333" : "#EF4444"}" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="285" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="${isPrint ? "#000" : "#DC2626"}">内部拼接缝（藏住2条长，不算周长）</text>
+
+          <text x="285" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="${isPrint ? "#000" : "#047857"}">长 ${p.L} cm</text>
+          <text x="396" y="75" text-anchor="start" font-size="13.5" font-weight="700" fill="#334155">宽 ${p.W} cm</text>
+          <text x="396" y="150" text-anchor="start" font-size="13.5" font-weight="700" fill="#334155">宽 ${p.W} cm</text>
+
+          <path d="M 196 34 Q 182 34 182 48 L 182 97 Q 182 109 170 109 Q 182 109 182 121 L 182 170 Q 182 184 196 184" fill="none" stroke="${isPrint ? "#000" : "#D97706"}" stroke-width="2"/>
+          <text x="98" y="114" text-anchor="middle" font-size="13.5" font-weight="800" fill="${isPrint ? "#000" : "#B45309"}">${sideTxt}</text>
+
+          ${(step >= 3 || isPrint) ? `
+            <rect x="190" y="192" width="210" height="25" rx="8" fill="${isPrint ? "#FFF" : "#ECFDF5"}" stroke="${isPrint ? "#000" : "#10B981"}" stroke-width="1.5"/>
+            <text x="295" y="209" text-anchor="middle" font-size="13.5" font-weight="800" fill="${isPrint ? "#000" : "#047857"}">${perTxt}</text>
+          ` : ""}
+        </svg>`;
+      }
+
+      if (wp.typeId === "promo_bundle") {
+        const g = p.groups;
+        const boxW = Math.min(86, Math.floor((540 - (g - 1) * 10) / g));
+        const totalW = g * boxW + (g - 1) * 10;
+        const startX = Math.floor((600 - totalW) / 2);
+        let packsSvg = "";
+        for (let i = 0; i < g; i++) {
+          const bx = startX + i * (boxW + 10);
+          packsSvg += `<rect x="${bx}" y="54" width="${boxW}" height="76" rx="12" fill="${isPrint ? "#FFFFFF" : "#EFF6FF"}" stroke="${isPrint ? "#000" : "#2563EB"}" stroke-width="1.6"/>`;
+          packsSvg += `<text x="${bx + boxW / 2}" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">第${i + 1}包(${p.groupSize}瓶)</text>`;
+          const dotGap = p.groupSize === 5 ? 14 : 17;
+          const dotStart = bx + Math.floor((boxW - (p.groupSize - 1) * dotGap) / 2);
+          for (let k = 0; k < p.groupSize; k++) {
+            const cx = dotStart + k * dotGap;
+            const isFree = k >= p.buy;
+            packsSvg += `<circle cx="${cx}" cy="97" r="5.5" fill="${isPrint ? (isFree ? "#FFFFFF" : "#000000") : (isFree ? "#F59E0B" : "#2563EB")}" stroke="${isPrint ? "#000" : "none"}" stroke-width="1.2"/>`;
+          }
+          packsSvg += `<text x="${bx + boxW / 2}" y="121" text-anchor="middle" font-size="11.5" font-weight="700" fill="${isPrint ? "#000" : "#047857"}">付${p.buy}送${p.free}</text>`;
+        }
+        const paidTxt = isPrint ? "实付瓶数：(    ) 瓶" : (step === 2 ? `蓝点实付瓶数 = [ ? ] 瓶` : `蓝点实付瓶数 = ${wp.midAns} 瓶 ✓`);
+        const costTxt = isPrint ? `每瓶${p.price}元 → 共付 (    ) 元` : (step === 3 ? `每瓶 ${p.price} 元 → 共付 [ ? ] 元` : `每瓶 ${p.price} 元 → 共付 ${wp.finalAns} 元 ✓`);
+        return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="font-family:${fontStack};">
+          <text x="300" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18181B">共需 ${p.totalKids} 瓶 → 按「买 ${p.buy} 送 ${p.free}」每 ${p.groupSize} 瓶打包成 1 盒（共 ${p.groups} 盒）</text>
+          ${packsSvg}
+          <rect x="64" y="152" width="224" height="34" rx="10" fill="${isPrint ? "#FFF" : "#FEF3C7"}" stroke="${isPrint ? "#000" : "#F59E0B"}" stroke-width="1.5"/>
+          <text x="176" y="174" text-anchor="middle" font-size="13.5" font-weight="800" fill="${isPrint ? "#000" : "#B45309"}">${paidTxt}</text>
+          ${(step >= 3 || isPrint) ? `
+            <rect x="304" y="152" width="242" height="34" rx="10" fill="${isPrint ? "#FFF" : "#ECFDF5"}" stroke="${isPrint ? "#000" : "#10B981"}" stroke-width="1.6"/>
+            <text x="425" y="174" text-anchor="middle" font-size="13.5" font-weight="800" fill="${isPrint ? "#000" : "#047857"}">${costTxt}</text>
+          ` : ""}
+        </svg>`;
+      }
+
+      // timeline_24h
+      const amH = 12 - p.startH;
+      const pmH = p.endH24 - 13;
+      const unitPx = Math.floor(460 / p.spanH);
+      const xStart = 70;
+      const wAm = amH * unitPx;
+      const wRest = 1 * unitPx;
+      const wPm = pmH * unitPx;
+      const x12 = xStart + wAm;
+      const x13 = x12 + wRest;
+      const xEnd = x13 + wPm;
+      const hrTxt = isPrint ? "实际接待 (    ) 小时" : (step === 2 ? `扣午休后实际工作 = [ ? ] 小时` : `实际工作 = ${wp.midAns} 小时 ✓`);
+      const totTxt = isPrint ? `每小时${p.perHour}名 → 共 (    ) 名` : (step === 3 ? `每小时 ${p.perHour} 名 → 共 [ ? ] 名` : `每小时 ${p.perHour} 名 → 共 ${wp.finalAns} 名 ✓`);
+
+      return `<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" style="font-family:${fontStack};">
+        <text x="300" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#18181B">24 时计时法时间轴（下午 ${p.endH12}:00 = ${p.endH24}:00，总跨度 ${p.spanH} 小时）</text>
+
+        <rect x="${xStart}" y="68" width="${wAm}" height="28" rx="6" fill="${isPrint ? "#FFFFFF" : "#60A5FA"}" stroke="${isPrint ? "#000" : "#2563EB"}" stroke-width="1.5"/>
+        <rect x="${x12}" y="68" width="${wRest}" height="28" rx="4" fill="${isPrint ? "#D1D5DB" : "#E2E8F0"}" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 2"/>
+        <rect x="${x13}" y="68" width="${wPm}" height="28" rx="6" fill="${isPrint ? "#FFFFFF" : "#34D399"}" stroke="${isPrint ? "#000" : "#059669"}" stroke-width="1.5"/>
+
+        <text x="${xStart + wAm / 2}" y="87" text-anchor="middle" font-size="12.5" font-weight="700" fill="${isPrint ? "#000" : "#FFFFFF"}">上午 ${amH}h</text>
+        <text x="${x12 + wRest / 2}" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="${isPrint ? "#000" : "#DC2626"}">休1h</text>
+        <text x="${x13 + wPm / 2}" y="87" text-anchor="middle" font-size="12.5" font-weight="700" fill="${isPrint ? "#000" : "#064E3B"}">下午 ${pmH}h</text>
+
+        <text x="${xStart}" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#18181B">${p.startH}:00</text>
+        <text x="${x12}" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#64748B">12:00</text>
+        <text x="${x13}" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#64748B">13:00</text>
+        <text x="${xEnd}" y="118" text-anchor="middle" font-size="12.5" font-weight="800" fill="${isPrint ? "#000" : "#1D4ED8"}">${p.endH24}:00</text>
+        <text x="${xEnd}" y="135" text-anchor="middle" font-size="11.5" fill="#64748B">(下午${p.endH12}时)</text>
+
+        <rect x="52" y="156" width="234" height="34" rx="10" fill="${isPrint ? "#FFF" : "#FEF3C7"}" stroke="${isPrint ? "#000" : "#F59E0B"}" stroke-width="1.5"/>
+        <text x="169" y="178" text-anchor="middle" font-size="13" font-weight="800" fill="${isPrint ? "#000" : "#B45309"}">${hrTxt}</text>
+
+        ${(step >= 3 || isPrint) ? `
+          <rect x="302" y="156" width="246" height="34" rx="10" fill="${isPrint ? "#FFF" : "#ECFDF5"}" stroke="${isPrint ? "#000" : "#10B981"}" stroke-width="1.6"/>
+          <text x="425" y="178" text-anchor="middle" font-size="13" font-weight="800" fill="${isPrint ? "#000" : "#047857"}">${totTxt}</text>
+        ` : ""}
+      </svg>`;
+    }
+
+    function enterMathDiagramPhase(fromRestore) {
+      state.stage = 1;
+      state.mathPhase = "diagram";
+      if (!fromRestore || !state.wpData || !state.wpData.typeId) {
+        const chosenType = pickWordProblemType([]);
+        state.wpData = generateWordProblemByType(chosenType);
+        state.wpStep = 1;
+        state.wpLitCount = 1;
+        state.wpErrors = 0;
+        state.wpStepHadError = false;
+        state.wpErrorDetails = [];
+        state.wpDone = false;
+        state.wpDisabledChoices = [];
+      }
+      $("mathOralPanel").classList.add("hidden");
+      $("mathDiagramPanel").classList.remove("hidden");
+      $("mathFeedback").className = "feedback";
+      if (!fromRestore) {
+        $("wpFeedback").className = "feedback";
+        $("wpFeedback").textContent = "";
+      }
+      saveSessionCheckpoint();
+      renderWpUI();
+    }
+
+    function renderWpUI() {
+      const wp = state.wpData;
+      if (!wp) return;
+
+      $("mathTagLabel").textContent = `第一关(下) · 海淀三上应用题画图破题（第 ${Math.min(state.wpStep, 3)} / 3 步）`;
+      $("wpUnitBadge").textContent = wp.unitBadge;
+
+      const lightBtn = $("wpLightNextBtn");
+      if (state.wpLitCount >= 3) {
+        lightBtn.textContent = "✓ 三句题干已全部点亮";
+        lightBtn.classList.add("all-lit");
+      } else {
+        lightBtn.textContent = `🪄 点亮下一句读题 (${state.wpLitCount}/3)`;
+        lightBtn.classList.remove("all-lit");
+      }
+
+      const tagNames = ["① 找基准", "② 看条件", "③ 锁问题"];
+      $("wpClauseList").innerHTML = wp.clauses.map((c, idx) => {
+        const litCls = idx < state.wpLitCount ? `lit-${idx + 1}` : "";
+        return `<div class="wp-clause-item ${litCls}" data-wp-clause="${idx + 1}">
+          <span class="wp-clause-tag">${tagNames[idx]}</span>
+          <span>${escHtml(c)}</span>
+        </div>`;
+      }).join("");
+
+      const tblBox = $("wpMiniTableBox");
+      if (Array.isArray(wp.tableHeaders) && Array.isArray(wp.tableRows) && wp.tableRows.length) {
+        tblBox.classList.remove("hidden");
+        tblBox.innerHTML = `<table class="wp-mini-table">
+          <thead><tr>${wp.tableHeaders.map(h => `<th>${escHtml(h)}</th>`).join("")}</tr></thead>
+          <tbody>${wp.tableRows.map(r => `<tr>${r.map(cell => `<td><strong>${escHtml(cell)}</strong></td>`).join("")}</tr>`).join("")}</tbody>
+        </table>`;
+      } else {
+        tblBox.classList.add("hidden");
+        tblBox.innerHTML = "";
+      }
+
+      $("wpSvgWrap").innerHTML = renderWpSvg(wp, state.wpStep);
+
+      [1, 2, 3].forEach(s => {
+        const pill = $("wpStepPill" + s);
+        pill.classList.remove("active", "done");
+        if (state.wpStep > s) pill.classList.add("done");
+        else if (state.wpStep === s) pill.classList.add("active");
+      });
+
+      const letters = ["A", "B", "C"];
+      if (state.wpStep === 1) {
+        $("wpChoicePanel").classList.remove("hidden");
+        $("wpCalcPanel").classList.add("hidden");
+        $("wpSummaryCard").classList.add("hidden");
+        $("wpChoiceList").innerHTML = wp.choices.map((ch, idx) => {
+          const isDis = Array.isArray(state.wpDisabledChoices) && state.wpDisabledChoices.includes(idx);
+          return `<button type="button" class="wp-choice-btn ${isDis ? "wrong" : ""}" data-wp-choice="${idx}" ${isDis ? "disabled" : ""}>
+            <span class="wp-choice-letter">${letters[idx]}</span>
+            <span>${escHtml(ch.text)}</span>
+          </button>`;
+        }).join("");
+      } else if (state.wpStep === 2 || state.wpStep === 3) {
+        $("wpChoicePanel").classList.add("hidden");
+        $("wpCalcPanel").classList.remove("hidden");
+        $("wpSummaryCard").classList.add("hidden");
+        const isStep2 = state.wpStep === 2;
+        const badge = $("wpCalcStepBadge");
+        badge.textContent = isStep2 ? "第 2 步 · 看图算橙色中间量 [ ? ]" : "第 3 步 · 看图算绿色最终答案 [ ? ]";
+        badge.classList.toggle("final-badge", !isStep2);
+        $("wpCalcPromptText").textContent = isStep2 ? wp.midPrompt : wp.finalPrompt;
+        $("wpCalcLabel").textContent = isStep2 ? wp.midLabel : wp.finalLabel;
+        $("wpCalcUnit").textContent = isStep2 ? wp.midUnit : wp.finalUnit;
+        $("wpSubmitBtn").textContent = isStep2 ? "填入图中" : "提交终值";
+      } else {
+        $("wpChoicePanel").classList.add("hidden");
+        $("wpCalcPanel").classList.add("hidden");
+        $("wpSummaryCard").classList.remove("hidden");
+        $("wpTakeawayTip").textContent = wp.takeaway;
+        $("wpFullEquation").textContent = wp.equationText;
+      }
+
+      renderMathDots();
+      updateNav();
+    }
+
+    function handleWpChoiceSelect(idx) {
+      if (state.stage !== 1 || state.mathPhase !== "diagram" || state.wpStep !== 1 || state.transitionLock) return;
+      const wp = state.wpData;
+      if (!wp || !wp.choices || !wp.choices[idx]) return;
+      const ch = wp.choices[idx];
+      const fb = $("wpFeedback");
+
+      if (ch.isCorrect) {
+        playTone("ok");
+        state.wpLitCount = 3;
+        state.wpStep = 2;
+        state.wpStepHadError = false;
+        $("wpNumInput").value = "";
+        fb.className = "feedback show ok";
+        fb.textContent = "✓ 画图方法选对啦！上方已经按你的思路把长文字画成了图，快看图算出中间量吧！";
+        saveSessionCheckpoint();
+        renderWpUI();
+      } else {
+        playTone("err");
+        if (!state.wpStepHadError) {
+          state.wpStepHadError = true;
+          state.wpErrors++;
+        }
+        if (!Array.isArray(state.wpDisabledChoices)) state.wpDisabledChoices = [];
+        if (!state.wpDisabledChoices.includes(idx)) state.wpDisabledChoices.push(idx);
+        state.wpErrorDetails.push(`${wp.shortTitle}:选图偏误`);
+        fb.className = "feedback show err";
+        fb.textContent = `💡 再想想：${ch.errFeedback}`;
+        saveSessionCheckpoint();
+        renderWpUI();
+      }
+    }
+
+    function submitWpNumber() {
+      if (state.stage !== 1 || state.mathPhase !== "diagram" || state.transitionLock) return;
+      if (state.wpStep === 4 && state.wpDone) {
+        finishWordProblemStage();
+        return;
+      }
+      if (state.wpStep !== 2 && state.wpStep !== 3) return;
+      const wp = state.wpData;
+      if (!wp) return;
+
+      const raw = $("wpNumInput").value.replace(/[^\d]/g, "").trim();
+      if (raw === "") return;
+      const num = parseInt(raw, 10);
+      if (isNaN(num)) return;
+
+      const isStep2 = state.wpStep === 2;
+      const target = isStep2 ? wp.midAns : wp.finalAns;
+      const fb = $("wpFeedback");
+
+      if (num === target) {
+        $("wpNumInput").value = "";
+        state.wpStepHadError = false;
+        if (isStep2) {
+          playTone("ok");
+          state.wpStep = 3;
+          fb.className = "feedback show ok";
+          fb.textContent = `✓ 太棒了！图上中间量已更新为 ${target} ${wp.midUnit}，最后一步看图算出最终答案吧！`;
+          saveSessionCheckpoint();
+          renderWpUI();
+        } else {
+          playTone("win");
+          state.wpStep = 4;
+          state.wpDone = true;
+          fb.className = "feedback";
+          fb.textContent = "";
+          saveSessionCheckpoint();
+          renderWpUI();
+          setTimeout(() => {
+            const card = $("wpSummaryCard");
+            if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }, 60);
+        }
+      } else {
+        playTone("err");
+        if (!state.wpStepHadError) {
+          state.wpStepHadError = true;
+          state.wpErrors++;
+        }
+        const phaseLbl = isStep2 ? "中间量" : "最终值";
+        state.wpErrorDetails.push(`${wp.shortTitle}${phaseLbl}=${num}(应为${target})`);
+        $("wpNumInput").value = "";
+        const calcBox = $("wpCalcPanel");
+        calcBox.classList.remove("shake");
+        void calcBox.offsetWidth;
+        calcBox.classList.add("shake");
+        fb.className = "feedback show err";
+        fb.textContent = `得数 ${num} 还差一点点哦！看上方示意图小提示：${isStep2 ? wp.midHint : wp.finalHint}`;
+        saveSessionCheckpoint();
+      }
+    }
+
+    function finishWordProblemStage() {
+      if (state.stage !== 1 || state.mathPhase !== "diagram" || !state.wpDone || state.transitionLock) return;
+      try {
+        if (state.wpData && state.wpData.typeId) {
+          state.wpRecentTypes = [...(state.wpRecentTypes || []).filter(t => t !== state.wpData.typeId), state.wpData.typeId].slice(-4);
+          localStorage.setItem("ww3_wp_recent_types", JSON.stringify(state.wpRecentTypes));
+        }
+      } catch (e) {}
+      playTone("ok");
+      state.stage = 2;
+      saveSessionCheckpoint();
+      initStage2();
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
+    }
+
+    function printHaidianDiagramWorksheet() {
+      const baseWp = state.wpData || generateWordProblemByType(pickWordProblemType([]));
+      const extraType1 = pickWordProblemType([baseWp.typeId]);
+      const extraWp1 = generateWordProblemByType(extraType1);
+      const extraType2 = pickWordProblemType([baseWp.typeId, extraType1]);
+      const extraWp2 = generateWordProblemByType(extraType2);
+      const list = [baseWp, extraWp1, extraWp2];
+
+      const sheet = $("wpPrintSheet");
+      if (!sheet) return;
+      sheet.innerHTML = `
+        <div class="print-header">
+          <div>
+            <h1 class="print-title">北京市海淀区三年级（上）应用题「文字转图」半成品专项单</h1>
+            <div style="font-size:10pt; margin-top:3px;">做题要求：先圈出题目关键数字 → 在虚线框半成品图上补标数字与问号 → 再分步列式解答</div>
+          </div>
+          <div class="print-meta">姓名：Sunny　日期：${todayKey()}</div>
+        </div>
+        ${list.map((item, idx) => `
+          <div class="print-q-card">
+            <div class="print-q-head">第 ${idx + 1} 题｜${escHtml(item.unitBadge.replace("📐 ", ""))}</div>
+            <div class="print-q-text">${item.clauses.map(c => escHtml(c)).join("")}</div>
+            <div class="print-draw-zone">${renderWpSvg(item, "print")}</div>
+            <div class="print-work-lines">
+              分步/综合算式：________________________________________________________　答：__________________
+            </div>
+          </div>
+        `).join("")}
+        <div class="print-ans-strip">
+          <strong>✂ 家长核对参考答案（做完前可先折起）：</strong><br/>
+          ${list.map((item, idx) => `【第 ${idx + 1} 题】${escHtml(item.equationText)}`).join("<br/>")}
+        </div>
+      `;
+      try { window.print(); } catch (e) {}
     }
 
     // ---------- 第二关：厚海原版朗读与理解（防卡死加固版） ----------
@@ -6887,7 +8537,8 @@
             "累计完成进度": `${state.completedDays.length} / 47 关`,
             "提交时间": payload.submittedAt,
             "语文搭积木主题": payload.cwTopic || "无",
-            "语文三步小段落": payload.cwParagraph || "无"
+            "语文三步小段落": payload.cwParagraph || "无",
+            "海淀画图应用题": payload.wpSummary || "已完成"
           })
         }).then(r => r.json()).then(res => {
           if (res && (res.success === "true" || res.success === true)) {
@@ -6942,9 +8593,10 @@
         ? `累计高频易错词：${topWeak.map(([w, n]) => `${w}(${n}次)`).join("、")}`
         : "累计高频易错词：暂无（盲拼准确率 100%）";
 
-      const recentRows = state.historyLogs.slice(-5).reverse().map(log =>
-        `<div class="history-item"><span>${log.date} · ${log.day}</span><span>口算错 ${log.mathResets} 题 · 朗读 ${log.readingSeconds}s</span></div>`
-      ).join("") || `<div style="padding:4px 0; color:var(--ink-muted);">完成首日闯关后，这里会自动累计每日历史记录</div>`;
+      const recentRows = state.historyLogs.slice(-5).reverse().map(log => {
+        const wpNote = log.wpShortTitle ? ` · 画图(${escHtml(log.wpShortTitle)})` : "";
+        return `<div class="history-item"><span>${log.date} · ${log.day}${wpNote}</span><span>口算错 ${log.mathResets} 题 · 朗读 ${log.readingSeconds}s</span></div>`;
+      }).join("") || `<div style="padding:4px 0; color:var(--ink-muted);">完成首日闯关后，这里会自动累计每日历史记录</div>`;
 
       const sortedPronun = [...state.pronunBank].sort((a, b) => (b.count || 0) - (a.count || 0)).slice(0, 12);
       const pronunRows = sortedPronun.length
@@ -7031,6 +8683,12 @@
           cwTopic: state.cwTopic || "",
           cwParagraph: state.cwAssembled || "",
           mathTrickReveals: Array.isArray(state.mathTrickReveals) ? state.mathTrickReveals : [],
+          wpShortTitle: state.wpData ? state.wpData.shortTitle : "",
+          wpErrors: state.wpErrors || 0,
+          wpSummary: state.wpData
+            ? `${state.wpData.shortTitle}（${state.wpErrors === 0 ? "三步一次全对" : `订正 ${state.wpErrors} 步：${state.wpErrorDetails.join("、")}`}）`
+            : "已完成",
+          wpSnapshot: state.wpData || null,
           submittedAt: new Date().toLocaleString("zh-CN")
         };
 
@@ -7073,9 +8731,28 @@
         }
       }
 
+      const wpRevBox = $("wpRevealBox");
+      const wpSnap = payload.wpSnapshot || state.wpData;
+      if (wpRevBox) {
+        if (wpSnap && wpSnap.typeId) {
+          wpRevBox.classList.remove("hidden");
+          wpRevBox.innerHTML = `
+            <div class="trick-reveal-header">
+              <span class="wp-reveal-badge">📐 海淀画图破题复盘</span>
+              <h3 class="wp-reveal-title">${escHtml(wpSnap.shortTitle)} · ${payload.wpErrors === 0 ? "三步一次通关！" : `经过 ${payload.wpErrors} 次思考调整通关`}</h3>
+            </div>
+            <div class="wp-svg-wrap" style="background:#FFFFFF; margin-bottom:10px;">${renderWpSvg(wpSnap, 4)}</div>
+            <div style="font-size:13.5px; color:#1E3A8A; font-weight:700; line-height:1.6;">${escHtml(wpSnap.equationText)}</div>
+          `;
+        } else {
+          wpRevBox.classList.add("hidden");
+        }
+      }
+
       $("finalReportBox").innerHTML = `
         <div class="report-row"><span class="report-key">完成日期与课次</span><span class="report-val">${payload.date} · ${payload.day} (${payload.unit})</span></div>
         <div class="report-row"><span class="report-key">三年级口算（共 6 题）</span><span class="report-val">全部完成（错题订正 ${payload.mathResets} 题）</span></div>
+        <div class="report-row"><span class="report-key">海淀应用题画图破题</span><span class="report-val">${escHtml(payload.wpSummary || "已完成")}</span></div>
         <div class="report-row"><span class="report-key">厚海原版朗读与理解</span><span class="report-val">已通过（用时 ${payload.readingSeconds} 秒 · 理解错 ${payload.quizWrongCount} 次）</span></div>
         <div class="report-row"><span class="report-key">本篇需正音巩固词</span><span class="report-val">${payload.pronunIssues || "无"}</span></div>
         <div class="report-row"><span class="report-key">今日掌握核心词</span><span class="report-val">${payload.newWords}</span></div>
@@ -7089,6 +8766,7 @@
         `【每日闯关学情战报】${payload.date} | ${payload.day} ${payload.unit}`,
         `- 累计完成总进度：${state.completedDays.length} / 47 关（累计打卡 ${state.historyLogs.length} 次）`,
         `- 口算6题：错题订正 ${payload.mathResets} 题（错题：${payload.mathWrong}）`,
+        `- 海淀画图应用题：${payload.wpSummary || "已完成"}`,
         `- 课文朗读：用时 ${payload.readingSeconds} 秒，尝试 ${payload.readingAttempts} 次，理解题错 ${payload.quizWrongCount} 次，需正音词：${payload.pronunIssues || "无"}`,
         `- 新学单词：${payload.newWords}`,
         `- 盲拼记录：${payload.vocabErrors}`
@@ -7115,6 +8793,7 @@
         if (c.day === state.currentDay) opt.selected = true;
         sel.appendChild(opt);
       });
+      if ($("wpTypeSelect")) $("wpTypeSelect").value = state.wpPrefType || "auto";
       $("weakWordsInput").value = state.weakWords.join(", ");
       $("webhookInput").value = state.webhookUrl;
       $("parentSummaryBox").innerHTML = buildSummaryHTML();
@@ -7166,17 +8845,20 @@
     });
     $("saveParentBtn").addEventListener("click", () => {
       const chosenDay = parseInt($("daySelect").value, 10);
+      const chosenWpPref = $("wpTypeSelect") ? $("wpTypeSelect").value : "auto";
       const newPin = $("newPinInput").value.trim();
       const rawWeak = $("weakWordsInput").value.split(/[,，\s]+/).map(s => s.trim()).filter(Boolean);
       const hookVal = $("webhookInput").value.trim();
-      const dayChanged = chosenDay !== state.currentDay;
+      const dayChanged = chosenDay !== state.currentDay || chosenWpPref !== state.wpPrefType;
       state.currentDay = chosenDay;
+      state.wpPrefType = chosenWpPref;
       state.weakWords = rawWeak;
       if (hookVal.startsWith("https://") || hookVal === "") {
         state.webhookUrl = hookVal;
       }
       try {
         localStorage.setItem("ww3_day", String(chosenDay));
+        localStorage.setItem("ww3_wp_pref", state.wpPrefType);
         localStorage.setItem("ww3_weak_words", JSON.stringify(rawWeak));
         localStorage.setItem("ww3_webhook", state.webhookUrl);
         if (dayChanged) {
@@ -7207,6 +8889,17 @@
       state.mathTrickReveals = [];
       state.mathCurrentHadError = false;
       state.mathAwaitingNext = false;
+      state.mathPhase = "oral";
+      state.wpData = null;
+      state.wpStep = 1;
+      state.wpLitCount = 1;
+      state.wpErrors = 0;
+      state.wpStepHadError = false;
+      state.wpErrorDetails = [];
+      state.wpDone = false;
+      state.wpDisabledChoices = [];
+      if ($("wpFeedback")) { $("wpFeedback").className = "feedback"; $("wpFeedback").textContent = ""; }
+      if ($("wpNumInput")) $("wpNumInput").value = "";
       stopModelReading(false);
       state.modelListened = false;
       state.todayPronunIssues = [];
@@ -7255,6 +8948,15 @@
             state.mathDotStates = Array.isArray(snap.mathDotStates) ? snap.mathDotStates : [];
             state.mathPlan = Array.isArray(snap.mathPlan) ? snap.mathPlan : [];
             state.mathTrickReveals = Array.isArray(snap.mathTrickReveals) ? snap.mathTrickReveals : [];
+            state.mathPhase = snap.mathPhase === "diagram" ? "diagram" : "oral";
+            state.wpData = (snap.wpData && snap.wpData.typeId) ? snap.wpData : null;
+            state.wpStep = snap.wpStep || 1;
+            state.wpLitCount = snap.wpLitCount || 1;
+            state.wpErrors = snap.wpErrors || 0;
+            state.wpStepHadError = Boolean(snap.wpStepHadError);
+            state.wpErrorDetails = Array.isArray(snap.wpErrorDetails) ? snap.wpErrorDetails : [];
+            state.wpDone = Boolean(snap.wpDone);
+            state.wpDisabledChoices = Array.isArray(snap.wpDisabledChoices) ? snap.wpDisabledChoices : [];
             state.modelListened = Boolean(snap.modelListened);
             state.readingAttempts = snap.readingAttempts || 0;
             state.readingSeconds = snap.readingSeconds || 0;
@@ -7265,9 +8967,14 @@
             state.vocabSubStep = snap.vocabSubStep || 0;
             state.vocabErrors = snap.vocabErrors || {};
             state.vocabReinforcedOnce = snap.vocabReinforcedOnce || {};
-            if (snap.stage === 2 || (snap.stage === 1 && state.mathStreak >= 6)) {
+            if (snap.stage === 2 || (snap.stage === 1 && state.mathStreak >= 6 && state.wpDone)) {
               state.stage = 2;
               initStage2();
+              return;
+            }
+            if (snap.stage === 1 && (state.mathPhase === "diagram" || state.mathStreak >= 6)) {
+              state.stage = 1;
+              enterMathDiagramPhase(true);
               return;
             }
             state.cwOpenerIdx = snap.cwOpenerIdx || 0;
@@ -7306,11 +9013,87 @@
     });
     $("mathNextBtn").addEventListener("click", proceedAfterMathExplain);
 
+    // 第一关(下)：海淀画图应用题触屏与按钮监听
+    $("wpLightNextBtn").addEventListener("click", () => {
+      if (state.stage !== 1 || state.mathPhase !== "diagram") return;
+      if (state.wpLitCount < 3) {
+        state.wpLitCount++;
+        playTone("ok");
+        saveSessionCheckpoint();
+        renderWpUI();
+      }
+    });
+    $("wpClauseList").addEventListener("click", e => {
+      const item = e.target && e.target.closest ? e.target.closest("[data-wp-clause]") : null;
+      if (!item || state.stage !== 1 || state.mathPhase !== "diagram") return;
+      const idx = parseInt(item.getAttribute("data-wp-clause"), 10);
+      if (!isNaN(idx) && idx > state.wpLitCount) {
+        state.wpLitCount = Math.min(3, idx);
+        playTone("ok");
+        saveSessionCheckpoint();
+        renderWpUI();
+      }
+    });
+    $("wpChoiceList").addEventListener("click", e => {
+      const btn = e.target && e.target.closest ? e.target.closest("[data-wp-choice]") : null;
+      if (!btn || btn.disabled) return;
+      const idx = parseInt(btn.getAttribute("data-wp-choice"), 10);
+      if (!isNaN(idx)) handleWpChoiceSelect(idx);
+    });
+    Array.from($("wpNumpad").querySelectorAll("[data-wpnum]")).forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.stage !== 1 || state.mathPhase !== "diagram" || (state.wpStep !== 2 && state.wpStep !== 3) || state.transitionLock) return;
+        const cur = $("wpNumInput").value;
+        if (cur.length >= 5) return;
+        $("wpNumInput").value = cur + btn.getAttribute("data-wpnum");
+      });
+    });
+    $("wpBackBtn").addEventListener("click", () => {
+      if (state.stage !== 1 || state.mathPhase !== "diagram" || (state.wpStep !== 2 && state.wpStep !== 3) || state.transitionLock) return;
+      $("wpNumInput").value = $("wpNumInput").value.slice(0, -1);
+    });
+    $("wpSubmitBtn").addEventListener("click", submitWpNumber);
+    $("wpFinishBtn").addEventListener("click", finishWordProblemStage);
+    $("printWpSheetBtn").addEventListener("click", printHaidianDiagramWorksheet);
+
     // 兼容外接实体蓝牙/妙控键盘直接敲数字、字母、退格与回车（无需聚焦输入框，屏幕零跳动）
     window.addEventListener("keydown", e => {
       if ($("parentModal").classList.contains("open")) return;
       if (e.repeat) return; // 彻底屏蔽长按连击出 30000000000 的问题
       if (state.stage === 1) {
+        if (state.mathPhase === "diagram") {
+          if (state.wpStep === 1) {
+            const keyMap = { "1": 0, "a": 0, "A": 0, "2": 1, "b": 1, "B": 1, "3": 2, "c": 2, "C": 2 };
+            if (Object.prototype.hasOwnProperty.call(keyMap, e.key)) {
+              const cIdx = keyMap[e.key];
+              if (!Array.isArray(state.wpDisabledChoices) || !state.wpDisabledChoices.includes(cIdx)) {
+                e.preventDefault();
+                handleWpChoiceSelect(cIdx);
+              }
+            }
+            return;
+          }
+          if (state.wpStep === 4 && state.wpDone) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              finishWordProblemStage();
+            }
+            return;
+          }
+          if (state.wpStep === 2 || state.wpStep === 3) {
+            if (/^[0-9]$/.test(e.key)) {
+              if ($("wpNumInput").value.length < 5) {
+                $("wpNumInput").value += e.key;
+              }
+            } else if (e.key === "Backspace") {
+              $("wpNumInput").value = $("wpNumInput").value.slice(0, -1);
+            } else if (e.key === "Enter") {
+              e.preventDefault();
+              submitWpNumber();
+            }
+          }
+          return;
+        }
         if (state.mathAwaitingNext) {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
