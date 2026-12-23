@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Sunny's Word Quest · WW3 Unit 6 Lesson 1</title>
+  <meta name="theme-color" content="#FAF7F0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Word Quest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+  <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
+  <style>
+    :root {
+      --bg: #FAF7F0;
+      --paper: #FFFDF8;
+      --surface: #FFFFFF;
+      --ink: #1E293B;
+      --ink-soft: #475569;
+      --ink-muted: #94A3B8;
+      --crayon-red: #E11D48;
+      --crayon-red-soft: #FFF1F2;
+      --crayon-blue: #2563EB;
+      --crayon-blue-soft: #EFF6FF;
+      --crayon-green: #059669;
+      --crayon-green-soft: #ECFDF5;
+      --crayon-amber: #D97706;
+      --crayon-amber-soft: #FEF3C7;
+      --crayon-purple: #7C3AED;
+      --crayon-purple-soft: #F5F3FF;
+      --line: rgba(30, 41, 59, 0.10);
+      --line-strong: rgba(30, 41, 59, 0.18);
+      --shadow: 0 18px 42px -14px rgba(30, 41, 59, 0.08), 0 3px 10px rgba(30, 41, 59, 0.03);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(217, 119, 6, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Avenir Next Rounded", "Trebuchet MS", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overscroll-behavior-y: none;
+    }
+
+    button, input {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 18px calc(32px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header with Sunny's Hand-Drawn Badge */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sunny-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      background: #FFF;
+      padding: 2px;
+      box-shadow: 3px 3px 0 rgba(30, 41, 59, 0.14);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sunny-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .sketch-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--crayon-amber-soft);
+      color: #92400E;
+      border: 1.5px dashed #F59E0B;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: var(--ink-soft);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 2px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 0 rgba(30, 41, 59, 0.08);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .pill-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+    .pill-btn.gallery-btn {
+      background: #FFFBEB;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+
+    /* 3-Session Mission Selector */
+    .mission-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .mission-tab {
+      appearance: none;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.16s ease;
+      box-shadow: 0 3px 0 rgba(30, 41, 59, 0.05);
+    }
+    .mission-tab:active {
+      transform: scale(0.98);
+    }
+    .mission-tab.active {
+      background: var(--surface);
+      border-color: var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      transform: translate(-1px, -1px);
+    }
+    .mission-tab.done {
+      border-color: var(--crayon-green);
+      background: #F0FDF4;
+    }
+    .mission-tab.done.active {
+      box-shadow: 4px 4px 0 var(--crayon-green);
+    }
+    .m-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .m-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: #E2E8F0;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mission-tab.active .m-num {
+      background: var(--ink);
+      color: #FFF;
+    }
+    .mission-tab.done .m-num {
+      background: var(--crayon-green);
+      color: #FFF;
+    }
+    .m-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .m-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+    .m-badge {
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Sketchbook Main Card */
+    .card {
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 22px 26px 26px;
+      box-shadow: 6px 6px 0 rgba(30, 41, 59, 0.11);
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--crayon-blue);
+      background: var(--crayon-blue-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(37, 99, 235, 0.22);
+    }
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 20px;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      border: 1px solid rgba(30, 41, 59, 0.12);
+      transition: all 0.2s ease;
+    }
+    .dot.current {
+      width: 30px;
+      background: var(--crayon-blue);
+    }
+    .dot.done {
+      background: var(--crayon-green);
+    }
+    .dot.retry {
+      background: var(--crayon-amber);
+    }
+
+    /* Definition Sheet (Mimics Real Dictation Paper!) */
+    .definition-paper {
+      background: var(--paper);
+      border: 2px dashed rgba(30, 41, 59, 0.22);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .def-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .def-text {
+      font-family: Georgia, "New York", "Times New Roman", serif;
+      font-size: 22px;
+      line-height: 1.55;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .clue-mark {
+      background: #FEF08A;
+      color: #854D0E;
+      padding: 1px 7px;
+      border-radius: 8px;
+      font-weight: 700;
+      box-shadow: inset 0 -2px 0 #FACC15;
+    }
+    .blank-mask {
+      display: inline-block;
+      min-width: 64px;
+      border-bottom: 2.5px solid var(--crayon-red);
+      color: var(--crayon-red);
+      font-family: -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      padding: 0 6px;
+      margin: 0 3px;
+    }
+
+    /* Session 1 Story Card Layout */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .doodle-frame {
+      background: #FFFDF7;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 4px 4px 0 #FDE68A;
+    }
+    .doodle-svg-box {
+      width: 100%;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .doodle-caption {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #92400E;
+      background: #FEF3C7;
+      border-radius: 999px;
+      padding: 3px 8px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .word-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .word-big-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .word-big {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+    .word-ipa {
+      font-size: 17px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .word-pos-tag {
+      font-size: 13px;
+      font-weight: 800;
+      background: #F1F5F9;
+      color: var(--ink-soft);
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+
+    .chunk-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chunk-chip {
+      background: var(--ink);
+      color: #FFF;
+      font-size: 18px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+    }
+    .chunk-chip.trap {
+      background: var(--crayon-red);
+    }
+    .chunk-sep {
+      font-weight: 900;
+      color: var(--crayon-amber);
+      font-size: 18px;
+    }
+
+    .tip-box {
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #78350F;
+      font-weight: 600;
+    }
+    .example-line {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    /* Choice Buttons for Step 1B */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .choice-btn {
+      appearance: none;
+      border: 2px solid var(--line-strong);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 14px 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(30, 41, 59, 0.08);
+      transition: all 0.12s ease;
+    }
+    .choice-btn:active {
+      transform: translateY(2px);
+    }
+    .choice-btn.correct {
+      background: var(--crayon-green-soft);
+      border-color: var(--crayon-green);
+      color: #065F46;
+    }
+    .choice-btn.wrong {
+      background: var(--crayon-red-soft);
+      border-color: var(--crayon-red);
+      color: #9F1239;
+    }
+
+    /* Letter Tiles & Custom Anti-Cheat On-Screen QWERTY Keyboard */
+    .spell-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .tile-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-height: 54px;
+    }
+    .letter-tile {
+      width: 46px;
+      height: 54px;
+      border-radius: 13px;
+      border: 2.5px solid #CBD5E1;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+      text-transform: lowercase;
+      transition: all 0.1s ease;
+    }
+    .letter-tile.filled {
+      border-color: var(--ink);
+      background: #F8FAFC;
+      box-shadow: 0 3px 0 rgba(30, 41, 59, 0.12);
+      transform: translateY(-1px);
+    }
+    .letter-tile.active-cursor {
+      border-color: var(--crayon-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+    .letter-tile.ok-tile {
+      border-color: var(--crayon-green);
+      background: var(--crayon-green-soft);
+      color: #065F46;
+    }
+    .letter-tile.err-tile {
+      border-color: var(--crayon-red);
+      background: var(--crayon-red-soft);
+      color: #9F1239;
+    }
+
+    /* Blind Lined Input Box (for Mock Exam - no letter-count giveaway!) */
+    .lined-answer-box {
+      min-width: 240px;
+      height: 54px;
+      padding: 0 18px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      background: #FFFDF8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--ink);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 26px;
+      background: var(--crayon-blue);
+      margin-left: 2px;
+      animation: blinkAnim 1s steps(2, start) infinite;
+    }
+    @keyframes blinkAnim {
+      to { visibility: hidden; }
+    }
+
+    .qwerty-pad {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+      max-width: 580px;
+      margin-top: 4px;
+      user-select: none;
+    }
+    .qwerty-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .q-key {
+      appearance: none;
+      border: 1.5px solid rgba(30, 41, 59, 0.22);
+      background: var(--surface);
+      color: var(--ink);
+      height: 48px;
+      min-width: 40px;
+      flex: 1;
+      max-width: 52px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: lowercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 rgba(30, 41, 59, 0.12);
+      transition: transform 0.06s ease, background 0.1s ease;
+    }
+    .q-key:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(30, 41, 59, 0.12);
+      background: #E2E8F0;
+    }
+    .q-key-fn {
+      max-width: 92px;
+      flex: 1.6;
+      font-size: 14px;
+      font-weight: 800;
+      background: #F1F5F9;
+      color: var(--ink-soft);
+      text-transform: none;
+    }
+    .q-key-enter {
+      max-width: 106px;
+      flex: 1.8;
+      font-size: 14.5px;
+      font-weight: 800;
+      background: var(--ink);
+      color: #FFF;
+      border-color: var(--ink);
+      text-transform: none;
+    }
+    .q-key-enter:active {
+      background: #334155;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .btn {
+      appearance: none;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 11px 24px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #FFF;
+      box-shadow: 0 4px 0 rgba(30, 41, 59, 0.22);
+    }
+    .btn-blue {
+      background: var(--crayon-blue);
+      border-color: #1D4ED8;
+      color: #FFF;
+      box-shadow: 0 4px 0 rgba(29, 78, 216, 0.28);
+    }
+    .btn-green {
+      background: var(--crayon-green);
+      border-color: #047857;
+      color: #FFF;
+      box-shadow: 0 4px 0 rgba(4, 120, 87, 0.28);
+    }
+    .btn-soft {
+      background: #F8FAFC;
+      border-color: var(--line-strong);
+      color: var(--ink);
+      box-shadow: 0 3px 0 rgba(30, 41, 59, 0.08);
+    }
+
+    /* Phonics Coach Card */
+    .coach-card {
+      margin-top: 14px;
+      background: #FFFDF5;
+      border: 2px solid #F59E0B;
+      border-radius: 20px;
+      padding: 16px 18px;
+      text-align: left;
+      box-shadow: 4px 4px 0 rgba(245, 158, 11, 0.18);
+    }
+    .coach-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #92400E;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Session 3: 1:1 Mock Dictation Worksheet */
+    .worksheet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ws-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 15px;
+      border-radius: 16px;
+      border: 2px solid var(--line-strong);
+      background: var(--paper);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .ws-item.selected {
+      border-color: var(--crayon-blue);
+      background: #EFF6FF;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .ws-item.graded-ok {
+      border-color: var(--crayon-green);
+      background: #F0FDF4;
+    }
+    .ws-item.graded-err {
+      border-color: var(--crayon-red);
+      background: #FFF1F2;
+    }
+    .ws-def {
+      font-family: Georgia, "New York", serif;
+      font-size: 16.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      flex: 1;
+    }
+    .ws-num {
+      font-family: -apple-system, sans-serif;
+      font-weight: 900;
+      color: var(--crayon-blue);
+      margin-right: 6px;
+    }
+    .ws-blank {
+      min-width: 138px;
+      height: 40px;
+      border-bottom: 2.5px solid var(--ink);
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 8px 8px 0 0;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .ws-item.selected .ws-blank {
+      border-bottom-color: var(--crayon-blue);
+      background: #FFFFFF;
+    }
+
+    /* Feedback Banner */
+    .feedback {
+      margin-top: 12px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--crayon-green-soft); color: #065F46; border: 1.5px solid #6EE7B7; }
+    .feedback.err { background: var(--crayon-red-soft); color: #9F1239; border: 1.5px solid #FDA4AF; }
+    .feedback.info { background: var(--crayon-amber-soft); color: #92400E; border: 1.5px solid #FCD34D; }
+
+    /* Sunny's Hand-Drawn Art Gallery & Reward Modal */
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .art-card {
+      background: #FFFDF9;
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 4px 4px 0 rgba(30, 41, 59, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .art-card.locked {
+      opacity: 0.72;
+      background: #F8FAFC;
+      border-style: dashed;
+    }
+    .art-canvas {
+      width: 100%;
+      height: 145px;
+      border-radius: 14px;
+      background: #FAF5E8;
+      border: 1.5px solid rgba(30, 41, 59, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .art-canvas img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .art-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .art-desc {
+      font-size: 12px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .custom-art-slot {
+      margin-top: 16px;
+      background: #FFFBEB;
+      border: 2px dashed #F59E0B;
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      padding: 24px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 8px 8px 0 rgba(30, 41, 59, 0.25);
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .shake { animation: gentleShake 0.28s ease; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 680px) {
+      .mission-tabs { grid-template-columns: 1fr; }
+      .story-grid { grid-template-columns: 1fr; }
+      .art-grid { grid-template-columns: 1fr; }
+      .ws-item { flex-direction: column; align-items: stretch; }
+      .ws-blank { width: 100%; }
+      .card { padding: 18px 16px 22px; }
+      .def-text { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG Hand-Drawn Crayon Filter Definition (Zero-layout impact) -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="crayonStroke" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="sunny-avatar" title="Sunny's Hand-Drawn Studio">
+          <img src="data:image/png;base64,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" alt="Sunny's Art Icon" />
+        </div>
+        <div>
+          <div class="brand-title">
+            Sunny's Word Quest
+            <span class="sketch-tag">Sketchbook Edition</span>
+          </div>
+          <div class="brand-sub">Wonderful World 3 · Unit 6 Lesson 1 (6 Target Words)</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="pill-btn gallery-btn" id="openGalleryBtn" type="button">
+          🎨 Sunny's Art (<span id="artCountSpan">0/3</span>)
+        </button>
+        <button class="pill-btn" id="soundToggleBtn" type="button" aria-label="Toggle Sound">
+          <span id="soundIconSpan">🔊 Sound</span>
+        </button>
+        <button class="pill-btn" id="resetOpenBtn" type="button" title="Reset Progress">
+          ↺ Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Session Progress Tabs -->
+    <nav class="mission-tabs" aria-label="3 Study Sessions">
+      <button class="mission-tab active" id="tabSession1" type="button">
+        <div class="m-left">
+          <div class="m-num">1</div>
+          <div>
+            <div class="m-title">Morning Warm-Up</div>
+            <div class="m-sub">Story Clues &amp; Chunks</div>
+          </div>
+        </div>
+        <span class="m-badge" id="badgeSession1">▶</span>
+      </button>
+
+      <button class="mission-tab" id="tabSession2" type="button">
+        <div class="m-left">
+          <div class="m-num">2</div>
+          <div>
+            <div class="m-title">Evening Power Drill</div>
+            <div class="m-sub">Shuffled Blind Spelling</div>
+          </div>
+        </div>
+        <span class="m-badge" id="badgeSession2">○</span>
+      </button>
+
+      <button class="mission-tab" id="tabSession3" type="button">
+        <div class="m-left">
+          <div class="m-num">3</div>
+          <div>
+            <div class="m-title">Final Morning Mock</div>
+            <div class="m-sub">1:1 Exam Worksheet</div>
+          </div>
+        </div>
+        <span class="m-badge" id="badgeSession3">○</span>
+      </button>
+    </nav>
+
+    <!-- Main Interactive Stage -->
+    <main class="card" id="mainCard">
+      <div id="stageContent"></div>
+      <div class="feedback" id="stageFeedback"></div>
+    </main>
+  </div>
+
+  <!-- Sunny's Hand-Drawn Art Gallery Modal -->
+  <div class="modal-backdrop" id="galleryModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div>
+          <h2 style="margin:0; font-size:21px; font-weight:900;">🎨 Sunny's Hand-Drawn Art Gallery</h2>
+          <p style="margin:4px 0 0; font-size:13.5px; color:var(--ink-soft); font-weight:600;">
+            Clear each session to unlock Sunny's sketchbook cards — or frame your own drawing from iPad Photos!
+          </p>
+        </div>
+        <button class="btn btn-soft" id="closeGalleryBtn" type="button" style="padding:8px 18px;">Close</button>
+      </div>
+
+      <div class="art-grid" id="artGalleryGrid"></div>
+
+      <div class="custom-art-slot">
+        <div id="customArtPreviewWrap" class="hidden" style="margin-bottom:12px;">
+          <div style="max-width:340px; margin:0 auto; border:3px solid var(--ink); border-radius:18px; overflow:hidden; background:#FFF; box-shadow:4px 4px 0 rgba(30,41,59,0.14);">
+            <img id="customArtImg" src="" alt="Sunny's Custom Drawing" style="width:100%; max-height:220px; object-fit:contain; display:block; background:#FAF8F4;" />
+          </div>
+          <div style="font-size:13px; font-weight:800; color:#92400E; margin-top:6px;">★ Sunny's Featured Original Artwork ★</div>
+        </div>
+        <div style="font-size:13.5px; font-weight:700; color:#78350F; margin-bottom:10px;">
+          Want to display another drawing by Sunny right inside this app &amp; on victory screens?
+        </div>
+        <label class="btn btn-soft" style="background:#FFF; border:2px solid #D97706; color:#92400E; padding:9px 18px; font-size:13.5px; cursor:pointer;">
+          📷 Pick Sunny's Drawing from iPad Photos
+          <input type="file" id="customArtInput" accept="image/*" class="hidden" />
+        </label>
+        <button class="btn btn-soft hidden" id="removeCustomArtBtn" type="button" style="padding:9px 16px; font-size:13px; margin-left:6px;">
+          Remove Photo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal (No browser confirm() popups that glitch on iPad standalone PWA) -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-box" style="max-width:420px; text-align:center;">
+      <h3 style="margin:0 0 8px; font-size:19px; font-weight:900;">Start Fresh?</h3>
+      <p style="margin:0 0 18px; font-size:14px; color:var(--ink-soft); font-weight:600;">
+        This will reset the current session checkmarks so Sunny can practise all 3 sessions again. (Uploaded custom artwork stays saved!)
+      </p>
+      <div class="btn-row">
+        <button class="btn btn-soft" id="cancelResetBtn" type="button">Cancel</button>
+        <button class="btn btn-primary" id="confirmResetBtn" type="button" style="background:var(--crayon-red); border-color:#BE123C;">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT TEXTBOOK VOCABULARY DATA (Wonderful World 3 · Unit 6 Lesson 1)
+    //    Ordered 1->6 in Restaurant Story Flow for Session 1 memory anchoring!
+    // =========================================================================
+    const WORDS = [
+      {
+        id: "menu",
+        storyOrder: 1,
+        storyStep: "Step 1 · Sit Down & Look",
+        word: "menu",
+        ipa: "/ˈmenjuː/",
+        pos: "n.",
+        defFull: "a list of the food that is available at a restaurant or to be served at a meal",
+        defClueHTML: "<span class='clue-mark'>a list of the food</span> that is available at a <span class='clue-mark'>restaurant</span> or to be served at a <span class='clue-mark'>meal</span>",
+        defExamHTML: "a list of the food that is available at a restaurant or to be served at a meal",
+        clueSummary: "a list of the food + restaurant / meal",
+        chunks: ["men", "u"],
+        trapChunkIdx: 1,
+        phonicsRule: "men (/men/) + u (/juː/) — Only 4 letters! Ends with 'u' (no silent 'e' at the end).",
+        memoryTrick: "Before eating, read the list of food on the me-nu!",
+        exampleCloze: "The ______ has pictures of all the dishes.",
+        exampleFull: "The menu has pictures of all the dishes.",
+        distractors: ["order", "bill"],
+        doodleSVG: `<svg viewBox="0 0 140 110" width="136" height="106" filter="url(#crayonStroke)">
+          <rect x="26" y="14" width="42" height="82" rx="5" fill="#FDE68A" stroke="#1E293B" stroke-width="3"/>
+          <rect x="68" y="14" width="44" height="82" rx="5" fill="#FFFBEB" stroke="#1E293B" stroke-width="3"/>
+          <line x1="35" y1="32" x2="59" y2="32" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>
+          <line x1="35" y1="48" x2="58" y2="48" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="35" y1="62" x2="55" y2="62" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="89" cy="40" r="10" fill="#FCA5A5" stroke="#1E293B" stroke-width="2.5"/>
+          <line x1="78" y1="64" x2="101" y2="64" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="78" y1="77" x2="98" y2="77" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: "order",
+        storyOrder: 2,
+        storyStep: "Step 2 · Call the Waiter",
+        word: "order",
+        ipa: "/ˈɔːdə(r)/",
+        pos: "v.",
+        defFull: "to ask for something to eat or drink in a restaurant, bar, etc.",
+        defClueHTML: "<span class='clue-mark'>to ask for something to eat or drink</span> in a restaurant, bar, etc.",
+        defExamHTML: "to ask for something to eat or drink in a restaurant, bar, etc.",
+        clueSummary: "to ask for something to eat or drink",
+        chunks: ["or", "der"],
+        trapChunkIdx: 0,
+        phonicsRule: "or (/ɔː/) + der (/də/) — Two 'r's guard this word: one in 'or', one in 'der'!",
+        memoryTrick: "Pizza OR juice? You OR-deR when you ask for food or drink!",
+        exampleCloze: "I ______ pizza with extra cheese.",
+        exampleFull: "I order pizza with extra cheese.",
+        distractors: ["menu", "plate"],
+        doodleSVG: `<svg viewBox="0 0 140 110" width="136" height="106" filter="url(#crayonStroke)">
+          <path d="M25 26 C25 16, 95 16, 95 26 L95 58 C95 68, 56 68, 46 68 L30 82 L34 66 C27 64, 25 60, 25 58 Z" fill="#EFF6FF" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="48" cy="43" r="8" fill="#FDBA74" stroke="#1E293B" stroke-width="2.2"/>
+          <rect x="66" y="33" width="14" height="20" rx="3" fill="#93C5FD" stroke="#1E293B" stroke-width="2.2"/>
+          <line x1="73" y1="33" x2="77" y2="25" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="96" y="48" width="26" height="44" rx="4" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.6" transform="rotate(8 109 70)"/>
+          <line x1="101" y1="62" x2="115" y2="64" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="100" y1="73" x2="114" y2="75" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: "plate",
+        storyOrder: 3,
+        storyStep: "Step 3 · Food Arrives",
+        word: "plate",
+        ipa: "/pleɪt/",
+        pos: "n.",
+        defFull: "a flat, usually round, dish that you put food on",
+        defClueHTML: "a <span class='clue-mark'>flat, usually round, dish</span> that you <span class='clue-mark'>put food on</span>",
+        defExamHTML: "a flat, usually round, dish that you put food on",
+        clueSummary: "flat, usually round, dish + put food on",
+        chunks: ["pl", "ate"],
+        trapChunkIdx: 1,
+        phonicsRule: "pl + ate (/pleɪt/) — Magic 'e' at the end makes 'a' say its own name /eɪ/!",
+        memoryTrick: "Look inside pl-ATE: we 'ate' all the food on the round plate!",
+        exampleCloze: "The food is on a white ______.",
+        exampleFull: "The food is on a white plate.",
+        distractors: ["glass", "dessert"],
+        doodleSVG: `<svg viewBox="0 0 140 110" width="136" height="106" filter="url(#crayonStroke)">
+          <ellipse cx="70" cy="60" rx="50" ry="30" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.2"/>
+          <ellipse cx="70" cy="60" rx="34" ry="19" fill="#F8FAFC" stroke="#2563EB" stroke-width="2.2" stroke-dasharray="5 4"/>
+          <circle cx="62" cy="57" r="9" fill="#FDE047" stroke="#1E293B" stroke-width="2.2"/>
+          <circle cx="80" cy="62" r="6" fill="#86EFAC" stroke="#1E293B" stroke-width="2"/>
+          <circle cx="75" cy="51" r="5" fill="#FDA4AF" stroke="#1E293B" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        id: "glass",
+        storyOrder: 4,
+        storyStep: "Step 4 · Pour a Drink",
+        word: "glass",
+        ipa: "/ɡlɑːs/",
+        pos: "n.",
+        defFull: "a container made of glass, used for drinking out of",
+        defClueHTML: "a <span class='clue-mark'>container</span> made of <span class='blank-mask' title='Hidden on test!'>???</span>, <span class='clue-mark'>used for drinking</span> out of",
+        defExamHTML: "a container made of <span class='blank-mask'>______</span>, used for drinking out of",
+        clueSummary: "container + used for drinking (Watch out: 'made of ___' is blanked on tests!)",
+        chunks: ["gl", "a", "ss"],
+        trapChunkIdx: 2,
+        phonicsRule: "gl + a + ss — Short vowel + twin 'ss' at the end (just like class and grass).",
+        memoryTrick: "A tall drinking gl-a-SS always ends with twin S's!",
+        exampleCloze: "She drinks orange juice from a tall ______.",
+        exampleFull: "She drinks orange juice from a tall glass.",
+        distractors: ["plate", "bill"],
+        doodleSVG: `<svg viewBox="0 0 140 110" width="136" height="106" filter="url(#crayonStroke)">
+          <polygon points="46,22 94,22 86,94 54,94" fill="#E0F2FE" stroke="#1E293B" stroke-width="3.2" stroke-linejoin="round"/>
+          <polygon points="50,48 90,48 85,91 55,91" fill="#FDBA74" stroke="none"/>
+          <line x1="50" y1="48" x2="90" y2="48" stroke="#EA580C" stroke-width="2.5"/>
+          <line x1="75" y1="50" x2="92" y2="12" stroke="#E11D48" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="55" y1="30" x2="58" y2="82" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: "dessert",
+        storyOrder: 5,
+        storyStep: "Step 5 · Sweet Treat!",
+        word: "dessert",
+        ipa: "/dɪˈzɜːt/",
+        pos: "n.",
+        defFull: "sweet food eaten at the end of a meal",
+        defClueHTML: "<span class='clue-mark'>sweet food</span> eaten at the <span class='clue-mark'>end of a meal</span>",
+        defExamHTML: "sweet food eaten at the end of a meal",
+        clueSummary: "sweet food + end of a meal",
+        chunks: ["de", "ss", "ert"],
+        trapChunkIdx: 1,
+        phonicsRule: "de + ss + ert — Starts with 'de-' (NOT 'di-') and has DOUBLE 'ss' in the middle!",
+        memoryTrick: "Two S's (de-SS-ert) because sweet cake is so yummy you want TWO servings!",
+        exampleCloze: "We always order chocolate cake for ______.",
+        exampleFull: "We always order chocolate cake for dessert.",
+        distractors: ["order", "menu"],
+        doodleSVG: `<svg viewBox="0 0 140 110" width="136" height="106" filter="url(#crayonStroke)">
+          <ellipse cx="70" cy="86" rx="44" ry="11" fill="#FCE7F3" stroke="#1E293B" stroke-width="2.6"/>
+          <path d="M40 52 L100 52 L96 82 L44 82 Z" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+          <path d="M40 52 Q55 62 70 52 Q85 62 100 52 Q95 36 70 36 Q45 36 40 52 Z" fill="#FBCFE8" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="70" cy="27" r="8" fill="#E11D48" stroke="#1E293B" stroke-width="2.5"/>
+          <path d="M70 19 Q76 11 82 13" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: "bill",
+        storyOrder: 6,
+        storyStep: "Step 6 · Time to Pay",
+        word: "bill",
+        ipa: "/bɪl/",
+        pos: "n.",
+        defFull: "a document that shows how much you owe somebody for goods or services",
+        defClueHTML: "a document that shows <span class='clue-mark'>how much you owe</span> somebody for goods or services",
+        defExamHTML: "a document that shows how much you owe somebody for goods or services",
+        clueSummary: "document + how much you owe",
+        chunks: ["b", "ill"],
+        trapChunkIdx: 1,
+        phonicsRule: "b + ill (/bɪl/) — Short 'i' + double 'll' at the end (rhymes with hill and will).",
+        memoryTrick: "b + ill — Twin L's at the end! It tells you how much money you owe.",
+        exampleCloze: "The waiter brings the ______ after we finish eating.",
+        exampleFull: "The waiter brings the bill after we finish eating.",
+        distractors: ["glass", "plate"],
+        doodleSVG: `<svg viewBox="0 0 140 110" width="136" height="106" filter="url(#crayonStroke)">
+          <path d="M42 14 L98 14 L98 94 L89 87 L80 94 L70 87 L60 94 L51 87 L42 94 Z" fill="#FEF9C3" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="52" y1="32" x2="88" y2="32" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="52" y1="46" x2="78" y2="46" stroke="#64748B" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="53" y="73" font-size="20" font-weight="900" fill="#059669" font-family="sans-serif">$25</text>
+        </svg>`
+      }
+    ];
+
+    // Sunny's 3 Collectible Sketchbook Masterpiece Cards (Unlocked by Sessions 1, 2, 3)
+    const SUNNY_ARTWORKS = [
+      {
+        session: 1,
+        title: "Sunny's Red Steam Express",
+        subtitle: "Morning Warm-Up Badge",
+        svg: `<svg viewBox="0 0 220 145" width="100%" height="100%" filter="url(#crayonStroke)">
+          <rect width="220" height="145" fill="#FEF9E7"/>
+          <circle cx="188" cy="28" r="15" fill="#FACC15" stroke="#EA580C" stroke-width="2.5"/>
+          <path d="M58 28 Q65 16 78 22 Q88 14 98 24 Q102 33 88 35 L62 35 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+          <line x1="12" y1="116" x2="208" y2="116" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+          <line x1="25" y1="122" x2="195" y2="122" stroke="#78350F" stroke-width="3" stroke-dasharray="8 10"/>
+          <rect x="46" y="64" width="76" height="36" rx="6" fill="#E11D48" stroke="#1E293B" stroke-width="3"/>
+          <rect x="114" y="46" width="44" height="54" rx="5" fill="#BE123C" stroke="#1E293B" stroke-width="3"/>
+          <rect x="123" y="55" width="24" height="18" rx="3" fill="#BAE6FD" stroke="#1E293B" stroke-width="2.5"/>
+          <rect x="58" y="42" width="16" height="22" rx="3" fill="#1E293B"/>
+          <polygon points="32,100 46,78 46,100" fill="#F59E0B" stroke="#1E293B" stroke-width="2.5"/>
+          <circle cx="66" cy="104" r="12" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="98" cy="104" r="12" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="136" cy="104" r="14" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>
+          <line x1="66" y1="104" x2="136" y2="104" stroke="#1E293B" stroke-width="3"/>
+        </svg>`
+      },
+      {
+        session: 2,
+        title: "Sky Restaurant Rocket",
+        subtitle: "Evening Power Drill Badge",
+        svg: `<svg viewBox="0 0 220 145" width="100%" height="100%" filter="url(#crayonStroke)">
+          <rect width="220" height="145" fill="#EFF6FF"/>
+          <circle cx="38" cy="34" r="4" fill="#F59E0B"/>
+          <circle cx="182" cy="40" r="5" fill="#F59E0B"/>
+          <circle cx="164" cy="96" r="4" fill="#3B82F6"/>
+          <path d="M110 18 C132 42, 134 78, 130 98 L90 98 C86 78, 88 42, 110 18 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+          <path d="M110 18 C121 30, 124 40, 125 46 L95 46 C96 40, 99 30, 110 18 Z" fill="#E11D48" stroke="#1E293B" stroke-width="2.8"/>
+          <circle cx="110" cy="68" r="12" fill="#38BDF8" stroke="#1E293B" stroke-width="2.8"/>
+          <polygon points="90,80 72,102 90,98" fill="#2563EB" stroke="#1E293B" stroke-width="2.8"/>
+          <polygon points="130,80 148,102 130,98" fill="#2563EB" stroke="#1E293B" stroke-width="2.8"/>
+          <path d="M98 98 L110 126 L122 98 Z" fill="#F97316" stroke="#EA580C" stroke-width="2"/>
+          <path d="M103 98 L110 116 L117 98 Z" fill="#FACC15"/>
+        </svg>`
+      },
+      {
+        session: 3,
+        title: "Soccer & Golden Trumpet Cup",
+        subtitle: "Final Exam Champion Badge",
+        svg: `<svg viewBox="0 0 220 145" width="100%" height="100%" filter="url(#crayonStroke)">
+          <rect width="220" height="145" fill="#ECFDF5"/>
+          <rect x="0" y="108" width="220" height="37" fill="#86EFAC"/>
+          <line x1="0" y1="108" x2="220" y2="108" stroke="#059669" stroke-width="3"/>
+          <circle cx="68" cy="96" r="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+          <polygon points="68,85 77,92 73,102 63,102 59,92" fill="#1E293B"/>
+          <path d="M118 62 L166 46 L166 78 L118 66 Z" fill="#FACC15" stroke="#1E293B" stroke-width="2.8" stroke-linejoin="round"/>
+          <rect x="102" y="59" width="18" height="9" rx="3" fill="#F59E0B" stroke="#1E293B" stroke-width="2.5"/>
+          <line x1="130" y1="53" x2="130" y2="69" stroke="#1E293B" stroke-width="2.5"/>
+          <line x1="138" y1="51" x2="138" y2="70" stroke="#1E293B" stroke-width="2.5"/>
+          <line x1="146" y1="49" x2="146" y2="72" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="176" y="46" font-size="22" fill="#E11D48" font-weight="900">♪</text>
+          <text x="184" y="82" font-size="18" fill="#2563EB" font-weight="900">★</text>
+        </svg>`
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & SAFE PERSISTENCE (Zero Crash in Safari / Private Mode)
+    // =========================================================================
+    const STORAGE_KEY = "sunny_u6l1_quest_v1";
+    const CUSTOM_ART_KEY = "sunny_u6l1_custom_art_v1";
+
+    const state = {
+      session: 1, // 1, 2, or 3
+      soundOn: true,
+      completedSessions: { 1: false, 2: false, 3: false },
+      bestMockScore: 0,
+      customArtDataUrl: "",
+      transitionLock: false,
+      timers: [],
+
+      // Session 1 sub-state
+      s1Idx: 0,
+      s1Phase: "learn", // "learn" -> "choice" -> "spell" -> "done"
+      s1Typed: "",
+      s1Dots: [],
+
+      // Session 2 sub-state
+      s2Queue: [],
+      s2Idx: 0,
+      s2Typed: "",
+      s2ShowClues: false,
+      s2CoachOpen: false,
+      s2WrongTyped: "",
+      s2MistakeCount: 0,
+      s2RequeuedIds: {},
+      s2Done: false,
+
+      // Session 3 sub-state (1:1 Mock Paper)
+      s3Items: [],
+      s3ActiveRow: 0,
+      s3Answers: ["", "", "", "", "", ""],
+      s3Submitted: false,
+      s3FixQueue: [],
+      s3FixIdx: 0,
+      s3FixRep: 0, // needs 2 clean reps per missed word
+      s3FixTyped: "",
+      s3StartTime: 0,
+      s3ElapsedSec: 0
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function registerTimer(id) {
+      state.timers.push(id);
+      return id;
+    }
+
+    function clearAllTimers() {
+      while (state.timers.length) {
+        clearTimeout(state.timers.pop());
+      }
+      state.transitionLock = false;
+    }
+
+    function loadSavedProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.completedSessions) {
+              state.completedSessions = {
+                1: Boolean(parsed.completedSessions[1]),
+                2: Boolean(parsed.completedSessions[2]),
+                3: Boolean(parsed.completedSessions[3])
+              };
+            }
+            if (typeof parsed.soundOn === "boolean") state.soundOn = parsed.soundOn;
+            if (typeof parsed.bestMockScore === "number") state.bestMockScore = parsed.bestMockScore;
+          }
+        }
+        const savedArt = localStorage.getItem(CUSTOM_ART_KEY);
+        if (savedArt && savedArt.startsWith("data:image/")) {
+          state.customArtDataUrl = savedArt;
+        }
+      } catch (e) {}
+
+      // Auto-select the next uncompleted session on boot
+      if (!state.completedSessions[1]) state.session = 1;
+      else if (!state.completedSessions[2]) state.session = 2;
+      else state.session = 3;
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          completedSessions: state.completedSessions,
+          soundOn: state.soundOn,
+          bestMockScore: state.bestMockScore
+        }));
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // =========================================================================
+    // 3. SAFARI-SAFE AUDIO & UK VOICE ENGINE (Fixes Safari GC Utterance Bug)
+    // =========================================================================
+    let audioCtx = null;
+    window._activeUtterance = null; // Prevents iPad Safari from garbage-collecting active TTS
+
+    function playChime(type) {
+      if (!state.soundOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const notes = type === "win"
+          ? [523.25, 659.25, 783.99, 1046.5]
+          : (type === "ok" ? [587.33, 880] : [230, 195]);
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type === "err" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.08, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function pickClearEnglishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const gbFemale = voices.find(v => /^en[-_](GB|UK)/i.test(v.lang) && /Martha|Serena|Kate|Libby|Sonia|Maisie|Female/i.test(v.name));
+      if (gbFemale) return gbFemale;
+      const anyGB = voices.find(v => /^en[-_](GB|UK)/i.test(v.lang));
+      if (anyGB) return anyGB;
+      return voices.find(v => /^en/i.test(v.lang)) || null;
+    }
+
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.getVoices(); } catch (e) {}
+    }
+
+    function speakEnglish(text, rate = 0.88) {
+      if (!state.soundOn || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const v = pickClearEnglishVoice();
+        if (v) u.voice = v;
+        u.lang = (v && v.lang) ? v.lang : "en-GB";
+        u.rate = rate;
+        u.pitch = 1.08;
+        window._activeUtterance = u;
+        u.onend = () => { if (window._activeUtterance === u) window._activeUtterance = null; };
+        u.onerror = () => { if (window._activeUtterance === u) window._activeUtterance = null; };
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. UI HEADER, TABS & FEEDBACK HELPERS
+    // =========================================================================
+    function showFeedback(kind, msg) {
+      const fb = $("stageFeedback");
+      if (!msg) {
+        fb.className = "feedback";
+        fb.textContent = "";
+        return;
+      }
+      fb.className = `feedback show ${kind}`;
+      fb.textContent = msg;
+    }
+
+    function shakeMainCard() {
+      const card = $("mainCard");
+      card.classList.remove("shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+    }
+
+    function updateChrome() {
+      const unlockedCount = [1, 2, 3].filter(n => state.completedSessions[n]).length;
+      $("artCountSpan").textContent = `${unlockedCount}/3`;
+      $("soundIconSpan").textContent = state.soundOn ? "🔊 Sound" : "🔇 Muted";
+
+      [1, 2, 3].forEach(n => {
+        const tab = $("tabSession" + n);
+        const badge = $("badgeSession" + n);
+        const isDone = state.completedSessions[n];
+        const isActive = state.session === n;
+        tab.classList.toggle("active", isActive);
+        tab.classList.toggle("done", isDone);
+        badge.textContent = isDone ? "⭐" : (isActive ? "▶" : "○");
+      });
+    }
+
+    function buildKeyboardHTML(enterLabel = "Check ↵") {
+      const rows = [
+        ["q","w","e","r","t","y","u","i","o","p"],
+        ["a","s","d","f","g","h","j","k","l"],
+        ["BACK","z","x","c","v","b","n","m","ENTER"]
+      ];
+      let html = `<div class="qwerty-pad" role="group" aria-label="On-screen English keyboard">`;
+      rows.forEach(r => {
+        html += `<div class="qwerty-row">`;
+        r.forEach(k => {
+          if (k === "BACK") {
+            html += `<button type="button" class="q-key q-key-fn" data-key="BACK">⌫ Delete</button>`;
+          } else if (k === "ENTER") {
+            html += `<button type="button" class="q-key q-key-enter" data-key="ENTER">${enterLabel}</button>`;
+          } else {
+            html += `<button type="button" class="q-key" data-key="${k}">${k}</button>`;
+          }
+        });
+        html += `</div>`;
+      });
+      html += `</div>`;
+      return html;
+    }
+
+    function bindKeyboardEvents(container, onLetter, onBackspace, onEnter) {
+      const keys = container.querySelectorAll("[data-key]");
+      keys.forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.transitionLock) return;
+          const k = btn.getAttribute("data-key");
+          if (k === "BACK") onBackspace();
+          else if (k === "ENTER") onEnter();
+          else onLetter(k);
+        });
+      });
+    }
+
+    function renderArtRewardBanner(sessionNum) {
+      const art = SUNNY_ARTWORKS.find(a => a.session === sessionNum);
+      if (state.customArtDataUrl) {
+        return `
+          <div style="max-width:340px; margin:14px auto; background:#FFFDF9; border:2.5px solid var(--ink); border-radius:20px; padding:12px; box-shadow:5px 5px 0 #FDE68A;">
+            <div style="height:155px; border-radius:12px; overflow:hidden; background:#FAF8F4; display:flex; align-items:center; justify-content:center;">
+              <img src="${state.customArtDataUrl}" alt="Sunny's Drawing" style="width:100%; height:100%; object-fit:contain;" />
+            </div>
+            <div style="font-size:14px; font-weight:900; margin-top:8px;">🎨 Unlocked: ${art.title} + Sunny's Original Art!</div>
+          </div>
+        `;
+      }
+      return `
+        <div style="max-width:340px; margin:14px auto; background:#FFFDF9; border:2.5px solid var(--ink); border-radius:20px; padding:12px; box-shadow:5px 5px 0 #FDE68A;">
+          <div style="height:145px; border-radius:12px; overflow:hidden;">${art.svg}</div>
+          <div style="font-size:14px; font-weight:900; margin-top:8px;">🎨 Art Card Unlocked: ${art.title}</div>
+          <div style="font-size:12px; color:var(--ink-soft); font-weight:600;">Saved in Sunny's Art Gallery</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. SESSION 1: MORNING WARM-UP (Restaurant Story Flow + Clue Spotting)
+    // =========================================================================
+    function startSession1() {
+      clearAllTimers();
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      state.session = 1;
+      state.s1Idx = 0;
+      state.s1Phase = "learn";
+      state.s1Typed = "";
+      state.s1Dots = WORDS.map(() => "pending");
+      showFeedback("", "");
+      updateChrome();
+      renderSession1();
+    }
+
+    function renderSession1() {
+      state.activeKeyHandler = null;
+      updateChrome();
+      const box = $("stageContent");
+
+      if (state.s1Phase === "done") {
+        box.innerHTML = `
+          <div style="text-align:center; padding:8px 0;">
+            <div style="font-size:42px; margin-bottom:4px;">🌟</div>
+            <h2 style="margin:0; font-size:25px; font-weight:900;">Session 1 Complete!</h2>
+            <p style="margin:6px auto 0; max-width:480px; font-size:15px; color:var(--ink-soft); font-weight:600;">
+              Awesome job, Sunny! You learned the restaurant story order, spotted the detective clues, and spelled all 6 words!
+            </p>
+            ${renderArtRewardBanner(1)}
+            <div class="btn-row">
+              <button type="button" class="btn btn-soft" id="s1ReplayBtn">↺ Practise Session 1 Again</button>
+              <button type="button" class="btn btn-blue" id="s1ToS2Btn">Go to Session 2 (Evening Drill) →</button>
+            </div>
+          </div>
+        `;
+        $("s1ReplayBtn").addEventListener("click", startSession1);
+        $("s1ToS2Btn").addEventListener("click", startSession2);
+        return;
+      }
+
+      const item = WORDS[state.s1Idx];
+      const dotsHTML = WORDS.map((_, i) => {
+        const cls = i < state.s1Idx ? "dot done" : (i === state.s1Idx ? "dot current" : "dot");
+        return `<span class="${cls}"></span>`;
+      }).join("");
+
+      const chunksHTML = item.chunks.map((c, idx) => {
+        const trapCls = idx === item.trapChunkIdx ? "chunk-chip trap" : "chunk-chip";
+        return `<span class="${trapCls}">${c}</span>${idx < item.chunks.length - 1 ? `<span class="chunk-sep">·</span>` : ""}`;
+      }).join("");
+
+      if (state.s1Phase === "learn") {
+        box.innerHTML = `
+          <div class="card-header">
+            <span class="eyebrow">Session 1 · ${item.storyStep} (${state.s1Idx + 1} / 6)</span>
+            <div class="progress-dots">${dotsHTML}</div>
+          </div>
+
+          <div class="definition-paper">
+            <div class="def-label">
+              <span>🔍 Detective Clue Words in Definition</span>
+              <button type="button" class="pill-btn" id="s1SpeakDefBtn" style="padding:3px 10px; font-size:12px;">🔊 Read Definition</button>
+            </div>
+            <div class="def-text">${item.defClueHTML}</div>
+          </div>
+
+          <div class="story-grid">
+            <div class="doodle-frame">
+              <div class="doodle-svg-box">${item.doodleSVG}</div>
+              <span class="doodle-caption">Sunny's Story Sketch #${item.storyOrder}</span>
+            </div>
+            <div class="word-showcase">
+              <div class="word-big-row">
+                <span class="word-big">${item.word}</span>
+                <span class="word-ipa">${item.ipa}</span>
+                <span class="word-pos-tag">${item.pos}</span>
+                <button type="button" class="pill-btn" id="s1SpeakWordBtn">🔊 Hear Word</button>
+              </div>
+              <div class="chunk-bar">${chunksHTML}</div>
+              <div class="tip-box">
+                💡 <strong>Phonics &amp; Trick:</strong> ${item.phonicsRule}<br/>
+                ⭐ <strong>Remember:</strong> ${item.memoryTrick}
+              </div>
+              <div class="example-line">"${item.exampleFull}"</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            ${state.s1Idx > 0 ? `<button type="button" class="btn btn-soft" id="s1PrevWordBtn">← Previous Word</button>` : ""}
+            <button type="button" class="btn btn-primary" id="s1ReadyQuizBtn">I Got the Clues! Quick Check →</button>
+          </div>
+        `;
+
+        $("s1SpeakWordBtn").addEventListener("click", () => speakEnglish(item.word, 0.82));
+        $("s1SpeakDefBtn").addEventListener("click", () => speakEnglish(item.defFull, 0.90));
+        if ($("s1PrevWordBtn")) {
+          $("s1PrevWordBtn").addEventListener("click", () => {
+            state.s1Idx--;
+            showFeedback("", "");
+            renderSession1();
+          });
+        }
+        $("s1ReadyQuizBtn").addEventListener("click", () => {
+          speakEnglish(item.word, 0.84);
+          state.s1Phase = "choice";
+          showFeedback("", "");
+          renderSession1();
+        });
+      } else if (state.s1Phase === "choice") {
+        const choices = shuffleArray([item.word, ...item.distractors]);
+        box.innerHTML = `
+          <div class="card-header">
+            <span class="eyebrow">Quick Clue Match · Word ${state.s1Idx + 1} / 6</span>
+            <div class="progress-dots">${dotsHTML}</div>
+          </div>
+
+          <div class="definition-paper">
+            <div class="def-label"><span>Which word matches these highlighted clues?</span></div>
+            <div class="def-text">${item.defClueHTML}</div>
+          </div>
+
+          <div class="choice-grid" id="s1ChoiceGrid">
+            ${choices.map(w => `<button type="button" class="choice-btn" data-choice="${w}">${w}</button>`).join("")}
+          </div>
+        `;
+
+        box.querySelectorAll("[data-choice]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (state.transitionLock) return;
+            const picked = btn.getAttribute("data-choice");
+            if (picked === item.word) {
+              state.transitionLock = true;
+              btn.classList.add("correct");
+              playChime("ok");
+              showFeedback("ok", `Spot on! Clues "${item.clueSummary}" = ${item.word}! Now spell it once.`);
+              registerTimer(setTimeout(() => {
+                state.transitionLock = false;
+                state.s1Phase = "spell";
+                state.s1Typed = "";
+                showFeedback("", "");
+                renderSession1();
+              }, 460));
+            } else {
+              btn.classList.add("wrong");
+              playChime("err");
+              shakeMainCard();
+              showFeedback("err", "Look closely at the yellow clue words and try again!");
+            }
+          });
+        });
+      } else if (state.s1Phase === "spell") {
+        const targetLen = item.word.length;
+        const tilesHTML = Array.from({ length: targetLen }, (_, idx) => {
+          const ch = state.s1Typed[idx] || "";
+          const activeCls = idx === state.s1Typed.length ? "active-cursor" : "";
+          return `<div class="letter-tile ${ch ? "filled" : ""} ${activeCls}">${ch}</div>`;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="card-header">
+            <span class="eyebrow">Morning Spelling Lock-In · Word ${state.s1Idx + 1} / 6</span>
+            <div class="progress-dots">${dotsHTML}</div>
+          </div>
+
+          <div class="definition-paper">
+            <div class="def-label">
+              <span>Read the Definition &amp; Spell the Word</span>
+              <button type="button" class="pill-btn" id="s1ListenSpellBtn" style="padding:3px 10px; font-size:12px;">🔊 Hear Sound</button>
+            </div>
+            <div class="def-text">${item.defClueHTML}</div>
+          </div>
+
+          <div class="spell-zone">
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink-soft);">
+              Syllable Hint: <strong>${item.chunks.length} part${item.chunks.length > 1 ? "s" : ""}</strong> (${item.chunks.map(c => c.length + " letters").join(" + ")})
+            </div>
+            <div class="tile-row" id="s1TileRow">${tilesHTML}</div>
+            ${buildKeyboardHTML("Check Word ↵")}
+            <div class="btn-row">
+              <button type="button" class="btn btn-soft" id="s1PeekBtn" style="padding:8px 16px; font-size:13.5px;">👀 Peek Syllable Card</button>
+            </div>
+          </div>
+        `;
+
+        $("s1ListenSpellBtn").addEventListener("click", () => speakEnglish(item.word, 0.80));
+        $("s1PeekBtn").addEventListener("click", () => {
+          state.s1Phase = "learn";
+          showFeedback("info", "Take another look at the red trap letters, then try again!");
+          renderSession1();
+        });
+
+        const updateS1TilesOnly = () => {
+          const rowEl = $("s1TileRow"); if (!rowEl) return; const tiles = rowEl.children;
+          for (let i = 0; i < targetLen; i++) {
+            const ch = state.s1Typed[i] || "";
+            tiles[i].textContent = ch;
+            tiles[i].className = `letter-tile ${ch ? "filled" : ""} ${i === state.s1Typed.length ? "active-cursor" : ""}`;
+          }
+        };
+
+        const onLetter = ch => {
+          if (state.s1Typed.length >= targetLen) return;
+          state.s1Typed += ch.toLowerCase();
+          updateS1TilesOnly();
+        };
+        const onBack = () => {
+          if (!state.s1Typed.length) return;
+          state.s1Typed = state.s1Typed.slice(0, -1);
+          updateS1TilesOnly();
+        };
+        const onEnter = () => {
+          if (!state.s1Typed.length) return;
+          if (state.s1Typed === item.word) {
+            state.transitionLock = true;
+            playChime("ok");
+            speakEnglish(item.word, 0.86);
+            Array.from($("s1TileRow").children).forEach(el => el.classList.add("ok-tile"));
+            showFeedback("ok", `Awesome! "${item.word}" locked in!`);
+            registerTimer(setTimeout(() => {
+              state.transitionLock = false;
+              showFeedback("", "");
+              if (state.s1Idx + 1 < WORDS.length) {
+                state.s1Idx++;
+                state.s1Phase = "learn";
+                state.s1Typed = "";
+                renderSession1();
+              } else {
+                state.completedSessions[1] = true;
+                saveProgress();
+                playChime("win");
+                state.s1Phase = "done";
+                renderSession1();
+              }
+            }, 520));
+          } else {
+            playChime("err");
+            shakeMainCard();
+            showFeedback("err", `Not quite "${state.s1Typed}". Hint: ${item.phonicsRule}`);
+            state.s1Typed = "";
+            updateS1TilesOnly();
+          }
+        };
+
+        bindKeyboardEvents(box, onLetter, onBack, onEnter);
+        state.activeKeyHandler = { onLetter, onBack, onEnter };
+      } else {
+        state.activeKeyHandler = null;
+      }
+    }
+
+    // =========================================================================
+    // 6. SESSION 2: EVENING POWER DRILL (Shuffled Exam Definitions + Auto Re-Test)
+    // =========================================================================
+    function startSession2() {
+      clearAllTimers();
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      state.session = 2;
+      state.s2Queue = shuffleArray(WORDS);
+      state.s2Idx = 0;
+      state.s2Typed = "";
+      state.s2ShowClues = false;
+      state.s2CoachOpen = false;
+      state.s2WrongTyped = "";
+      state.s2MistakeCount = 0;
+      state.s2RequeuedIds = {};
+      state.s2Done = false;
+      showFeedback("", "");
+      updateChrome();
+      renderSession2();
+    }
+
+    function renderSession2() {
+      state.activeKeyHandler = null;
+      updateChrome();
+      const box = $("stageContent");
+
+      if (state.s2Done) {
+        state.activeKeyHandler = null;
+        box.innerHTML = `
+          <div style="text-align:center; padding:8px 0;">
+            <div style="font-size:42px; margin-bottom:4px;">🚀</div>
+            <h2 style="margin:0; font-size:25px; font-weight:900;">Session 2 Cleared!</h2>
+            <p style="margin:6px auto 0; max-width:480px; font-size:15px; color:var(--ink-soft); font-weight:600;">
+              ${state.s2MistakeCount === 0
+                ? "Flawless victory! You spelled every shuffled word on the very first try!"
+                : `Great persistence! You fixed every tricky word and conquered all ${state.s2Queue.length} drills!`}
+            </p>
+            ${renderArtRewardBanner(2)}
+            <div class="btn-row">
+              <button type="button" class="btn btn-soft" id="s2ReplayBtn">↺ Shuffle &amp; Drill Again</button>
+              <button type="button" class="btn btn-green" id="s2ToS3Btn">Go to Session 3 (Final Mock Paper) →</button>
+            </div>
+          </div>
+        `;
+        $("s2ReplayBtn").addEventListener("click", startSession2);
+        $("s2ToS3Btn").addEventListener("click", startSession3);
+        return;
+      }
+
+      const item = state.s2Queue[state.s2Idx];
+      const isBonusReview = state.s2Idx >= WORDS.length;
+      const targetLen = item.word.length;
+
+      const dotsHTML = state.s2Queue.map((_, i) => {
+        let cls = "dot";
+        if (i < state.s2Idx) cls = i >= WORDS.length ? "dot retry" : "dot done";
+        else if (i === state.s2Idx) cls = "dot current";
+        return `<span class="${cls}"></span>`;
+      }).join("");
+
+      const tilesHTML = Array.from({ length: targetLen }, (_, idx) => {
+        const ch = state.s2Typed[idx] || "";
+        const activeCls = (!state.s2CoachOpen && idx === state.s2Typed.length) ? "active-cursor" : "";
+        return `<div class="letter-tile ${ch ? "filled" : ""} ${activeCls}">${ch}</div>`;
+      }).join("");
+
+      const defDisplayed = state.s2ShowClues ? item.defClueHTML : item.defExamHTML;
+
+      let coachHTML = "";
+      if (state.s2CoachOpen) {
+        const chunksHTML = item.chunks.map((c, idx) => {
+          const cls = idx === item.trapChunkIdx ? "chunk-chip trap" : "chunk-chip";
+          return `<span class="${cls}">${c}</span>${idx < item.chunks.length - 1 ? `<span class="chunk-sep">·</span>` : ""}`;
+        }).join("");
+
+        coachHTML = `
+          <div class="coach-card">
+            <div class="coach-title">
+              <span>${state.s2WrongTyped
+                ? `Oops! You typed "${state.s2WrongTyped}". Let's break it into phonics chunks:`
+                : `Phonics Breakdown (Study it, then hide &amp; spell from memory!):`}</span>
+              <button type="button" class="pill-btn" id="s2CoachSpeakBtn" style="padding:4px 12px; font-size:12.5px;">🔊 Slow Sound</button>
+            </div>
+            <div class="chunk-bar" style="margin-bottom:10px;">
+              ${chunksHTML}
+              <span class="word-ipa" style="margin-left:8px;">${item.ipa}</span>
+            </div>
+            <div style="font-size:14px; line-height:1.55; color:var(--ink); margin-bottom:6px;">
+              <strong>How to spell:</strong> ${item.phonicsRule}
+            </div>
+            <div style="font-size:14px; line-height:1.55; color:#92400E; font-weight:700; margin-bottom:12px;">
+              <strong>Memory trick:</strong> ${item.memoryTrick}
+            </div>
+            <div style="text-align:right;">
+              <button type="button" class="btn btn-primary" id="s2HideCoachBtn" style="padding:9px 20px; font-size:14px;">
+                Got It! Hide Card &amp; Spell Blind →
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      box.innerHTML = `
+        <div class="card-header">
+          <span class="eyebrow">
+            Session 2 · ${isBonusReview ? "Bonus Memory Lock-In" : "Shuffled Blind Drill"} (${state.s2Idx + 1} / ${state.s2Queue.length})
+          </span>
+          <div class="progress-dots">${dotsHTML}</div>
+        </div>
+
+        <div class="definition-paper">
+          <div class="def-label">
+            <span>Read the English Definition &amp; Write the Word</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="pill-btn" id="s2ClueToggleBtn" style="padding:3px 10px; font-size:12px;">
+                ${state.s2ShowClues ? "✓ Clues Highlighted" : "🔍 Spot Clues"}
+              </button>
+              <button type="button" class="pill-btn" id="s2VoiceHintBtn" style="padding:3px 10px; font-size:12px;">
+                🔊 Hear Word
+              </button>
+            </div>
+          </div>
+          <div class="def-text">${defDisplayed}</div>
+          <div style="margin-top:8px; font-size:13.5px; color:var(--ink-soft); font-style:italic;">
+            Example: "${item.exampleCloze}" (${item.pos})
+          </div>
+        </div>
+
+        <div class="spell-zone">
+          <div class="tile-row" id="s2TileRow">${tilesHTML}</div>
+          ${state.s2CoachOpen ? coachHTML : `
+            ${buildKeyboardHTML("Submit ↵")}
+            <div class="btn-row">
+              <button type="button" class="btn btn-soft" id="s2NeedCoachBtn" style="padding:8px 16px; font-size:13px;">
+                💡 Stuck? Open Phonics Coach
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+
+      $("s2ClueToggleBtn").addEventListener("click", () => {
+        state.s2ShowClues = !state.s2ShowClues;
+        renderSession2();
+      });
+      $("s2VoiceHintBtn").addEventListener("click", () => speakEnglish(item.word, 0.82));
+
+      const triggerS2Coach = wrongWord => {
+        state.s2MistakeCount++;
+        state.s2WrongTyped = wrongWord;
+        state.s2Typed = "";
+        state.s2CoachOpen = true;
+        state.s2ShowClues = true;
+        // Re-queue at end of session once so Sunny proves true blind mastery later!
+        if (!state.s2RequeuedIds[item.id]) {
+          state.s2RequeuedIds[item.id] = true;
+          state.s2Queue.push(item);
+        }
+        speakEnglish(item.word, 0.76);
+        showFeedback("info", "Added to the end of this round so you can nail it 100% on your own!");
+        renderSession2();
+      };
+
+      if (state.s2CoachOpen) {
+        state.activeKeyHandler = null;
+        if ($("s2CoachSpeakBtn")) {
+          $("s2CoachSpeakBtn").addEventListener("click", () => speakEnglish(item.word, 0.74));
+        }
+        if ($("s2HideCoachBtn")) {
+          $("s2HideCoachBtn").addEventListener("click", () => {
+            state.s2CoachOpen = false;
+            state.s2Typed = "";
+            showFeedback("", "");
+            renderSession2();
+          });
+        }
+        return;
+      }
+
+      if ($("s2NeedCoachBtn")) {
+        $("s2NeedCoachBtn").addEventListener("click", () => triggerS2Coach(""));
+      }
+
+      const updateS2TilesOnly = () => {
+        const rowEl = $("s2TileRow"); if (!rowEl) return; const tiles = rowEl.children;
+        for (let i = 0; i < targetLen; i++) {
+          const ch = state.s2Typed[i] || "";
+          tiles[i].textContent = ch;
+          tiles[i].className = `letter-tile ${ch ? "filled" : ""} ${i === state.s2Typed.length ? "active-cursor" : ""}`;
+        }
+      };
+
+      const onLetter = ch => {
+        if (state.s2Typed.length >= targetLen) return;
+        state.s2Typed += ch.toLowerCase();
+        updateS2TilesOnly();
+      };
+      const onBack = () => {
+        if (!state.s2Typed.length) return;
+        state.s2Typed = state.s2Typed.slice(0, -1);
+        updateS2TilesOnly();
+      };
+      const onEnter = () => {
+        if (!state.s2Typed.length) return;
+        if (state.s2Typed === item.word) {
+          state.transitionLock = true;
+          playChime("ok");
+          speakEnglish(item.word, 0.88);
+          Array.from($("s2TileRow").children).forEach(el => el.classList.add("ok-tile"));
+          showFeedback("ok", `Correct! "${item.word}"`);
+          registerTimer(setTimeout(() => {
+            state.transitionLock = false;
+            showFeedback("", "");
+            if (state.s2Idx + 1 < state.s2Queue.length) {
+              state.s2Idx++;
+              state.s2Typed = "";
+              state.s2ShowClues = false;
+              renderSession2();
+            } else {
+              state.completedSessions[2] = true;
+              saveProgress();
+              playChime("win");
+              state.s2Done = true;
+              renderSession2();
+            }
+          }, 480));
+        } else {
+          playChime("err");
+          shakeMainCard();
+          triggerS2Coach(state.s2Typed);
+        }
+      };
+
+      bindKeyboardEvents(box, onLetter, onBack, onEnter);
+      state.activeKeyHandler = { onLetter, onBack, onEnter };
+    }
+
+    // =========================================================================
+    // 7. SESSION 3: FINAL MORNING MOCK EXAM (1:1 Real Dictation Worksheet!)
+    //    - No letter-count giveaway tiles, no audio hints during test
+    //    - Shuffled order, masked "made of ______" in glass
+    //    - Instant grading + targeted x2 mistake fixer if any word is missed
+    // =========================================================================
+    function startSession3() {
+      clearAllTimers();
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      state.session = 3;
+      state.s3Items = shuffleArray(WORDS);
+      state.s3ActiveRow = 0;
+      state.s3Answers = ["", "", "", "", "", ""];
+      state.s3Submitted = false;
+      state.s3FixQueue = [];
+      state.s3FixIdx = 0;
+      state.s3FixRep = 0;
+      state.s3FixTyped = "";
+      state.s3StartTime = Date.now();
+      state.s3ElapsedSec = 0;
+      showFeedback("", "");
+      updateChrome();
+      renderSession3();
+    }
+
+    function renderSession3() {
+      state.activeKeyHandler = null;
+      updateChrome();
+      const box = $("stageContent");
+
+      // Sub-mode A: Fixing missed words (2 reps per missed word) after grading
+      if (state.s3Submitted && state.s3FixQueue.length > 0 && state.s3FixIdx < state.s3FixQueue.length) {
+        const item = state.s3FixQueue[state.s3FixIdx];
+        const chunksHTML = item.chunks.map((c, idx) => {
+          const cls = idx === item.trapChunkIdx ? "chunk-chip trap" : "chunk-chip";
+          return `<span class="${cls}">${c}</span>${idx < item.chunks.length - 1 ? `<span class="chunk-sep">·</span>` : ""}`;
+        }).join("");
+
+        box.innerHTML = `
+          <div class="card-header">
+            <span class="eyebrow" style="background:var(--crayon-amber-soft); color:#92400E; border-color:#F59E0B;">
+              Power Fix · Word ${state.s3FixIdx + 1} of ${state.s3FixQueue.length} (Rep ${state.s3FixRep + 1} / 2)
+            </span>
+          </div>
+
+          <div class="definition-paper">
+            <div class="def-label"><span>Fix This Word Twice from Memory to Lock It In!</span></div>
+            <div class="def-text">${item.defClueHTML}</div>
+            ${state.s3FixRep === 0 ? `
+              <div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-strong); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <div class="chunk-bar">${chunksHTML}</div>
+                <span style="font-size:13.5px; font-weight:700; color:#92400E;">${item.memoryTrick}</span>
+              </div>
+            ` : `
+              <div style="margin-top:8px; font-size:13.5px; font-weight:800; color:var(--crayon-green);">
+                ★ Rep 2 / 2: Chunks hidden — spell it all by yourself!
+              </div>
+            `}
+          </div>
+
+          <div class="spell-zone">
+            <div class="lined-answer-box" id="s3FixDisplay">
+              <span id="s3FixText">${state.s3FixTyped}</span><span class="cursor-blink"></span>
+            </div>
+            ${buildKeyboardHTML("Check Fix ↵")}
+          </div>
+        `;
+
+        const updateFixText = () => {
+          if ($("s3FixText")) $("s3FixText").textContent = state.s3FixTyped;
+        };
+        const onLetter = ch => {
+          if (state.s3FixTyped.length >= 12) return;
+          state.s3FixTyped += ch.toLowerCase();
+          updateFixText();
+        };
+        const onBack = () => {
+          state.s3FixTyped = state.s3FixTyped.slice(0, -1);
+          updateFixText();
+        };
+        const onEnter = () => {
+          if (!state.s3FixTyped) return;
+          if (state.s3FixTyped === item.word) {
+            playChime("ok");
+            speakEnglish(item.word, 0.86);
+            state.s3FixTyped = "";
+            if (state.s3FixRep === 0) {
+              state.s3FixRep = 1;
+              showFeedback("ok", `Great! One more time with no hint to lock "${item.word}" forever!`);
+              renderSession3();
+            } else {
+              state.s3FixRep = 0;
+              state.s3FixIdx++;
+              showFeedback("ok", `"${item.word}" repaired!`);
+              renderSession3();
+            }
+          } else {
+            playChime("err");
+            shakeMainCard();
+            showFeedback("err", `Watch the letters: ${item.chunks.join(" - ")}. Try again!`);
+            state.s3FixTyped = "";
+            updateFixText();
+          }
+        };
+
+        bindKeyboardEvents(box, onLetter, onBack, onEnter);
+        state.activeKeyHandler = { onLetter, onBack, onEnter };
+        return;
+      }
+
+      // Sub-mode B: Graded Results Summary
+      if (state.s3Submitted) {
+        state.activeKeyHandler = null;
+        let correctCount = 0;
+        const rowsReportHTML = state.s3Items.map((item, idx) => {
+          const userAns = (state.s3Answers[idx] || "").trim().toLowerCase();
+          const ok = userAns === item.word;
+          if (ok) correctCount++;
+          return `
+            <div class="ws-item ${ok ? "graded-ok" : "graded-err"}" style="cursor:default;">
+              <div class="ws-def">
+                <span class="ws-num">${idx + 1}.</span>${item.defExamHTML}
+              </div>
+              <div style="text-align:right; flex-shrink:0;">
+                ${ok
+                  ? `<span style="font-size:18px; font-weight:900; color:#065F46;">✓ ${item.word}</span>`
+                  : `<div style="font-size:15px; font-weight:800; color:#9F1239; text-decoration:line-through;">${userAns || "(blank)"}</div>
+                     <div style="font-size:18px; font-weight:900; color:#065F46;">→ ${item.word}</div>`
+                }
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const isPerfect = correctCount === WORDS.length;
+
+        box.innerHTML = `
+          <div style="text-align:center; margin-bottom:14px;">
+            <div style="font-size:42px;">${isPerfect ? "🏆" : "💪"}</div>
+            <h2 style="margin:4px 0; font-size:25px; font-weight:900;">
+              ${isPerfect ? `100% Champion! (6 / 6 in ${state.s3ElapsedSec}s)` : `Score: ${correctCount} / 6 — All Mistakes Repaired!`}
+            </h2>
+            <p style="margin:4px auto 0; max-width:520px; font-size:14.5px; color:var(--ink-soft); font-weight:600;">
+              ${isPerfect
+                ? "Sunny is 100% ready for the classroom English definition dictation sheet!"
+                : "You fixed every missed word! Now take a fresh shuffled Mock Paper to score 6 / 6!"}
+            </p>
+            ${isPerfect ? renderArtRewardBanner(3) : ""}
+          </div>
+
+          <div class="worksheet-list">${rowsReportHTML}</div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="s3NewMockBtn">
+              ${isPerfect ? "↺ Take Another Shuffled Mock Test" : "🔥 Start Fresh Shuffled Mock Test for 6 / 6!"}
+            </button>
+            <button type="button" class="btn btn-soft" id="s3OpenGalleryBtn">🎨 View Sunny's Art Gallery</button>
+          </div>
+        `;
+
+        $("s3NewMockBtn").addEventListener("click", startSession3);
+        $("s3OpenGalleryBtn").addEventListener("click", openGalleryModal);
+        return;
+      }
+
+      // Sub-mode C: Active 1:1 Mock Exam Worksheet
+      const filledCount = state.s3Answers.filter(a => a.trim().length > 0).length;
+      const rowsHTML = state.s3Items.map((item, idx) => {
+        const isSel = idx === state.s3ActiveRow;
+        const val = state.s3Answers[idx] || "";
+        return `
+          <div class="ws-item ${isSel ? "selected" : ""}" data-row="${idx}">
+            <div class="ws-def">
+              <span class="ws-num">${idx + 1}.</span>${item.defExamHTML}
+            </div>
+            <div class="ws-blank">
+              <span>${val}</span>${isSel ? `<span class="cursor-blink"></span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="card-header">
+          <span class="eyebrow">Session 3 · 1:1 Classroom Dictation Worksheet</span>
+          <span style="font-size:13px; font-weight:800; color:var(--ink-soft);">
+            Answered: <strong id="s3FilledCount">${filledCount}</strong> / 6
+          </span>
+        </div>
+
+        <div class="worksheet-list" id="s3WorksheetList">${rowsHTML}</div>
+
+        <div class="spell-zone">
+          ${buildKeyboardHTML(state.s3ActiveRow < 5 ? "Next Line ↓" : "Done Line ✓")}
+          <div class="btn-row">
+            <button type="button" class="btn btn-soft" id="s3ClearLineBtn" style="padding:9px 18px; font-size:13.5px;">
+              Clear Line #${state.s3ActiveRow + 1}
+            </button>
+            <button type="button" class="btn btn-green" id="s3SubmitPaperBtn">
+              ✅ Hand In Dictation Paper (${filledCount}/6)
+            </button>
+          </div>
+        </div>
+      `;
+
+      box.querySelectorAll("[data-row]").forEach(rowEl => {
+        rowEl.addEventListener("click", () => {
+          state.s3ActiveRow = parseInt(rowEl.getAttribute("data-row"), 10);
+          showFeedback("", "");
+          renderSession3();
+        });
+      });
+
+      $("s3ClearLineBtn").addEventListener("click", () => {
+        state.s3Answers[state.s3ActiveRow] = "";
+        renderSession3();
+      });
+
+      const gradePaper = () => {
+        const emptyIdx = state.s3Answers.findIndex(a => a.trim() === "");
+        if (emptyIdx !== -1) {
+          state.s3ActiveRow = emptyIdx;
+          playChime("err");
+          showFeedback("info", `Line #${emptyIdx + 1} is still blank! Fill in all 6 lines before handing in.`);
+          renderSession3();
+          return;
+        }
+
+        state.s3ElapsedSec = Math.max(1, Math.round((Date.now() - state.s3StartTime) / 1000));
+        const missed = [];
+        let score = 0;
+        state.s3Items.forEach((item, idx) => {
+          if (state.s3Answers[idx].trim().toLowerCase() === item.word) {
+            score++;
+          } else {
+            missed.push(item);
+          }
+        });
+
+        if (score > state.bestMockScore) state.bestMockScore = score;
+        state.s3Submitted = true;
+
+        if (missed.length === 0) {
+          state.completedSessions[3] = true;
+          saveProgress();
+          playChime("win");
+          state.s3FixQueue = [];
+          showFeedback("ok", "6 out of 6! Perfect Dictation Champion!");
+          renderSession3();
+        } else {
+          saveProgress();
+          playChime("err");
+          state.s3FixQueue = missed;
+          state.s3FixIdx = 0;
+          state.s3FixRep = 0;
+          state.s3FixTyped = "";
+          showFeedback("info", `You got ${score} / 6! Let's quickly repair ${missed.length} missed word${missed.length > 1 ? "s" : ""} twice first.`);
+          renderSession3();
+        }
+      };
+
+      $("s3SubmitPaperBtn").addEventListener("click", gradePaper);
+
+      const refreshActiveRowFast = () => {
+        const listEl = $("s3WorksheetList"); if (!listEl) return; const rows = listEl.children;
+        const activeBlank = rows[state.s3ActiveRow].querySelector(".ws-blank");
+        activeBlank.innerHTML = `<span>${state.s3Answers[state.s3ActiveRow]}</span><span class="cursor-blink"></span>`;
+        const fc = state.s3Answers.filter(a => a.trim().length > 0).length;
+        $("s3FilledCount").textContent = String(fc);
+        $("s3SubmitPaperBtn").textContent = `✅ Hand In Dictation Paper (${fc}/6)`;
+      };
+
+      const onLetter = ch => {
+        const cur = state.s3Answers[state.s3ActiveRow] || "";
+        if (cur.length >= 12) return;
+        state.s3Answers[state.s3ActiveRow] = cur + ch.toLowerCase();
+        refreshActiveRowFast();
+      };
+      const onBack = () => {
+        const cur = state.s3Answers[state.s3ActiveRow] || "";
+        if (!cur.length) return;
+        state.s3Answers[state.s3ActiveRow] = cur.slice(0, -1);
+        refreshActiveRowFast();
+      };
+      const onEnter = () => {
+        if (state.s3ActiveRow < 5) {
+          state.s3ActiveRow++;
+          showFeedback("", "");
+          renderSession3();
+        } else {
+          gradePaper();
+        }
+      };
+
+      bindKeyboardEvents(box, onLetter, onBack, onEnter);
+      state.activeKeyHandler = { onLetter, onBack, onEnter };
+    }
+
+    // =========================================================================
+    // 8. SUNNY'S ART GALLERY & CUSTOM IPAD DRAWING PHOTO LOADER
+    // =========================================================================
+    function renderArtGalleryModal() {
+      const grid = $("artGalleryGrid");
+      grid.innerHTML = SUNNY_ARTWORKS.map(art => {
+        const unlocked = state.completedSessions[art.session];
+        return `
+          <div class="art-card ${unlocked ? "" : "locked"}">
+            <div class="art-canvas">
+              ${unlocked ? art.svg : `
+                <div style="padding:14px; color:var(--ink-muted); font-weight:800; font-size:13px;">
+                  🔒 Complete Session ${art.session}<br/>to Unlock Sketch
+                </div>
+              `}
+            </div>
+            <div>
+              <div class="art-title">${unlocked ? art.title : `Mystery Sketch #${art.session}`}</div>
+              <div class="art-desc">${art.subtitle}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const wrap = $("customArtPreviewWrap");
+      const rmBtn = $("removeCustomArtBtn");
+      if (state.customArtDataUrl) {
+        $("customArtImg").src = state.customArtDataUrl;
+        wrap.classList.remove("hidden");
+        rmBtn.classList.remove("hidden");
+      } else {
+        wrap.classList.add("hidden");
+        rmBtn.classList.add("hidden");
+      }
+    }
+
+    function openGalleryModal() {
+      renderArtGalleryModal();
+      $("galleryModal").classList.add("open");
+    }
+
+    $("openGalleryBtn").addEventListener("click", openGalleryModal);
+    $("closeGalleryBtn").addEventListener("click", () => $("galleryModal").classList.remove("open"));
+
+    $("customArtInput").addEventListener("change", ev => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = loadEv => {
+        const img = new Image();
+        img.onload = () => {
+          // Compress safely via canvas so iPad localStorage never overflows
+          const maxDim = 640;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#FAF8F4";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+          state.customArtDataUrl = dataUrl;
+          try { localStorage.setItem(CUSTOM_ART_KEY, dataUrl); } catch (e) {}
+          renderArtGalleryModal();
+        };
+        img.src = loadEv.target.result;
+      };
+      reader.readAsDataURL(file);
+      ev.target.value = "";
+    });
+
+    $("removeCustomArtBtn").addEventListener("click", () => {
+      state.customArtDataUrl = "";
+      try { localStorage.removeItem(CUSTOM_ART_KEY); } catch (e) {}
+      renderArtGalleryModal();
+    });
+
+    // =========================================================================
+    // 9. TOP CONTROLS, TAB NAVIGATION & PHYSICAL KEYBOARD SUPPORT
+    // =========================================================================
+    $("tabSession1").addEventListener("click", startSession1);
+    $("tabSession2").addEventListener("click", startSession2);
+    $("tabSession3").addEventListener("click", startSession3);
+
+    $("soundToggleBtn").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      if (!state.soundOn && "speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      saveProgress();
+      updateChrome();
+    });
+
+    $("resetOpenBtn").addEventListener("click", () => $("resetModal").classList.add("open"));
+    $("cancelResetBtn").addEventListener("click", () => $("resetModal").classList.remove("open"));
+    $("confirmResetBtn").addEventListener("click", () => {
+      state.completedSessions = { 1: false, 2: false, 3: false };
+      state.bestMockScore = 0;
+      saveProgress();
+      $("resetModal").classList.remove("open");
+      startSession1();
+    });
+
+    // Close modals when tapping backdrop
+    ["galleryModal", "resetModal"].forEach(mid => {
+      $(mid).addEventListener("click", e => {
+        if (e.target === $(mid)) $(mid).classList.remove("open");
+      });
+    });
+
+    // Physical Bluetooth / Magic Keyboard listener (Zero screen jump, zero key-repeat spam)
+    window.addEventListener("keydown", e => {
+      if ($("galleryModal").classList.contains("open") || $("resetModal").classList.contains("open")) return;
+      if (e.repeat || state.transitionLock) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      // Arrow Up/Down navigation in Session 3 Mock Worksheet
+      if (state.session === 3 && !state.s3Submitted) {
+        if (e.key === "ArrowDown" || (e.key === "Tab" && !e.shiftKey)) {
+          e.preventDefault();
+          state.s3ActiveRow = (state.s3ActiveRow + 1) % 6;
+          renderSession3();
+          return;
+        }
+        if (e.key === "ArrowUp" || (e.key === "Tab" && e.shiftKey)) {
+          e.preventDefault();
+          state.s3ActiveRow = (state.s3ActiveRow + 5) % 6;
+          renderSession3();
+          return;
+        }
+      }
+
+      if (!state.activeKeyHandler) return;
+      if (/^[a-zA-Z]$/.test(e.key)) {
+        e.preventDefault();
+        state.activeKeyHandler.onLetter(e.key.toLowerCase());
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        state.activeKeyHandler.onBack();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        state.activeKeyHandler.onEnter();
+      }
+    });
+
+    // Boot!
+    loadSavedProgress();
+    if (state.session === 1) startSession1();
+    else if (state.session === 2) startSession2();
+    else startSession3();
+  </script>
+</body>
+</html>
