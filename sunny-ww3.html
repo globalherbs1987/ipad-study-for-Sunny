@@ -227,6 +227,20 @@
       </div>
 
       <div class="space-y-4">
+        <!-- 0. 爸爸原声优先开关（仓库 audio/day01.mp3–day29.mp3） -->
+        <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="text-sm font-black text-slate-800">🎙️ 全文领读优先使用爸爸原声</span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="dadVoiceToggleBtn" onclick="togglePreferDadVoice()" class="px-3 py-1 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">🎙️ 已开启（爸爸原声优先）</button>
+              <button type="button" onclick="testCurrentLessonDadVoice()" class="px-3 py-1 rounded-full bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs font-extrabold">🔊 试听本课爸爸原声</button>
+            </div>
+          </div>
+          <p id="dadVoiceModalInfo" class="text-xs text-slate-600 leading-relaxed">
+            第 3 关「全文领读」自动优先加载仓库 <code>audio/day01.mp3–day29.mp3</code>（双天合课自动无缝连播）；若该课尚未上传 MP3，会自动回退至下方英式女声 TTS，单句与单词点读保持英式女声。
+          </p>
+        </div>
+
         <!-- 1. 英式女声选择器 -->
         <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
           <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -334,7 +348,7 @@
               <h1 class="text-base sm:text-xl font-black text-slate-800 tracking-tight">Sunny 厚海英语 · Wonderful World 3 (U1–U6)</h1>
               <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">⭐ <span id="starBankCount">0</span> 星</span>
               <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">⏱ <span id="studyTimerText">00:00</span></span>
-              <span id="voiceBadgeText" class="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[11px] font-bold">🇬🇧 英音女声</span>
+              <button type="button" id="voiceBadgeText" onclick="togglePreferDadVoice()" title="点击切换：爸爸原声优先 / 仅英式女声" class="px-2.5 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold cursor-pointer transition-colors">🎙️ 爸爸原声优先</button>
             </div>
             <p class="text-xs text-slate-500 mt-0.5">18节正课原文全收录 · Target/Context/Extension 全词库 · 原生音频纠音自动记账</p>
           </div>
@@ -9392,6 +9406,7 @@
         campFilter: "pending", // 'pending' | 'pron' | 'spell' | 'mastered'
         vocabTagFilter: "all", // 'all' | 'Target' | 'Context' | 'Extension'
         speechRate: 0.78,
+        preferDadVoice: true,
         preferredVoiceURI: "",
         customApiKey: "",
         webhookUrl: "",
@@ -9441,6 +9456,14 @@
       ttsWatchdogTimer: null,  // 防 Safari/蓝牙切换丢弃 onend 事件导致队列卡死
       p3PlayState: "idle",     // 'idle' | 'playing' | 'paused'
       p3SessionToken: 0,
+      dadAudioEl: null,
+      dadAudioTimer: null,
+      dadAudioLessonId: null,
+      dadAudioUrls: [],
+      dadAudioTrackIdx: 0,
+      dadAudioActive: false,
+      dadAudioPaused: false,
+      dadAudioToken: 0,
       revealedClozeKeys: new Set(),
       s4DraftInputs: {},       // 暂存未提交的盲拼草稿输入，切关再切回不丢半截输入
       s4BlockProgress: {},     // 第4关音节积木已搭进度
@@ -9591,6 +9614,7 @@
         campFilter: ["pending", "pron", "spell", "mastered"].includes(parsed.campFilter) ? parsed.campFilter : "pending",
         vocabTagFilter: ["all", "Target", "Context", "Extension"].includes(parsed.vocabTagFilter) ? parsed.vocabTagFilter : "all",
         speechRate: typeof parsed.speechRate === "number" ? parsed.speechRate : 0.78,
+        preferDadVoice: typeof parsed.preferDadVoice === "boolean" ? parsed.preferDadVoice : true,
         preferredVoiceURI: typeof parsed.preferredVoiceURI === "string" ? parsed.preferredVoiceURI : "",
         customApiKey: typeof parsed.customApiKey === "string" ? parsed.customApiKey : "",
         webhookUrl: typeof parsed.webhookUrl === "string" ? parsed.webhookUrl : "",
@@ -9863,14 +9887,190 @@
       populateVoiceSelectModal();
     }
 
+    /* =========================================================================
+       4B. 爸爸原声 MP3 映射与 iPadOS Safari 手势安全连播引擎（audio/day01–day29.mp3）
+       ========================================================================= */
+    const LESSON_DAD_AUDIO_DAYS = {
+      u1l1: [1],
+      u1l2: [2],
+      u1l3: [3],
+      u2l1: [4, 5],
+      u2l2: [6, 7],
+      u2l3: [8, 9],
+      u3l1: [10],
+      u3l2: [11, 12],
+      u3l3: [13],
+      u4l1: [14],
+      u4l2: [15, 16],
+      u4l3: [17, 18],
+      u5l1: [19],
+      u5l2: [20, 21],
+      u5l3: [22, 23],
+      u6l1: [24, 25],
+      u6l2: [26, 27],
+      u6l3: [28, 29]
+    };
+
+    function getLessonDadAudioUrls(lid) {
+      const days = LESSON_DAD_AUDIO_DAYS[lid] || [];
+      return days.map(d => `./audio/day${String(d).padStart(2, "0")}.mp3`);
+    }
+
+    function getLessonDadAudioLabel(lid) {
+      const days = LESSON_DAD_AUDIO_DAYS[lid] || [];
+      if (!days.length) return "";
+      return days.map(d => `day${String(d).padStart(2, "0")}.mp3`).join(" + ");
+    }
+
+    function canUseRepoDadAudio() {
+      try {
+        if (!window.location || !/^https?:$/i.test(window.location.protocol)) return false;
+        if (window.origin === "null") return false;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function getDadPlaybackRate() {
+      return state.speechRate < 0.85 ? 0.85 : 1.0;
+    }
+
+    function ensureDadAudioEl() {
+      if (!runtime.dadAudioEl) {
+        const a = new Audio();
+        a.preload = "auto";
+        a.playsInline = true;
+        try { a.setAttribute("playsinline", ""); } catch (e) {}
+        runtime.dadAudioEl = a;
+      }
+      return runtime.dadAudioEl;
+    }
+
+    function clearDadAudioTimer() {
+      if (runtime.dadAudioTimer) {
+        clearInterval(runtime.dadAudioTimer);
+        runtime.dadAudioTimer = null;
+      }
+    }
+
+    function stopDadAudio(resetTrack = true) {
+      runtime.dadAudioToken += 1;
+      clearDadAudioTimer();
+      if (runtime.dadAudioEl) {
+        runtime.dadAudioEl.onended = null;
+        runtime.dadAudioEl.onerror = null;
+        try { runtime.dadAudioEl.pause(); } catch (e) {}
+        if (resetTrack) {
+          try { runtime.dadAudioEl.currentTime = 0; } catch (e) {}
+        }
+      }
+      if (resetTrack) {
+        runtime.dadAudioActive = false;
+        runtime.dadAudioPaused = false;
+        runtime.dadAudioLessonId = null;
+        runtime.dadAudioUrls = [];
+        runtime.dadAudioTrackIdx = 0;
+      }
+    }
+
+    function pauseDadAudio() {
+      runtime.dadAudioToken += 1;
+      clearDadAudioTimer();
+      if (runtime.dadAudioEl) {
+        runtime.dadAudioEl.onended = null;
+        runtime.dadAudioEl.onerror = null;
+        try { runtime.dadAudioEl.pause(); } catch (e) {}
+      }
+      if (runtime.dadAudioActive) {
+        runtime.dadAudioPaused = true;
+      }
+    }
+
+    function togglePreferDadVoice() {
+      if (runtime.p3PlayState === "playing") pauseStage3Queue(false);
+      stopDadAudio(true);
+      state.preferDadVoice = !state.preferDadVoice;
+      saveState();
+      updateVoiceBadgeUI();
+      if (state.activeMode === "lesson") {
+        syncStage3ControlsStateInPlace(state.activeLesson);
+      }
+      showToast(state.preferDadVoice
+        ? "🎙️ 已开启「爸爸原声优先」：全文领读优先播 audio/dayXX.mp3，未上传课次自动切英音女声"
+        : "🇬🇧 已切换为「仅英式女声」：全文与单句均使用英式女声 TTS");
+    }
+
+    function testCurrentLessonDadVoice() {
+      if (runtime.p3PlayState === "playing") pauseStage3Queue(false);
+      cancelSpeechSafely();
+      stopDadAudio(true);
+      const lid = state.activeLesson || "u6l1";
+      const urls = getLessonDadAudioUrls(lid);
+      if (!canUseRepoDadAudio() || !urls.length) {
+        showToast("当前为本地离线/预览环境，上传到 GitHub Pages 后即可直接试听仓库爸爸原声 MP3");
+        return;
+      }
+      const audio = ensureDadAudioEl();
+      const myTok = ++runtime.dadAudioToken;
+      audio.onended = () => {
+        if (myTok !== runtime.dadAudioToken) return;
+        showToast("🎙️ 本课爸爸原声试听完毕");
+      };
+      audio.onerror = () => {
+        if (myTok !== runtime.dadAudioToken) return;
+        showToast(`暂未检测到 ${LESSONS_DB[lid].code} 的 ${getLessonDadAudioLabel(lid)}（目前 U6L1–U6L3 已上线，U1–U5 上传后自动生效）`);
+      };
+      audio.src = urls[0];
+      audio.playbackRate = getDadPlaybackRate();
+      try { audio.currentTime = 0; } catch (e) {}
+      const p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          if (myTok === runtime.dadAudioToken) {
+            showToast(`🎙️ 正在试听 ${LESSONS_DB[lid].code} 爸爸原声 (${urls[0].replace("./", "")})`);
+          }
+        }).catch(() => {
+          if (myTok === runtime.dadAudioToken) {
+            showToast(`暂未检测到 ${LESSONS_DB[lid].code} 的 ${getLessonDadAudioLabel(lid)}，将自动回退英音女声`);
+          }
+        });
+      }
+    }
+
     function updateVoiceBadgeUI() {
       const badge = document.getElementById("voiceBadgeText");
-      if (!badge) return;
-      if (runtime.enVoice) {
-        const shortName = runtime.enVoice.name.replace(/Microsoft |Apple |Google |\(Natural\).*|\- English.*/gi, "").trim();
-        badge.textContent = `🇬🇧 ${shortName || "英音女声"}`;
-      } else {
-        badge.textContent = "🇬🇧 英音女声";
+      const shortName = runtime.enVoice
+        ? runtime.enVoice.name.replace(/Microsoft |Apple |Google |\(Natural\).*|\- English.*/gi, "").trim()
+        : "英音女声";
+      if (badge) {
+        if (state.preferDadVoice) {
+          badge.textContent = "🎙️ 爸爸原声优先";
+          badge.className = "px-2.5 py-0.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold cursor-pointer transition-colors";
+        } else {
+          badge.textContent = `🇬🇧 ${shortName || "英音女声"}`;
+          badge.className = "px-2.5 py-0.5 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-bold cursor-pointer transition-colors";
+        }
+      }
+      const modalBtn = document.getElementById("dadVoiceToggleBtn");
+      if (modalBtn) {
+        modalBtn.textContent = state.preferDadVoice ? "🎙️ 已开启（爸爸原声优先）" : "🇬🇧 已关闭（仅英式女声）";
+        modalBtn.className = state.preferDadVoice
+          ? "px-3 py-1 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold"
+          : "px-3 py-1 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-extrabold";
+      }
+      const modalInfo = document.getElementById("dadVoiceModalInfo");
+      if (modalInfo && LESSONS_DB[state.activeLesson]) {
+        const curDb = LESSONS_DB[state.activeLesson];
+        const lbl = getLessonDadAudioLabel(state.activeLesson);
+        modalInfo.innerHTML = `当前课次 <strong>${escapeHtml(curDb.code)}</strong> 对应仓库音频 <code>audio/${escapeHtml(lbl)}</code>（双天合课自动无缝连播）；若该课尚未上传 MP3，会自动回退至下方英式女声 TTS，单句与单词点读保持英式女声。`;
+      }
+      const p3Btn = document.getElementById("p3VoiceSourceBtn");
+      if (p3Btn) {
+        p3Btn.textContent = state.preferDadVoice ? "🎙️ 爸爸原声优先" : "🇬🇧 仅英音女声";
+        p3Btn.className = state.preferDadVoice
+          ? "px-3 py-1.5 rounded-full text-xs font-extrabold border bg-amber-100 border-amber-300 text-amber-900"
+          : "px-3 py-1.5 rounded-full text-xs font-extrabold border bg-sky-50 border-sky-200 text-sky-800";
       }
     }
 
@@ -10040,11 +10240,15 @@
         }
       }
       saveState();
-      // 若正在第 3 关全文领读中切换语速，无缝在【当前句】立即按新语速续读，绝不跳回第 1 句！
+      // 若正在第 3 关全文领读中切换语速，爸爸原声直接调速、TTS 在【当前句】立即按新语速续读！
       if (runtime.p3PlayState === "playing" && state.activeMode === "lesson") {
-        const lid = state.activeLesson;
-        const cur = clampInt(state.p3CursorIdx[lid], 0, LESSONS_DB[lid].sentences.length - 1, 0);
-        runStage3QueueLoop(lid, cur);
+        if (runtime.dadAudioActive && runtime.dadAudioEl) {
+          runtime.dadAudioEl.playbackRate = getDadPlaybackRate();
+        } else {
+          const lid = state.activeLesson;
+          const cur = clampInt(state.p3CursorIdx[lid], 0, LESSONS_DB[lid].sentences.length - 1, 0);
+          runStage3QueueLoop(lid, cur);
+        }
       }
       showToast(rate < 0.85 ? "已切换为 🐢 慢速 0.78x" : "已切换为 🐰 常速 0.95x");
     }
@@ -10852,6 +11056,7 @@
       if (runtime.p3PlayState === "playing") {
         runtime.p3PlayState = "paused";
       }
+      pauseDadAudio();
       cancelSpeechSafely();
       cancelActiveRecordingSilently();
     }
@@ -11496,7 +11701,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h2 class="text-lg sm:text-xl font-black text-slate-800">${escapeHtml(db.title)} · 全文领读 & 挖空背诵</h2>
-              <p class="text-xs sm:text-sm text-slate-500">点单词或单句重听会自动暂停并锁住当前句游标，点「继续领读」无缝接着读，绝不意外跳回第 1 句！</p>
+              <p class="text-xs sm:text-sm text-slate-500">全文领读默认优先播放爸爸原声（<code>audio/${escapeHtml(getLessonDadAudioLabel(lid))}</code>），未上传课次自动用英式女声兜底；单句/查词保持英音女声。</p>
             </div>
             <span id="p3CursorBadge" class="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-extrabold">
               当前定位：第 ${cursor + 1} / ${db.sentences.length} 句
@@ -11520,6 +11725,9 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="p3VoiceSourceBtn" onclick="togglePreferDadVoice()" title="切换全文领读音源（爸爸原声 / 英式女声）" class="px-3 py-1.5 rounded-full text-xs font-extrabold border ${state.preferDadVoice ? "bg-amber-100 border-amber-300 text-amber-900" : "bg-sky-50 border-sky-200 text-sky-800"}">
+                ${state.preferDadVoice ? "🎙️ 爸爸原声优先" : "🇬🇧 仅英音女声"}
+              </button>
               <button type="button" id="p3OptChunksBtn" onclick="toggleStage3Option('${lid}', 'chunks')" class="px-3 py-1.5 rounded-full text-xs font-extrabold border ${state.showChunks ? "bg-amber-100 border-amber-300 text-amber-900" : "bg-white border-slate-200 text-slate-600"}">
                 意群断句 /
               </button>
@@ -11594,7 +11802,14 @@
 
       const badge = document.getElementById("p3CursorBadge");
       if (badge) {
-        const stText = runtime.p3PlayState === "playing" ? "🔊 领读中" : runtime.p3PlayState === "paused" ? "⏸ 已暂停" : "待命";
+        const trackHint = runtime.dadAudioActive && runtime.dadAudioUrls.length > 1
+          ? ` (${runtime.dadAudioTrackIdx + 1}/${runtime.dadAudioUrls.length})`
+          : "";
+        const stText = runtime.p3PlayState === "playing"
+          ? (runtime.dadAudioActive ? `🎙️ 爸爸原声领读中${trackHint}` : "🔊 英音女声领读中")
+          : runtime.p3PlayState === "paused"
+          ? (runtime.dadAudioActive ? `⏸ 爸爸原声已暂停${trackHint}` : "⏸ 已暂停")
+          : "待命";
         badge.textContent = `${stText} · 第 ${cur + 1} / ${db.sentences.length} 句`;
       }
 
@@ -11626,8 +11841,129 @@
       }
     }
 
+    function playStage3DadAudio(lid, isResume = false) {
+      if (runtime.recorder && runtime.recorder.state === "recording") {
+        showToast("🎤 正在录音中，请先点击红色按钮结束录音再播放示范音哦！");
+        return;
+      }
+      const db = LESSONS_DB[lid];
+      if (!db) return;
+      const urls = getLessonDadAudioUrls(lid);
+      const cur = clampInt(state.p3CursorIdx[lid], 0, db.sentences.length - 1, 0);
+
+      if (!state.preferDadVoice || !canUseRepoDadAudio() || !urls.length) {
+        stopDadAudio(true);
+        runStage3QueueLoop(lid, isResume ? cur : 0);
+        return;
+      }
+
+      cancelSpeechSafely();
+      const audio = ensureDadAudioEl();
+      const token = ++runtime.p3SessionToken;
+      const dadTok = ++runtime.dadAudioToken;
+
+      const resumingSame = isResume &&
+        runtime.dadAudioActive &&
+        runtime.dadAudioPaused &&
+        runtime.dadAudioLessonId === lid &&
+        runtime.dadAudioUrls.length === urls.length;
+
+      runtime.dadAudioActive = true;
+      runtime.dadAudioPaused = false;
+      runtime.dadAudioLessonId = lid;
+      runtime.dadAudioUrls = urls;
+      if (!resumingSame) {
+        runtime.dadAudioTrackIdx = 0;
+        state.p3CursorIdx[lid] = 0;
+      }
+      runtime.p3PlayState = "playing";
+      saveState();
+
+      // 预计算句子字符权重用于播放进度平滑高亮同步
+      const weights = db.sentences.map(s => Math.max(6, getSentenceSpeakable(s).length + 6));
+      const totalWeight = weights.reduce((a, b) => a + b, 0) || 1;
+      const cumRatios = [];
+      let accW = 0;
+      weights.forEach(w => { accW += w; cumRatios.push(accW / totalWeight); });
+
+      const syncDadHighlight = () => {
+        if (dadTok !== runtime.dadAudioToken || token !== runtime.p3SessionToken || runtime.p3PlayState !== "playing") return;
+        if (!audio.duration || !isFinite(audio.duration) || audio.duration <= 0) return;
+        const frac = (runtime.dadAudioTrackIdx + Math.min(1, Math.max(0, audio.currentTime / audio.duration))) / urls.length;
+        let activeIdx = cumRatios.findIndex(r => frac <= r);
+        if (activeIdx < 0) activeIdx = db.sentences.length - 1;
+        if (state.p3CursorIdx[lid] !== activeIdx) {
+          state.p3CursorIdx[lid] = activeIdx;
+          syncStage3ControlsStateInPlace(lid);
+          const rowEl = document.getElementById(`p3sent-${lid}-${activeIdx}`);
+          if (rowEl) {
+            const rect = rowEl.getBoundingClientRect();
+            if (rect.top < 75 || rect.bottom > window.innerHeight - 65) {
+              rowEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          }
+        }
+      };
+
+      const fallbackToTts = () => {
+        if (dadTok !== runtime.dadAudioToken || token !== runtime.p3SessionToken) return;
+        const fallbackIdx = clampInt(state.p3CursorIdx[lid], 0, db.sentences.length - 1, 0);
+        stopDadAudio(true);
+        showToast(`当前课次 (${db.code}) 暂未上传爸爸原声 MP3，已自动切换 🇬🇧 英式女声领读`);
+        runStage3QueueLoop(lid, fallbackIdx);
+      };
+
+      const attachTrackHandlers = () => {
+        audio.onended = () => {
+          if (dadTok !== runtime.dadAudioToken || token !== runtime.p3SessionToken || runtime.p3PlayState !== "playing") return;
+          if (runtime.dadAudioTrackIdx + 1 < urls.length) {
+            runtime.dadAudioTrackIdx += 1;
+            syncStage3ControlsStateInPlace(lid);
+            audio.src = urls[runtime.dadAudioTrackIdx];
+            audio.playbackRate = getDadPlaybackRate();
+            try { audio.currentTime = 0; } catch (e) {}
+            const pNext = audio.play();
+            if (pNext && typeof pNext.catch === "function") {
+              pNext.catch(() => fallbackToTts());
+            }
+          } else {
+            stopDadAudio(true);
+            runtime.p3PlayState = "idle";
+            state.p3CursorIdx[lid] = 0;
+            state.p3Completed[lid] = true;
+            saveState();
+            syncStage3ControlsStateInPlace(lid);
+            updateStage3DoneBadgeInPlace(lid);
+            showToast("🎉 爸爸原声全文领读完毕！轮到 Sunny 自己大声朗读啦！");
+          }
+        };
+        audio.onerror = () => fallbackToTts();
+      };
+
+      clearDadAudioTimer();
+      runtime.dadAudioTimer = setInterval(syncDadHighlight, 180);
+      attachTrackHandlers();
+
+      if (!resumingSame) {
+        audio.src = urls[0];
+        try { audio.currentTime = 0; } catch (e) {}
+      }
+      audio.playbackRate = getDadPlaybackRate();
+      syncStage3ControlsStateInPlace(lid);
+
+      const p = audio.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => fallbackToTts());
+      }
+    }
+
     function handleStage3StartBtn(lid) {
       const cur = clampInt(state.p3CursorIdx[lid], 0, LESSONS_DB[lid].sentences.length - 1, 0);
+      if (state.preferDadVoice && canUseRepoDadAudio() && !(runtime.p3PlayState === "paused" && !runtime.dadAudioActive && cur > 0)) {
+        const shouldResume = runtime.dadAudioActive && runtime.dadAudioPaused && runtime.dadAudioLessonId === lid;
+        playStage3DadAudio(lid, shouldResume);
+        return;
+      }
       if (runtime.p3PlayState === "paused" || cur > 0) {
         runStage3QueueLoop(lid, cur);
       } else {
@@ -11698,6 +12034,9 @@
     function pauseStage3Queue(withToast = true) {
       runtime.p3SessionToken++;
       runtime.p3PlayState = "paused";
+      if (runtime.dadAudioActive) {
+        pauseDadAudio();
+      }
       cancelSpeechSafely();
       if (state.activeMode === "lesson") {
         syncStage3ControlsStateInPlace(state.activeLesson);
@@ -11709,6 +12048,11 @@
     }
 
     function resumeStage3Queue(lid) {
+      if (state.preferDadVoice && runtime.dadAudioActive && runtime.dadAudioPaused && runtime.dadAudioLessonId === lid) {
+        playStage3DadAudio(lid, true);
+        return;
+      }
+      stopDadAudio(true);
       const cur = clampInt(state.p3CursorIdx[lid], 0, LESSONS_DB[lid].sentences.length - 1, 0);
       runStage3QueueLoop(lid, cur);
     }
@@ -11716,6 +12060,7 @@
     function stopStage3Queue(withToast = true) {
       runtime.p3SessionToken++;
       runtime.p3PlayState = "idle";
+      stopDadAudio(true);
       cancelSpeechSafely();
       if (state.activeMode === "lesson") {
         state.p3CursorIdx[state.activeLesson] = 0;
@@ -11732,6 +12077,7 @@
       }
       runtime.p3SessionToken++;
       runtime.p3PlayState = "paused";
+      stopDadAudio(true);
       state.p3CursorIdx[lid] = sIdx;
       saveState();
       syncStage3ControlsStateInPlace(lid);
@@ -12960,6 +13306,7 @@
       if (apiInp) apiInp.value = state.customApiKey || "";
       if (whInp) whInp.value = state.webhookUrl || "";
       populateVoiceSelectModal();
+      updateVoiceBadgeUI();
       if (modal) {
         modal.classList.remove("hidden");
         modal.classList.add("flex");
